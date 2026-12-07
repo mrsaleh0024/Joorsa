@@ -18,11 +18,18 @@ declare(strict_types=1);
 use App\Modules\Support\Tenancy\Concerns\BelongsToShop;
 use App\Modules\Support\Tenancy\Concerns\HasUid;
 use Illuminate\Contracts\Console\Kernel;
-use Illuminate\Support\Facades\DB;
 use Symfony\Component\Finder\Finder;
 
 $app = require __DIR__.'/../../bootstrap/app.php';
-$app->make(Kernel::class)->bootstrap();
+$kernel = $app->make(Kernel::class);
+$kernel->bootstrap();
+
+// Migrate through the same app instance (the Feature tests flush the
+// container between tests, which would strand the DB facade).
+$kernel->call('migrate', ['--force' => true]);
+
+// Resolve through the booted app, never through the facades.
+$db = $app->make('db');
 
 /** Ledger tables are exempt: written through their recorders, never scoped or FK-bound (S05 14.1). */
 $ledgerTables = ['domain_events', 'audit_logs'];
@@ -53,15 +60,17 @@ $tableOf = static function () use ($modelClasses): array {
     return $tables;
 };
 
-test('the test database is migrated', function (): void {
-    expect(DB::select('select 1'))->toBeArray();
+test('the test database is migrated', function () use ($db): void {
+    expect($db->select('select 1'))->toBeArray();
 });
 
-test('every table with a shop_id has a BelongsToShop model', function () use ($ledgerTables, $tableOf): void {
-    $tablesWithShopId = collect(DB::select(
+test('every table with a shop_id has a BelongsToShop model', function () use ($db, $ledgerTables, $tableOf): void {
+    $tablesWithShopId = collect($db->select(
         "select table_name from information_schema.columns
          where table_schema = 'public' and column_name = 'shop_id'",
     ))->pluck('table_name')->all();
+
+    expect($tablesWithShopId)->toBeArray();
 
     $expected = array_diff($tablesWithShopId, $ledgerTables);
 
@@ -77,7 +86,6 @@ test('every table with a shop_id has a BelongsToShop model', function () use ($l
         ))->toBeTrue("Model {$class} has a shop_id column but does not use BelongsToShop.");
     }
 
-    expect(true)->toBeTrue();
 });
 
 test('the ledgers stay exempt from the shop scope', function () use ($ledgerTables, $tableOf): void {
@@ -95,11 +103,10 @@ test('the ledgers stay exempt from the shop scope', function () use ($ledgerTabl
         ))->toBeFalse("Ledger {$class} must not use BelongsToShop (S05 14.1).");
     }
 
-    expect(true)->toBeTrue();
 });
 
-test('every model with a uid column uses HasUid', function () use ($tableOf): void {
-    $tablesWithUid = collect(DB::select(
+test('every model with a uid column uses HasUid', function () use ($db, $tableOf): void {
+    $tablesWithUid = collect($db->select(
         "select table_name from information_schema.columns
          where table_schema = 'public' and column_name = 'uid'",
     ))->pluck('table_name')->all();
@@ -116,5 +123,4 @@ test('every model with a uid column uses HasUid', function () use ($tableOf): vo
         ))->toBeTrue("Model {$class} has a uid column but does not use HasUid.");
     }
 
-    expect(true)->toBeTrue();
 });
