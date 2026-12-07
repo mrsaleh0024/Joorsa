@@ -888,4 +888,191 @@
             animation: none;
         }
     }
+
+    /*
+     * ==================================================================
+     * S03 — Chips and chip groups
+     * ==================================================================
+     *
+     * Selected state = action-subtle background + check icon + weight
+     * (never color alone, N8). The group scrolls horizontally on small
+     * screens with masked edges and no visible scrollbar.
+     */
+
+    .ui-chip-group {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding-block: 0.25rem;
+        margin-block: -0.25rem;
+        -webkit-mask: linear-gradient(to right, transparent 0, black 1rem, black calc(100% - 1rem), transparent 100%);
+        mask: linear-gradient(to right, transparent 0, black 1rem, black calc(100% - 1rem), transparent 100%);
+    }
+
+    .ui-chip-group::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ui-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-block-size: var(--tap-min);
+        padding-inline: 1rem;
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-size: var(--text-small);
+        font-weight: 500;
+        line-height: 1.7;
+        white-space: nowrap;
+        transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    a.ui-chip:hover,
+    button.ui-chip:hover {
+        background-color: var(--bg-subtle);
+        border-color: var(--border-input);
+    }
+
+    .ui-chip--on,
+    .ui-chip[data-selected],
+    .ui-chip-input:checked ~ .ui-chip {
+        background-color: var(--action-subtle);
+        border-color: transparent;
+        color: var(--brand-action);
+        font-weight: 700;
+    }
+
+    .ui-chip__check,
+    .ui-chip__x {
+        flex: none;
+        inline-size: 1rem;
+        block-size: 1rem;
+        background-color: currentColor;
+    }
+
+    .ui-chip__check {
+        display: none;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .ui-chip__x {
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .ui-chip--on .ui-chip__check,
+    .ui-chip[data-selected] .ui-chip__check,
+    .ui-chip-input:checked ~ .ui-chip .ui-chip__check {
+        display: block;
+    }
+
+    .ui-chip__x {
+        display: block;
+    }
+
+    /* The visually-hidden input forwards its focus ring to the pill */
+    .ui-chip-input {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .ui-chip-input:focus-visible ~ .ui-chip {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Tabs and segmented control
+     * ==================================================================
+     *
+     * Sections use display:contents so every button flows into one row
+     * (order 0) while panels (order 1) wrap below. Selection = the
+     * underline/background AND font weight, never color alone.
+     */
+
+    .ui-tabs {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .ui-tab {
+        display: contents;
+    }
+
+    .ui-tab__btn {
+        order: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: var(--tap-min);
+        padding-inline: 0.875rem;
+        color: var(--text-secondary);
+        font-size: var(--text-body);
+        font-weight: 500;
+        border-block-end: 2px solid transparent;
+        transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-tab__btn:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-tab__btn--on {
+        color: var(--brand-action);
+        font-weight: 700;
+        border-block-end-color: var(--brand-action);
+    }
+
+    .ui-tab__panel {
+        order: 1;
+        flex-basis: 100%;
+        padding-block-start: 1rem;
+    }
+
+    /* Segmented: compact pill for ≤ 4 options */
+    .ui-segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-segmented .ui-tab__btn {
+        border-block-end: none;
+        border-radius: var(--radius-pill);
+        min-block-size: 2.75rem;
+        padding-inline: 1.25rem;
+        font-size: var(--text-small);
+    }
+
+    .ui-segmented .ui-tab__btn:hover {
+        background-color: transparent;
+        color: var(--text-primary);
+    }
+
+    .ui-segmented .ui-tab__btn--on {
+        background-color: var(--bg-surface);
+        color: var(--brand-action);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .ui-segmented .ui-tab__panel {
+        flex-basis: 100%;
+        padding-block-start: 0.75rem;
+    }
 }
