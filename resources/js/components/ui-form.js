@@ -645,6 +645,13 @@ export default (Alpine) => Alpine.data('uiForm', () => ({
             const el = this.form.querySelector(`[name="${CSS.escape(name)}"]`);
 
             if (el === null) {
+                // Non-field errors (the _form contract of the central
+                // renderer, S05 4.5) surface as the alert above the
+                // form instead of being dropped.
+                if (name === '_form') {
+                    this.showFormError(Array.isArray(messages) ? messages[0] : String(messages));
+                }
+
                 continue;
             }
 

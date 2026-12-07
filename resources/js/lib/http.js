@@ -16,7 +16,7 @@
 import { t } from './i18n.js';
 
 export class HttpError extends Error {
-    constructor(kind, { status = 0, code = null, message = null, fields = {}, errorId = null, retryAfter = null } = {}) {
+    constructor(kind, { status = 0, code = null, message = null, fields = {}, meta = {}, errorId = null, retryAfter = null } = {}) {
         super(message ?? kind);
 
         this.name = 'HttpError';
@@ -24,6 +24,7 @@ export class HttpError extends Error {
         this.status = status;
         this.code = code;
         this.fields = fields;
+        this.meta = meta;
         this.errorId = errorId;
         this.retryAfter = retryAfter;
     }
@@ -113,6 +114,9 @@ function toHttpError(status, body, retryAfterHeader = null) {
         code: typeof error.code === 'string' ? error.code : null,
         message: messageFor(kind, { ...error, retry_after: retryAfter }, 'خطا'),
         fields: error.fields && typeof error.fields === 'object' ? error.fields : {},
+        // meta rides along for callers that need context (e.g. the
+        // customer uid behind CUSTOMER_PHONE_EXISTS, S05 4.5).
+        meta: error.meta && typeof error.meta === 'object' ? error.meta : {},
         errorId: typeof error.error_id === 'string' ? error.error_id : null,
         retryAfter,
     });
