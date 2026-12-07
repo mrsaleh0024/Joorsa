@@ -40,6 +40,17 @@ return [
             'report' => false,
         ],
 
+        // Private images (S05 4.9): payment proofs and shop logos —
+        // delivered only through authorized routes, never publicly
+        // listed or guessed (random ULID names).
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

@@ -3,7 +3,10 @@
     "name": "joorsa/joorsa",
     "type": "project",
     "description": "Joorsa — smart sales growth engine for chat-based sellers.",
-    "keywords": ["laravel", "joorsa"],
+    "keywords": [
+        "laravel",
+        "joorsa"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
@@ -28,7 +31,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Modules/Support/helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -58,6 +64,7 @@
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php composer-scripts/stub-jalali-helpers.php",
             "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
