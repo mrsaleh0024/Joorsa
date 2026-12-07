@@ -1,12 +1,19 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Modules\Support\SupportServiceProvider;
+use App\Modules\Tenancy\ModuleServiceProvider;
+use App\Providers\AppServiceProvider;
+use App\Providers\HorizonServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\HorizonServiceProvider::class,
+    AppServiceProvider::class,
+    HorizonServiceProvider::class,
 
     // Module providers (route groups and future module services).
-    App\Modules\Support\SupportServiceProvider::class,
-    App\Modules\Tenancy\ModuleServiceProvider::class,
+    SupportServiceProvider::class,
+    ModuleServiceProvider::class,
     App\Modules\Identity\ModuleServiceProvider::class,
     App\Modules\Geo\ModuleServiceProvider::class,
     App\Modules\Customers\ModuleServiceProvider::class,
