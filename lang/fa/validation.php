@@ -178,6 +178,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Client-side Validation (S02)
+    |--------------------------------------------------------------------------
+    |
+    | Mirrors of the server messages used by ui-form.js (data-rules).
+    | The :attribute placeholder is replaced with the field label; JS
+    | reads only this block plus lang/fa/errors.php through the
+    | <x-head.i18n> dictionary — never hard-coded strings.
+    |
+    */
+
+    'client' => [
+        'required' => ':attribute رو خالی نذارید.',
+        'phone' => 'این شماره کامل نیست؛ شماره موبایل با ۰۹ شروع می‌شه و ۱۱ رقم داره.',
+        'min' => ':attribute باید حداقل :min کاراکتر باشه.',
+        'max' => ':attribute نباید بیشتر از :max کاراکتر باشه.',
+        'numeric' => ':attribute فقط عدد باشه.',
+        'integer' => ':attribute باید عدد صحیح باشه.',
+        'postal_code' => 'کد پستی باید ۱۰ رقم باشه، بدون فاصله و خط تیره.',
+        'match' => 'تکرار :attribute با مقدار واردشده یکی نیست.',
+        'gt' => ':attribute باید بیشتر از صفر باشه.',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Custom Validation Attributes
     |--------------------------------------------------------------------------
     |

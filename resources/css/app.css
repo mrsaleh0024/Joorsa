@@ -328,4 +328,18 @@
     form[data-submitting] button[type='submit'] [data-spinner] {
         display: inline-flex;
     }
+
+    /*
+     * Invalid field state: the wrapper carries data-invalid (set by
+     * ui.field for server errors and by ui-form.js at runtime); the
+     * control border switches to the danger token.
+     */
+    [data-field][data-invalid] :where(input, textarea, select):not([type='checkbox']):not([type='radio']) {
+        border-color: var(--danger-fg);
+    }
+
+    [data-field][data-invalid] :where(input, textarea):not([type='checkbox']):not([type='radio']):hover {
+        border-color: var(--danger-fg);
+    }
+
 }

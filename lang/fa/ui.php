@@ -30,5 +30,23 @@ return [
     'action.more' => 'بیشتر',
     'action.filter' => 'فیلتر',
     'action.send' => 'ارسال',
+    'action.add' => 'افزودن',
+
+    // Forms (S02).
+    'required' => 'الزامی',
+    'password.show' => 'نمایش رمز',
+    'password.hide' => 'پنهان‌کردن رمز',
+    'money.unit' => 'تومان',
+    'textarea.counter' => ':used از :max کاراکتر',
+    'form.retry' => 'تلاش دوباره',
+    'form.continue' => 'ادامه',
+    'form.error_summary' => ':count مورد نیاز به اصلاح داره.',
+    'form.unsaved' => 'تغییراتتون ذخیره نشده.',
+    'form.offline_bar' => 'اینترنت قطع به نظر می‌رسه؛ اطلاعاتتون نمونده از بین نمی‌ره.',
+    'form.submitting' => 'در حال ارسال',
+
+    // Style guide (local only).
+    'styleguide.title' => 'راهنمای استایل',
+    'styleguide.forms' => 'فرم‌ها',
 
 ];
