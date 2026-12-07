@@ -45,6 +45,9 @@ return [
     'form.offline_bar' => 'اینترنت قطع به نظر می‌رسه؛ اطلاعاتتون نمونده از بین نمی‌ره.',
     'form.submitting' => 'در حال ارسال',
 
+    // Dialogs and confirmations (S03).
+    'dialog.close' => 'بستن',
+
     // Style guide (local only).
     'styleguide.title' => 'راهنمای استایل',
     'styleguide.forms' => 'فرم‌ها',

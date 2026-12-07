@@ -486,4 +486,151 @@
     .ui-switch:disabled::after {
         background-color: var(--text-disabled);
     }
+
+    /*
+     * ==================================================================
+     * S03 — Feedback layer: dialog / sheet (native <dialog>)
+     * ==================================================================
+     *
+     * Platform rules (docs S03 3.1): display is only ever set on
+     * dialog[open]; the scroll lock stays native (no overflow/fixed on
+     * html/body); ::backdrop carries the overlay token with
+     * overscroll-behavior: contain.
+     */
+
+    dialog.ui-dialog {
+        border: none;
+        padding: 0;
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    dialog.ui-dialog:modal {
+        overscroll-behavior: contain;
+    }
+
+    dialog.ui-dialog::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background-color: var(--overlay);
+    }
+
+    /* Sheet (mobile): glued to the bottom, top corners rounded */
+    dialog.ui-dialog--sheet[open],
+    dialog.ui-dialog--auto[open] {
+        display: block;
+        margin: auto auto 0;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    }
+
+    dialog.ui-dialog--sheet[open],
+    dialog.ui-dialog--auto[open] {
+        animation: ui-dialog-sheet-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--sheet[open]::backdrop,
+    dialog.ui-dialog--auto[open]::backdrop {
+        animation: ui-backdrop-in var(--dur-base) var(--ease-out);
+    }
+
+    /* Centered modal from md up for the auto variant */
+    @media (min-width: 48rem) {
+        dialog.ui-dialog--auto[open] {
+            margin: auto;
+            inline-size: calc(100vw - 2rem);
+            max-inline-size: var(--ui-dialog-size, 30rem);
+            border-radius: var(--radius-card);
+            animation: ui-dialog-modal-in var(--dur-base) var(--ease-out);
+        }
+    }
+
+    /* Always-modal variant (any viewport) */
+    dialog.ui-dialog--modal[open] {
+        display: block;
+        margin: auto;
+        inline-size: calc(100vw - 2rem);
+        max-inline-size: var(--ui-dialog-size, 30rem);
+        border-radius: var(--radius-card);
+        animation: ui-dialog-modal-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--modal[open]::backdrop {
+        animation: ui-backdrop-in var(--dur-base) var(--ease-out);
+    }
+
+    @keyframes ui-dialog-sheet-in {
+        from {
+            translate: 0 100%;
+        }
+    }
+
+    @keyframes ui-dialog-modal-in {
+        from {
+            opacity: 0;
+            scale: 0.97;
+        }
+    }
+
+    @keyframes ui-backdrop-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    /* Internal column: header stays, body scrolls, footer stays */
+    .ui-dialog__frame {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 85dvh;
+        padding-inline: 1.25rem;
+        padding-block-end: max(1.25rem, env(safe-area-inset-bottom));
+    }
+
+    dialog.ui-dialog--modal .ui-dialog__frame,
+    dialog.ui-dialog--auto .ui-dialog__frame {
+        padding-block-start: 1.25rem;
+    }
+
+    .ui-dialog__handle {
+        margin: 0.5rem auto 0.25rem;
+        inline-size: 2.5rem;
+        block-size: 0.25rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--border-input);
+    }
+
+    .ui-dialog__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block: 0.75rem;
+    }
+
+    .ui-dialog__body {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-block: 0.25rem;
+    }
+
+    .ui-dialog__footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--border-default);
+    }
+
+    .ui-dialog__footer > * {
+        flex: 1 1 100%;
+    }
+
+    @media (min-width: 30rem) {
+        .ui-dialog__footer > * {
+            flex: 1 1 auto;
+        }
+    }
 }
