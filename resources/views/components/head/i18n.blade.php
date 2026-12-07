@@ -28,6 +28,10 @@
                 'unsaved_title' => __('ui.confirm.unsaved_title'),
                 'unsaved_body' => __('ui.confirm.unsaved_body'),
             ],
+            'copy' => [
+                'done' => __('ui.copy.done'),
+                'failed' => __('ui.copy.failed'),
+            ],
         ],
     ];
 @endphp

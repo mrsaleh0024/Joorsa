@@ -68,6 +68,10 @@ return [
     'action.new_invoice' => 'فاکتور جدید',
     'action.add_customer' => 'افزودن مشتری',
 
+    // Copy feedback (S03).
+    'copy.done' => 'کپی شد',
+    'copy.failed' => 'کپی نشد؛ متن رو دستی انتخاب کنید',
+
     // Style guide (local only).
     'styleguide.title' => 'راهنمای استایل',
     'styleguide.forms' => 'فرم‌ها',

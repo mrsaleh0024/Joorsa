@@ -1075,4 +1075,23 @@
         flex-basis: 100%;
         padding-block-start: 0.75rem;
     }
+
+    /*
+     * ==================================================================
+     * S03 — Copy button (idle / done icons swap via [data-copied])
+     * ==================================================================
+     */
+
+    .ui-copy__done {
+        display: none;
+        color: var(--success-fg);
+    }
+
+    .ui-copy[data-copied] .ui-copy__idle {
+        display: none;
+    }
+
+    .ui-copy[data-copied] .ui-copy__done {
+        display: block;
+    }
 }
