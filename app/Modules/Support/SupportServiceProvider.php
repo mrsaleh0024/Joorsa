@@ -10,6 +10,7 @@ use App\Modules\Support\Http\Controllers\SpeculationRulesController;
 use App\Modules\Support\Money\Money;
 use App\Modules\Support\Persian\Normalizer;
 use App\Modules\Support\Phone\Phone;
+use App\Modules\Support\Services\DomainEventBus;
 use App\Modules\Support\Tenancy\ShopContext;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Builder;
@@ -33,6 +34,10 @@ class SupportServiceProvider extends ModuleServiceProvider
         // The ambient shop of the current request/job, forgotten by
         // the container between requests and queue jobs (S05 4.1).
         $this->app->scoped(ShopContext::class);
+
+        // Handler registrations must survive the whole request;
+        // EventRecorder and friends resolve through the container.
+        $this->app->singleton(DomainEventBus::class);
     }
 
     public function boot(): void
