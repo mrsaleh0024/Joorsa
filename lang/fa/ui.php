@@ -115,4 +115,13 @@ return [
     'calendar.choose_year' => 'انتخاب سال',
     'calendar.clear' => 'پاک کردن تاریخ',
 
+    // Uploader (S04).
+    'uploader.choose' => 'انتخاب عکس',
+    'uploader.replace' => 'تعویض عکس',
+    'uploader.remove' => 'حذف عکس',
+    'uploader.processing' => 'در حال آماده‌سازی عکس…',
+    'uploader.uploading' => 'در حال ارسال… :percent٪',
+    'uploader.decode_failed' => 'این عکس باز نشد؛ عکس دیگه‌ای انتخاب کنید.',
+    'uploader.final_size' => 'حجم نهایی: :size',
+
 ];

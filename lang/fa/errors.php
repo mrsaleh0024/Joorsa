@@ -43,4 +43,8 @@ return [
     'SERVER_ERROR' => 'این مشکل از طرف ماست، نه شما. اگه تکرار شد، شناسه :error_id رو برای پشتیبانی بفرستید.',
     'CONFLICT' => 'این مورد هم‌زمان توسط کس دیگه‌ای تغییر کرد. نسخه جدید رو ببینید و دوباره بزنید.',
 
+    // Upload validation (S04 client pipeline; server re-checks).
+    'UPLOAD_TYPE' => 'این فایل عکس نیست؛ فقط JPG، PNG یا WebP انتخاب کنید.',
+    'UPLOAD_TOO_LARGE' => 'حجم عکس از سقف :max بیشتره؛ عکس کوچک‌تری انتخاب کنید.',
+
 ];

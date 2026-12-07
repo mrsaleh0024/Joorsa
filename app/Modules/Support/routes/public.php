@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Support\Http\Controllers\CsrfTokenController;
 use App\Modules\Support\Http\Controllers\FakeOptionsController;
+use App\Modules\Support\Http\Controllers\FakeUploadController;
 use App\Modules\Support\Http\Controllers\HomeController;
 use App\Modules\Support\Http\Controllers\StyleGuideController;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +35,7 @@ if (app()->isLocal()) {
         // fail=1 simulate latency and outages.
         Route::get('/fake/provinces', [FakeOptionsController::class, 'provinces'])->name('fake.provinces');
         Route::get('/fake/cities', [FakeOptionsController::class, 'cities'])->name('fake.cities');
+        Route::post('/fake/upload', FakeUploadController::class)->middleware('throttle:uploads')->name('fake.upload');
 
         Route::post('/feedback', [StyleGuideController::class, 'feedbackSubmit'])->name('feedback.submit');
 

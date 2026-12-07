@@ -41,5 +41,10 @@ class SupportServiceProvider extends ModuleServiceProvider
         RateLimiter::for('healthz', function (Request $request) {
             return Limit::perMinute(60)->by($request->ip());
         });
+
+        // Local fake upload endpoint (S04 section 5).
+        RateLimiter::for('uploads', function (Request $request) {
+            return Limit::perMinute(20)->by($request->ip());
+        });
     }
 }

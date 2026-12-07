@@ -56,6 +56,15 @@
                 'clear' => __('ui.select.clear'),
                 'too_many' => __('ui.select.too_many'),
             ],
+            'uploader' => [
+                'choose' => __('ui.uploader.choose'),
+                'replace' => __('ui.uploader.replace'),
+                'remove' => __('ui.uploader.remove'),
+                'processing' => __('ui.uploader.processing'),
+                'uploading' => __('ui.uploader.uploading'),
+                'decode_failed' => __('ui.uploader.decode_failed'),
+                'final_size' => __('ui.uploader.final_size'),
+            ],
             'calendar' => [
                 'placeholder' => __('ui.calendar.placeholder'),
                 'months' => __('ui.calendar.months'),

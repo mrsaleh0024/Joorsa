@@ -325,8 +325,24 @@ export default (Alpine) => Alpine.data('uiForm', () => ({
     async submitAjax() {
         try {
             const body = new FormData(this.form);
+            const url = this.form.action || window.location.href;
 
-            const result = await http.post(this.form.action || window.location.href, { form: body });
+            // Forms carrying files go through http.upload so the
+            // uploader can render progress (joorsa:upload-progress,
+            // S04 section 4.4).
+            const hasFiles = [...body.values()].some((entry) => entry instanceof File);
+
+            const result = hasFiles
+                ? await http.upload(url, {
+                    form: body,
+                    onProgress: (percent) => {
+                        this.form.dispatchEvent(new CustomEvent('joorsa:upload-progress', {
+                            detail: { percent },
+                            bubbles: true,
+                        }));
+                    },
+                })
+                : await http.post(url, { form: body });
 
             this.onAjaxSuccess(result);
         } catch (error) {

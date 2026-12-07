@@ -8,6 +8,10 @@
 //
 // A 419 triggers exactly one CSRF refresh (GET /csrf-token) and retry.
 // Online/offline transitions fire a `joorsa:network` event on window.
+//
+// upload() (S04) posts FormData through XHR so upload progress can be
+// observed (fetch has no progress events); it carries the same CSRF
+// headers and maps failures to the same HttpError contract.
 
 import { t } from './i18n.js';
 
@@ -205,7 +209,77 @@ if (typeof window !== 'undefined') {
     window.addEventListener('offline', () => dispatchNetwork('offline'));
 }
 
+/**
+ * POST FormData with upload progress (S04 section 4.4). Options:
+ * { onProgress(percent 0-100), signal, timeout }. Same headers and
+ * error mapping as send().
+ */
+function upload(url, options = {}) {
+    return new Promise((resolve, reject) => {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            reject(new HttpError('offline', { message: messageFor('offline', {}, '') }));
+
+            return;
+        }
+
+        const request = new XMLHttpRequest();
+        const form = options.form instanceof FormData ? options.form : new FormData(options.form);
+
+        request.open('POST', url);
+        request.timeout = options.timeout ?? 60_000;
+        request.responseType = 'json';
+
+        for (const [header, value] of Object.entries({
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRF-TOKEN': csrfToken(),
+        })) {
+            request.setRequestHeader(header, value);
+        }
+
+        request.upload.addEventListener('progress', (event) => {
+            if (event.lengthComputable && typeof options.onProgress === 'function') {
+                options.onProgress(Math.round((event.loaded / event.total) * 100));
+            }
+        });
+
+        request.addEventListener('timeout', () => {
+            reject(new HttpError('timeout', { message: messageFor('timeout', {}, '') }));
+        });
+
+        request.addEventListener('error', () => {
+            reject(new HttpError('offline', { message: messageFor('offline', {}, '') }));
+        });
+
+        request.addEventListener('abort', () => {
+            reject(new DOMException('aborted', 'AbortError'));
+        });
+
+        request.addEventListener('load', () => {
+            const body = request.response ?? null;
+
+            if (request.status >= 200 && request.status < 300) {
+                resolve(body);
+
+                return;
+            }
+
+            const header = Number(request.getResponseHeader('retry-after'));
+            const retryAfterHeader = Number.isFinite(header) ? header : null;
+
+            reject(toHttpError(request.status, body, retryAfterHeader));
+        });
+
+        if (options.signal !== undefined) {
+            options.signal.addEventListener('abort', () => request.abort(), { once: true });
+        }
+
+        request.send(form);
+    });
+}
+
 export const http = {
+    upload: (url, options = {}) => upload(url, options),
     get: (url, options = {}) => send('GET', url, options),
     post: (url, options = {}) => send('POST', url, options),
     put: (url, options = {}) => send('PUT', url, options),
