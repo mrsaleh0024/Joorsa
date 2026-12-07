@@ -17,6 +17,12 @@ class SupportServiceProvider extends ModuleServiceProvider
         return 'Support';
     }
 
+    public function register(): void
+    {
+        // Global helpers of this module (toast() — S03).
+        require_once __DIR__.'/helpers.php';
+    }
+
     public function boot(): void
     {
         parent::boot();
