@@ -31,6 +31,10 @@ return [
     'action.filter' => 'فیلتر',
     'action.send' => 'ارسال',
     'action.add' => 'افزودن',
+    'action.cancel' => 'انصراف',
+    'action.confirm' => 'تأیید',
+    'action.stay' => 'ماندن',
+    'action.leave' => 'خروج',
 
     // Forms (S02).
     'required' => 'الزامی',
@@ -47,6 +51,8 @@ return [
 
     // Dialogs and confirmations (S03).
     'dialog.close' => 'بستن',
+    'confirm.unsaved_title' => 'تغییراتتون ذخیره نشده. خارج بشید؟',
+    'confirm.unsaved_body' => 'اگه خارج بشید، چیزی که نوشتون نمونه.',
 
     // Style guide (local only).
     'styleguide.title' => 'راهنمای استایل',

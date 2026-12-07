@@ -17,6 +17,17 @@
                 'error_summary' => __('ui.form.error_summary'),
                 'submitting' => __('ui.form.submitting'),
             ],
+            'action' => [
+                'confirm' => __('ui.action.confirm'),
+                'cancel' => __('ui.action.cancel'),
+                'stay' => __('ui.action.stay'),
+                'leave' => __('ui.action.leave'),
+                'close' => __('ui.dialog.close'),
+            ],
+            'confirm' => [
+                'unsaved_title' => __('ui.confirm.unsaved_title'),
+                'unsaved_body' => __('ui.confirm.unsaved_body'),
+            ],
         ],
     ];
 @endphp
