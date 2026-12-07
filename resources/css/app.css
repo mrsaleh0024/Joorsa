@@ -114,6 +114,7 @@
     --color-ink-2: var(--text-secondary);
     --color-ink-subtle: var(--text-on-subtle);
     --color-ink-disabled: var(--text-disabled);
+    --color-on-dark: var(--text-on-dark);
 
     /* Borders */
     --color-line: var(--border-default);
@@ -308,5 +309,23 @@
             transition-duration: 0.01ms !important;
             scroll-behavior: auto !important;
         }
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Components (design-system specific rules that utilities can't express)
+|--------------------------------------------------------------------------
+*/
+
+@layer components {
+    /*
+     * Submit buttons show their spinner when the button itself is marked
+     * data-loading (static prop) or when ui-form flags the whole form as
+     * submitting after a valid submit (prevents double submits).
+     */
+    [data-loading] [data-spinner],
+    form[data-submitting] button[type='submit'] [data-spinner] {
+        display: inline-flex;
     }
 }
