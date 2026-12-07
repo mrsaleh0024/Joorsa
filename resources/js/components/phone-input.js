@@ -29,7 +29,10 @@ export default (Alpine) => Alpine.data('phoneInput', () => ({
             return;
         }
 
-        this.hidden.value = normalizePhone(this.input.value);
+        // normalizePhone returns null for anything that is not a
+        // valid mobile number (S05 contract) — the hidden field only
+        // ever carries a canonical number or nothing.
+        this.hidden.value = normalizePhone(this.input.value) ?? '';
     },
 
     commit() {
@@ -39,7 +42,7 @@ export default (Alpine) => Alpine.data('phoneInput', () => ({
 
         const normalized = normalizePhone(this.input.value);
 
-        if (normalized !== '') {
+        if (normalized !== null) {
             this.input.value = normalized;
         }
 

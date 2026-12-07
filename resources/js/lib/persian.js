@@ -36,8 +36,9 @@ export function toPersianDigits(input) {
  * Canonicalize an Iranian mobile number to 09xxxxxxxxx where possible:
  * Persian/Arabic digits become Latin, spaces/dashes/parentheses drop,
  * and leading +98 / 0098 / 98 prefixes become 0. A bare 10-digit number
- * starting with 9 gets the leading 0. The result may still be invalid —
- * validate with isIrMobile.
+ * starting with 9 gets the leading 0. Returns null when the result is
+ * not a valid mobile number — identical to the server Phone::normalize
+ * (S05 4.8).
  */
 export function normalizePhone(input) {
     let digits = toLatinDigits(input).replace(/\D/g, '');
@@ -52,7 +53,7 @@ export function normalizePhone(input) {
         digits = `0${digits}`;
     }
 
-    return digits;
+    return /^09\d{9}$/.test(digits) ? digits : null;
 }
 
 /**
@@ -78,18 +79,38 @@ export function formatMoney(amount) {
 }
 
 /**
- * Normalize free Persian text for search: Arabic yeh/kaf become Persian,
- * Persian/Arabic digits become Latin, ZWNJ-joined compounds collapse to
- * single spaces, and whitespace is trimmed.
+ * Normalize free Persian text for search — the client twin of the
+ * server Normalizer::normalizeText (S05 4.8); both pipelines must
+ * stay behaviour-identical. NFC first, Arabic yeh/kaf to Persian,
+ * diacritics and tatweel stripped, invisible direction marks
+ * removed, ZWNJ to space, Persian/Arabic digits to Latin, whitespace
+ * collapsed and trimmed, lower-cased.
  */
 export function normalizeText(input) {
     return String(input)
-        .replace(/ي/g, 'ی')
+        .normalize('NFC')
+        .replace(/[يى]/g, 'ی')
         .replace(/ك/g, 'ک')
+        .replace(/[\u064B-\u0652\u0640]/g, '')
+        .replace(/[\u200D\u200E\u200F\u202A-\u202E\uFEFF]/g, '')
         .replace(/\u200c/g, ' ')
+        .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
+        .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)))
         .replace(/\s+/g, ' ')
         .trim()
-        .replace(/\s/g, ' ')
-        .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
-        .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)));
+        .toLowerCase();
+}
+
+/**
+ * Latin digits to Persian digits for display; a comma between
+ * digits becomes the thousands separator ٬ and a dot between digits
+ * the decimal separator ٫ — the client twin of Normalizer::faNumber.
+ */
+export function faNumber(input) {
+    let text = String(input);
+
+    text = text.replace(/(?<=\d),(?=\d)/g, '\u066C');
+    text = text.replace(/(?<=\d)\.(?=\d)/g, '\u066B');
+
+    return toPersianDigits(text);
 }
