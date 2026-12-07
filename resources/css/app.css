@@ -3,12 +3,181 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+|--------------------------------------------------------------------------
+| Design tokens (docs/01-DESIGN-SYSTEM section 2)
+|--------------------------------------------------------------------------
+|
+| Every color on screen comes from these CSS variables. Components and
+| views must never carry a raw hex value — they use the Tailwind
+| utilities mapped to these tokens in the @theme blocks below.
+|
+*/
+
+:root {
+    color-scheme: light;
+
+    /* ── هویت برند (مصوب) ── */
+    --brand-primary: #14263D; /* سرمه‌ای: عنوان‌ها، سطح‌های تیره، لوگو */
+    --brand-action: #315FDB; /* آبی: دکمه اصلی، لینک، انتخاب — سفید روی آن 5.54 */
+    --brand-growth: #0F766E; /* فیروزه‌ای: فقط «ارزش/رشد/پول مثبت» — روی سفید 5.47 */
+
+    /* ── پس‌زمینه‌ها ── */
+    --bg-main: #F5F7FB;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EEF2F8; /* ردیف انتخاب‌شده، چیپ، اسکلت */
+
+    /* ── متن ── */
+    --text-primary: #1F2937; /* روی سفید 14.68 */
+    --text-secondary: #667085; /* روی سفید 4.97، روی bg-main 4.64 — روی bg-subtle نیاید */
+    --text-on-subtle: #475467; /* روی bg-subtle و neutral-bg ≥ 6.8 */
+    --text-disabled: #98A2B3; /* فقط عناصر غیرفعال */
+    --text-on-dark: #FFFFFF;
+
+    /* ── خط‌ها ── */
+    --border-default: #E4EAF2; /* جداکننده‌ها و کادر کارت */
+    --border-input: #8391A5; /* کادر فیلدها — روی سفید 3.20 (حداقل 3:1) */
+
+    /* ── حالت‌های تعامل (مشتق از brand-action) ── */
+    --action-hover: #2A52C0; /* سفید روی آن 6.85 */
+    --action-pressed: #2447A8;
+    --action-subtle: #EEF3FF; /* پس‌زمینه انتخاب/هاور؛ متن action روی آن 4.99 */
+    --growth-subtle: #E6F4F1; /* متن growth روی آن 4.84 */
+    --focus-ring: #315FDB;
+    --overlay: rgb(20 38 61 / .48);
+
+    /* ── رنگ‌های سیستمی (جدا از هویت برند) ── */
+    --success-bg: #ECFDF3;
+    --success-border: #ABEFC6;
+    --success-fg: #067647; /* روی سفید 5.69 */
+    --warning-bg: #FFFAEB;
+    --warning-border: #FEDF89;
+    --warning-fg: #B54708; /* 5.43 */
+    --danger-bg: #FEF3F2;
+    --danger-border: #FECDCA;
+    --danger-fg: #B42318; /* 6.57؛ سفید روی آن 6.57 */
+    --info-bg: #EFF4FF;
+    --info-border: #B2CCFF;
+    --info-fg: #175CD3; /* 5.99 */
+    --neutral-bg: #F2F4F7;
+    --neutral-border: #E4EAF2;
+    --neutral-fg: #475467;
+
+    /* ── شکل و فاصله ── */
+    --radius-card: 12px;
+    --radius-button: 10px;
+    --radius-input: 10px;
+    --radius-sheet: 20px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgb(20 38 61 / .06);
+    --shadow-md: 0 8px 24px rgb(20 38 61 / .10); /* فقط sheet/popover */
+
+    /* ── حرکت ── */
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --dur-fast: 120ms;
+    --dur-base: 180ms;
+    --dur-slow: 260ms;
+
+    /* ── ابعاد ── */
+    --tap-min: 48px; /* حداقل هدف لمسی */
+    --header-h: 56px;
+    --tabbar-h: 64px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Tailwind theme mapping (fixed names — every section uses only these)
+|--------------------------------------------------------------------------
+|
+| `inline` keeps the utilities pointing at the :root variables above so
+| a token change never requires a rebuild of unrelated components.
+|
+*/
+
+@theme inline {
+    /* Brand */
+    --color-primary: var(--brand-primary);
+    --color-action: var(--brand-action);
+    --color-action-hover: var(--action-hover);
+    --color-action-pressed: var(--action-pressed);
+    --color-action-subtle: var(--action-subtle);
+    --color-growth: var(--brand-growth);
+    --color-growth-subtle: var(--growth-subtle);
+
+    /* Backgrounds */
+    --color-main: var(--bg-main);
+    --color-surface: var(--bg-surface);
+    --color-subtle: var(--bg-subtle);
+
+    /* Text */
+    --color-ink: var(--text-primary);
+    --color-ink-2: var(--text-secondary);
+    --color-ink-subtle: var(--text-on-subtle);
+    --color-ink-disabled: var(--text-disabled);
+
+    /* Borders */
+    --color-line: var(--border-default);
+    --color-field: var(--border-input);
+
+    /* System colors */
+    --color-success: var(--success-fg);
+    --color-success-soft: var(--success-bg);
+    --color-success-line: var(--success-border);
+    --color-warning: var(--warning-fg);
+    --color-warning-soft: var(--warning-bg);
+    --color-warning-line: var(--warning-border);
+    --color-danger: var(--danger-fg);
+    --color-danger-soft: var(--danger-bg);
+    --color-danger-line: var(--danger-border);
+    --color-info: var(--info-fg);
+    --color-info-soft: var(--info-bg);
+    --color-info-line: var(--info-border);
+    --color-neutral: var(--neutral-fg);
+    --color-neutral-soft: var(--neutral-bg);
+    --color-neutral-line: var(--neutral-border);
+    --color-overlay: var(--overlay);
+
+    /* Shadows (cards/lists have none; these are for sheet/popover only) */
+    --shadow-soft: var(--shadow-sm);
+    --shadow-float: var(--shadow-md);
+
+    /* Radii — literal values so `rounded-field` maps to --radius-input */
+    --radius-card: 12px;
+    --radius-button: 10px;
+    --radius-field: 10px;
+    --radius-sheet: 20px;
+    --radius-pill: 999px;
+}
+
 @theme {
-    /*
-    | Minimal theme for S01. The complete design tokens (brand palette,
-    | radii, shadows, motion, type scale) are defined in S02 following
-    | docs/01-DESIGN-SYSTEM section 2. Vazirmatn (FD) is self-hosted
-    | starting with S02; no external font is ever loaded.
-    */
-    --font-sans: system-ui, 'Segoe UI', Tahoma, sans-serif;
+    /* Font stack — Vazirmatn FD (Persian digits) is self-hosted (S02) */
+    --font-sans: 'Vazirmatn', system-ui, 'Segoe UI', Tahoma, sans-serif;
+
+    /* Motion — the brand curve replaces the default ease-out */
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+
+    /* Breakpoints (mobile-first; the 2xl step is removed) */
+    --breakpoint-*: initial;
+    --breakpoint-sm: 30rem; /* 480 */
+    --breakpoint-md: 48rem; /* 768 */
+    --breakpoint-lg: 64rem; /* 1024 */
+    --breakpoint-xl: 80rem; /* 1280 */
+
+    /* Type scale with line heights (docs/01 section 3) */
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1.6;
+    --text-small: 0.8125rem;
+    --text-small--line-height: 1.7;
+    --text-body: 0.9375rem;
+    --text-body--line-height: 1.8;
+    --text-control: 1rem;
+    --text-control--line-height: 1.5;
+    --text-title-sm: 1rem;
+    --text-title-sm--line-height: 1.6;
+    --text-title: 1.125rem;
+    --text-title--line-height: 1.5;
+    --text-heading: 1.375rem;
+    --text-heading--line-height: 1.4;
+    --text-display: 1.75rem;
+    --text-display--line-height: 1.35;
 }
