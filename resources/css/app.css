@@ -342,6 +342,21 @@
         border-color: var(--danger-fg);
     }
 
+    /* 1.5s soft highlight on the field ui-form scrolls to (section 7) */
+    @keyframes ui-field-flash {
+        0%, 100% {
+            border-color: var(--border-input);
+        }
+
+        25%, 75% {
+            border-color: var(--danger-fg);
+        }
+    }
+
+    .ui-flash :where(input, textarea, select):not([type='checkbox']):not([type='radio']) {
+        animation: ui-field-flash 1.5s var(--ease-out);
+    }
+
     /*
      * Custom checkbox (appearance:none — N3). The white checkmark is a
      * data-URI (CSS variables cannot enter url()); the colors around it
