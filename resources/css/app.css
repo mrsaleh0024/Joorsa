@@ -181,3 +181,132 @@
     --text-display: 1.75rem;
     --text-display--line-height: 1.35;
 }
+
+/*
+|--------------------------------------------------------------------------
+| Base layer — removing every default browser look (docs/01 section 11)
+|--------------------------------------------------------------------------
+|
+| Preflight already covers box-sizing, font inheritance for controls,
+| text-size-adjust and img max-width. Everything else the checklist
+| demands lives here so no page can accidentally ship a native look.
+|
+*/
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-default) transparent;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+    }
+
+    /* Controls: no native chrome anywhere (N3) */
+    button,
+    input,
+    select,
+    textarea {
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled),
+    summary,
+    label {
+        cursor: pointer;
+    }
+
+    /* Comfortable touch: no 300ms tap delay, no double-tap zoom on controls */
+    button:not(:disabled),
+    [role='button']:not(:disabled),
+    a,
+    label,
+    summary,
+    input,
+    select,
+    textarea {
+        touch-action: manipulation;
+    }
+
+    ::selection {
+        background-color: var(--action-subtle);
+        color: var(--brand-primary);
+    }
+
+    ::placeholder {
+        color: var(--text-secondary);
+        opacity: 1;
+    }
+
+    /* One focus ring everywhere — never the browser default */
+    :focus {
+        outline: none;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+
+    /* Autofill must keep the field colors (checklist: autofill override) */
+    input:-webkit-autofill,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px var(--bg-surface) inset;
+        -webkit-text-fill-color: var(--text-primary);
+        caret-color: var(--text-primary);
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: var(--border-default);
+    }
+
+    /* details/summary with a custom chevron marker (checklist) */
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary::after {
+        content: '';
+        display: inline-block;
+        inline-size: 1em;
+        block-size: 1em;
+        flex: none;
+        margin-inline-start: auto;
+        background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: rotate var(--dur-base) var(--ease-out);
+    }
+
+    details[open] > summary::after {
+        rotate: 180deg;
+    }
+
+    /* Respect users who prefer no motion — everything becomes instant */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
