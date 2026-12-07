@@ -8,10 +8,12 @@ parameters:
 
     # The QA sections raise this to level 8.
 
-    # S05 ships the NormalizesInput trait; the first FormRequests that
-    # use it arrive with S07/S08.
+    # S05 ships the NormalizesInput and tenancy traits; the models
+    # and FormRequests that use them arrive with S07/S08.
     ignoreErrors:
         -
             identifier: trait.unused
             paths:
                 - app/Modules/Support/Http/Requests/Concerns/NormalizesInput.php
+                - app/Modules/Support/Tenancy/Concerns/BelongsToShop.php
+                - app/Modules/Support/Tenancy/Concerns/HasUid.php
