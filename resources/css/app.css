@@ -4,6 +4,11 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /*
+    | Minimal theme for S01. The complete design tokens (brand palette,
+    | radii, shadows, motion, type scale) are defined in S02 following
+    | docs/01-DESIGN-SYSTEM section 2. Vazirmatn (FD) is self-hosted
+    | starting with S02; no external font is ever loaded.
+    */
+    --font-sans: system-ui, 'Segoe UI', Tahoma, sans-serif;
 }
