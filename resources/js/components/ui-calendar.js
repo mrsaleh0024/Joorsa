@@ -471,16 +471,18 @@ export default (Alpine) => Alpine.data('uiCalendar', () => ({
         }
 
         this.mode = 'days';
+        this.render();
+        this.elements.popover.showPopover();
 
         if (window.matchMedia(MOBILE).matches) {
             presentSheet(this.elements.popover, SHEET_CLASS);
         } else {
             this.elements.popover.classList.remove(SHEET_CLASS);
+
+            // After showPopover(): the element is :popover-open and
+            // measurable (offsetWidth is 0 while display:none).
             anchorPopover(this.elements.trigger, this.elements.popover, { placement: 'bottom' });
         }
-
-        this.render();
-        this.elements.popover.showPopover();
     },
 
     // -----------------------------------------------------------------

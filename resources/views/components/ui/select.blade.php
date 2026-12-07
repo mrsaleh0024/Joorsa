@@ -55,12 +55,15 @@
 @endphp
 
 <div
+    id="{{ $id }}-select"
     data-control
     x-data="uiSelect"
     @foreach($config as $key => $setting)
         @if($setting !== null) data-{{ str_replace('_', '-', $key) }}="{{ $setting }}" @endif
     @endforeach
-    @if($normalized !== []) data-options='@json($normalized)' @endif
+    @if($normalized !== [])
+        data-options='{{ json_encode($normalized, JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) }}'
+    @endif
 >
     <input type="hidden" name="{{ $name }}" value="{{ $value }}" data-select-value {{ $attributes }} />
 

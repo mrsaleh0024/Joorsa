@@ -25,9 +25,14 @@ export function anchorPopover(trigger, popover, { placement = 'bottom', gap = GA
 
     const triggerBox = trigger.getBoundingClientRect();
 
-    // Reset any previous coordinates before measuring.
+    // Reset coordinates AND the UA popover geometry (inset: 0 +
+    // margin: auto would otherwise pin the popover: in RTL the
+    // over-constrained `right` wins over `left`).
     popover.style.left = '0px';
     popover.style.top = '0px';
+    popover.style.right = 'auto';
+    popover.style.bottom = 'auto';
+    popover.style.margin = '0';
 
     const size = { width: popover.offsetWidth, height: popover.offsetHeight };
 

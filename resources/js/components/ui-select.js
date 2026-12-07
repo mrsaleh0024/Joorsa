@@ -49,6 +49,7 @@ export default (Alpine) => Alpine.data('uiSelect', () => ({
     disabled: false,
     searchable: false,
     activeIndex: -1,
+    searchText: '',
     elements: {},
 
     init() {
@@ -474,15 +475,18 @@ export default (Alpine) => Alpine.data('uiSelect', () => ({
             await this.loadOptions(this.parentValue());
         }
 
+        this.renderOptions();
+        this.elements.popover.showPopover();
+
         if (this.isMobile()) {
             presentSheet(this.elements.popover, SHEET_CLASS);
         } else {
             this.elements.popover.classList.remove(SHEET_CLASS);
+
+            // After showPopover(): the element is :popover-open and
+            // measurable (offsetWidth is 0 while display:none).
             anchorPopover(this.elements.trigger, this.elements.popover, { placement: 'bottom' });
         }
-
-        this.renderOptions();
-        this.elements.popover.showPopover();
     },
 
     onPopoverShown() {
@@ -712,7 +716,7 @@ export default (Alpine) => Alpine.data('uiSelect', () => ({
         this.elements.scrim?.addEventListener('click', () => this.elements.popover.hidePopover());
         this.elements.clear?.addEventListener('click', () => this.clear());
 
-        root.querySelector('[data-select-close]')?.addEventListener('click', () => this.elements.popover.hidePopover());
+        this.elements.root.querySelector('[data-select-close]')?.addEventListener('click', () => this.elements.popover.hidePopover());
 
         this.elements.popover.addEventListener('toggle', () => {
             if (this.elements.popover.matches(':popover-open')) {
