@@ -12,10 +12,14 @@
 export default (Alpine) => {
     Alpine.data('uiChips', (options = {}) => ({
         mode: options.mode === 'single' ? 'single' : 'multi',
-        inputName: typeof options.name === 'string' ? options.name : '',
+        inputName: '',
         selected: [...(Array.isArray(options.values) ? options.values : [])],
 
         init() {
+            const name = typeof options.name === 'string' ? options.name : '';
+
+            // multi submits name[]=… for every value; single just name.
+            this.inputName = name === '' ? '' : (this.mode === 'multi' ? `${name}[]` : name);
             this.$el.dispatchEvent(new CustomEvent('joorsa:chips-change', {
                 detail: { selected: [...this.selected] },
                 bubbles: true,

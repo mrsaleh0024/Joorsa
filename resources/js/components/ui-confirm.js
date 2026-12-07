@@ -127,40 +127,79 @@ function onDocumentSubmit(event) {
 
 // ---------------------------------------------------------------------
 // Dirty-form dialog guard (closedby="none" + cancel interception)
+//
+// Esc and light dismiss are already off (closedby="none"); the close
+// invokers inside the dialog are rerouted through requestClose(),
+// whose cancel event is cancelable — so the guard can block closing
+// while the form is dirty and ask «ماندن» / «خروج». Engines without
+// requestClose get a direct click handler with the same behavior.
 // ---------------------------------------------------------------------
+
+function serializeForm(form) {
+    const pairs = [];
+
+    for (const [key, value] of new FormData(form).entries()) {
+        pairs.push(`${key}=${value}`);
+    }
+
+    return pairs.join('&');
+}
 
 function uiDialogGuard() {
     return {
         dialog: null,
+        form: null,
         snapshot: '',
         leaving: false,
 
         init() {
             this.dialog = this.$el;
+            this.form = this.dialog.querySelector('form');
 
-            const form = this.dialog.querySelector('form');
-
-            if (form !== null) {
-                this.snapshot = new FormData(form).toString();
+            if (this.form !== null) {
+                this.snapshot = serializeForm(this.form);
             }
 
-            this.dialog.addEventListener('cancel', (event) => this.onCancel(event, form));
+            const nativeRequestClose = typeof this.dialog.requestClose === 'function';
+
+            for (const button of this.dialog.querySelectorAll('button[command="close"]')) {
+                if (nativeRequestClose) {
+                    button.setAttribute('command', 'request-close');
+                } else {
+                    button.removeAttribute('command');
+                    button.removeAttribute('commandfor');
+                    button.addEventListener('click', () => this.requestLeave());
+                }
+            }
+
+            this.dialog.addEventListener('cancel', (event) => this.onCancel(event));
+
+            // A closed dialog re-arms: whatever closed it became the
+            // new baseline (the form method=dialog "save" path).
+            this.dialog.addEventListener('close', () => {
+                if (this.form !== null) {
+                    this.snapshot = serializeForm(this.form);
+                }
+            });
         },
 
-        async onCancel(event, form) {
-            // Second cancel = the user already chose «خروج»; let it close.
-            if (this.leaving) {
-                this.leaving = false;
+        async requestLeave() {
+            if (this.isDirty()) {
+                const leave = await this.askToLeave();
 
-                return;
+                if (! leave) {
+                    return;
+                }
             }
 
-            if (form === null || new FormData(form).toString() === this.snapshot) {
-                return;
-            }
+            this.dialog.close();
+        },
 
-            event.preventDefault();
+        isDirty() {
+            return this.form !== null && serializeForm(this.form) !== this.snapshot;
+        },
 
+        async askToLeave() {
             const leave = await window.joorsa.confirm({
                 title: t('ui.confirm.unsaved_title'),
                 body: t('ui.confirm.unsaved_body'),
@@ -170,6 +209,32 @@ function uiDialogGuard() {
             });
 
             if (leave) {
+                this.leaving = true;
+            }
+
+            return leave;
+        },
+
+        async onCancel(event) {
+            if (this.leaving) {
+                this.leaving = false;
+
+                return;
+            }
+
+            if (! this.isDirty()) {
+                return;
+            }
+
+            // Non-cancelable cancel (browser Esc semantics) cannot be
+            // blocked; only requestClose() gives us a veto.
+            if (event.cancelable) {
+                event.preventDefault();
+            }
+
+            const leave = await this.askToLeave();
+
+            if (leave && this.dialog.open) {
                 this.leaving = true;
                 this.dialog.close();
             }
