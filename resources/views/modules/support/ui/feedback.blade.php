@@ -4,8 +4,6 @@
 
 @section('content')
     {{-- S03 hosts: production layouts get these from S04; the style guide mounts them itself --}}
-    <x-ui.confirm-host />
-    <x-ui.toast-host />
 
     <div class="mx-auto max-w-3xl px-4 py-10" x-data="uiDemo">
 

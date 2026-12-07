@@ -6,9 +6,6 @@
 //   name for single) so plain form posts carry it, and every change
 //   bubbles as joorsa:chips-change.
 //
-// uiChip — a removable chip dispatches joorsa:chip-remove with its
-// value; removal itself is the consumer's concern.
-
 export default (Alpine) => {
     Alpine.data('uiChips', (options = {}) => ({
         mode: options.mode === 'single' ? 'single' : 'multi',
@@ -45,15 +42,6 @@ export default (Alpine) => {
 
             this.$el.dispatchEvent(new CustomEvent('joorsa:chips-change', {
                 detail: { selected: [...this.selected] },
-                bubbles: true,
-            }));
-        },
-    }));
-
-    Alpine.data('uiChip', () => ({
-        remove() {
-            this.$el.dispatchEvent(new CustomEvent('joorsa:chip-remove', {
-                detail: { value: this.$el.dataset.value ?? null },
                 bubbles: true,
             }));
         },

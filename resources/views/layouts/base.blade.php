@@ -18,5 +18,10 @@
     <main id="main">
         @yield('content')
     </main>
+
+    {{-- Global hosts (S03/S04): one toast surface, one confirm dialog, one tooltip --}}
+    <x-ui.toast-host />
+    <x-ui.confirm-host />
+    <x-ui.tooltip-host />
 </body>
 </html>

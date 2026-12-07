@@ -19,6 +19,7 @@
     class="ui-dialog ui-dialog--auto"
     aria-labelledby="joorsa-confirm-title"
     closedby="any"
+    data-load="uiDialogGuard"
 >
     <div class="ui-dialog__frame" style="--ui-dialog-size: 30rem">
         <div class="ui-dialog__handle" aria-hidden="true"></div>

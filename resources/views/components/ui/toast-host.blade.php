@@ -26,5 +26,6 @@
     popover="manual"
     class="ui-toasts"
     aria-live="polite"
+    data-load="uiToast"
     data-flash='@json($toasts)'
 ></div>

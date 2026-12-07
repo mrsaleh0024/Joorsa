@@ -25,11 +25,17 @@ function ensureTip() {
         return;
     }
 
-    tip = document.createElement('div');
-    tip.className = 'ui-tooltip';
-    tip.setAttribute('popover', 'manual');
-    tip.setAttribute('role', 'tooltip');
-    document.body.appendChild(tip);
+    // Prefer the host rendered by <x-ui.tooltip-host /> (S04); the
+    // JS-created element stays as a safety net for markup without it.
+    tip = document.getElementById('ui-tooltip');
+
+    if (tip === null) {
+        tip = document.createElement('div');
+        tip.className = 'ui-tooltip';
+        tip.setAttribute('popover', 'manual');
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+    }
 }
 
 function show(target) {
