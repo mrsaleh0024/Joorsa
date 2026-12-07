@@ -10,6 +10,7 @@
 
     <x-head.icons />
     <x-head.fonts />
+    <x-head.i18n />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
