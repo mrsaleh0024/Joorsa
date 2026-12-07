@@ -22,6 +22,7 @@
 // CSP build: markup only reads properties and calls bare methods.
 
 import { http, HttpError } from '../lib/http.js';
+import { keyboardInset } from '../lib/viewport.js';
 import { isIrMobile, toLatinDigits, toPersianDigits } from '../lib/persian.js';
 import { t } from '../lib/i18n.js';
 
@@ -430,7 +431,9 @@ export default (Alpine) => Alpine.data('uiForm', () => ({
             // 3) scroll to the first invalid field
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            first.style.scrollMarginTop = `${this.scrollOffset}px`;
+            // Sticky-chrome offset + the open keyboard height, so the
+            // focused field clears both (S04 lib/viewport.js).
+            first.style.scrollMarginTop = `${this.scrollOffset + keyboardInset()}px`;
             first.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
 
             // 4) focus without scrolling again (custom controls focus
