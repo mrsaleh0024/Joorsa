@@ -7,7 +7,9 @@
         "build": "npm run build:fonts && npm run build:brand && npm run build:icons && vite build",
         "build:fonts": "node scripts/build-fonts.mjs",
         "build:brand": "node scripts/build-brand.mjs",
-        "build:icons": "node scripts/build-icons.mjs"
+        "build:icons": "node scripts/build-icons.mjs",
+        "size": "node scripts/report-size.mjs",
+        "verify:jalali": "node scripts/verify-jalali.mjs"
     },
     "dependencies": {
         "@alpinejs/csp": "^3.15.0"
