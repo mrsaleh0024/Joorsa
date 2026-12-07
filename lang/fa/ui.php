@@ -156,4 +156,22 @@ return [
     'layout.shop_registered' => 'ثبت‌شده در جورسا',
     'layout.admin_badge' => 'پنل مدیریت',
 
+    // Money units (S05 4.8) — used by money()/money_compact().
+    'toman' => 'تومان',
+    'million' => 'میلیون',
+    'billion' => 'میلیارد',
+
+    // Relative time (S05 4.8) — used by jrelative(); :n and :time
+    // arrive with Persian digits.
+    'time.just_now' => 'همین الان',
+    'time.minutes_ago' => ':n دقیقه پیش',
+    'time.hours_ago' => ':n ساعت پیش',
+    'time.today_at' => 'امروز :time',
+    'time.yesterday_at' => 'دیروز :time',
+    'time.days_ago' => ':n روز پیش',
+    'time.minutes_later' => ':n دقیقه دیگه',
+    'time.hours_later' => ':n ساعت دیگه',
+    'time.tomorrow_at' => 'فردا :time',
+    'time.days_later' => ':n روز دیگه',
+
 ];
