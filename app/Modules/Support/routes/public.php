@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Support\Http\Controllers\CsrfTokenController;
+use App\Modules\Support\Http\Controllers\FakeOptionsController;
 use App\Modules\Support\Http\Controllers\HomeController;
 use App\Modules\Support\Http\Controllers\StyleGuideController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,11 @@ if (app()->isLocal()) {
         Route::get('/feedback', [StyleGuideController::class, 'feedback'])->name('feedback');
 
         Route::post('/forms', [StyleGuideController::class, 'forms'])->name('forms.submit');
+
+        // Remote-options contract demos (S04 section 3.1); slow=1 and
+        // fail=1 simulate latency and outages.
+        Route::get('/fake/provinces', [FakeOptionsController::class, 'provinces'])->name('fake.provinces');
+        Route::get('/fake/cities', [FakeOptionsController::class, 'cities'])->name('fake.cities');
 
         Route::post('/feedback', [StyleGuideController::class, 'feedbackSubmit'])->name('feedback.submit');
 

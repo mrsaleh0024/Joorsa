@@ -12,11 +12,13 @@
 //   - ↑ ↓ Home End navigation between items
 //
 // CSP build: markup only reads properties and calls bare methods.
+// Positioning lives in lib/anchor.js (extracted in S04 and shared
+// with ui-select / ui-calendar).
+
+import { anchorPopover, presentSheet } from '../lib/anchor.js';
 
 const SHEET_BREAKPOINT = 768;
 const CROWDED_ITEMS = 6;
-const VIEWPORT_MARGIN = 8;
-const GAP = 8;
 
 export default (Alpine) => Alpine.data('uiMenu', () => ({
     open: false,
@@ -44,12 +46,10 @@ export default (Alpine) => Alpine.data('uiMenu', () => ({
             this.sheet = this.wantsSheet(list);
 
             if (this.sheet) {
-                list.classList.add('ui-menu--sheet');
-                list.style.left = '';
-                list.style.top = '';
+                presentSheet(list, 'ui-menu--sheet');
             } else {
                 list.classList.remove('ui-menu--sheet');
-                this.position(trigger, list);
+                anchorPopover(trigger, list, { placement: 'bottom' });
             }
 
             this.focusFirst(list);
@@ -68,50 +68,6 @@ export default (Alpine) => Alpine.data('uiMenu', () => ({
         const crowded = list.querySelectorAll('[data-menu-item]').length > CROWDED_ITEMS;
 
         return crowded && window.innerWidth < SHEET_BREAKPOINT;
-    },
-
-    // Positioning contract: ≤ 60 lines, below the trigger, aligned to
-    // the start edge (RTL ⇒ right edges match), flip up when the
-    // viewport below is too short, never overflow the viewport.
-    position(trigger, list) {
-        if (trigger === null) {
-            return;
-        }
-
-        const viewport = {
-            width: window.innerWidth,
-            height: window.innerHeight,
-        };
-
-        const triggerBox = trigger.getBoundingClientRect();
-
-        // Reset any previous coordinates before measuring.
-        list.style.left = '0px';
-        list.style.top = '0px';
-
-        const size = { width: list.offsetWidth, height: list.offsetHeight };
-
-        // 1) below the trigger; flip up when there is no room.
-        let top = triggerBox.bottom + GAP;
-
-        const flipsUp = top + size.height > viewport.height - VIEWPORT_MARGIN
-            && triggerBox.top - GAP - size.height >= VIEWPORT_MARGIN;
-
-        if (flipsUp) {
-            top = triggerBox.top - GAP - size.height;
-        }
-
-        // 2) start-aligned: right edges match in RTL, left edges in LTR.
-        const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
-
-        let left = rtl ? triggerBox.right - size.width : triggerBox.left;
-
-        // 3) clamp into the viewport.
-        left = Math.min(Math.max(left, VIEWPORT_MARGIN), Math.max(VIEWPORT_MARGIN, viewport.width - size.width - VIEWPORT_MARGIN));
-        top = Math.min(Math.max(top, VIEWPORT_MARGIN), Math.max(VIEWPORT_MARGIN, viewport.height - size.height - VIEWPORT_MARGIN));
-
-        list.style.left = `${Math.round(left)}px`;
-        list.style.top = `${Math.round(top)}px`;
     },
 
     items(list) {

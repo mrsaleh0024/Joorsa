@@ -90,4 +90,15 @@ return [
     'styleguide.forms' => 'فرم‌ها',
     'styleguide.feedback' => 'بازخورد و لایه‌ها',
 
+    // Select (S04).
+    'select.placeholder' => 'انتخاب کنید',
+    'select.search' => 'جستجو',
+    'select.empty' => 'چیزی پیدا نشد؛ املای دیگه‌ای امتحان کنید.',
+    'select.loading' => 'در حال بارگذاری…',
+    'select.error' => 'لیست بارگذاری نشد. دوباره امتحان کنید.',
+    'select.retry' => 'تلاش دوباره',
+    'select.dependent_hint' => 'اول :parent رو انتخاب کنید',
+    'select.clear' => 'پاک کردن انتخاب',
+    'select.too_many' => 'نتیجه‌ها زیاده؛ برای دیدن بقیه جستجو کنید.',
+
 ];

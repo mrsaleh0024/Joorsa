@@ -1094,4 +1094,174 @@
     .ui-copy[data-copied] .ui-copy__done {
         display: block;
     }
+    /*
+     * ui-select (S04) - one native popover: anchored on desktop,
+     * full-width bottom sheet on mobile (.ui-select--sheet).
+     */
+    .ui-select {
+        display: none;
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: var(--text-primary);
+    }
+
+    .ui-select:popover-open {
+        display: block;
+    }
+
+    .ui-select__scrim {
+        display: none;
+    }
+
+    .ui-select__card {
+        inline-size: min(20rem, calc(100vw - 1rem));
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-card);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+    }
+
+    .ui-select__search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-block-end: 1px solid var(--border-default);
+        padding: 0.25rem 0.5rem 0.25rem 1rem;
+    }
+
+    .ui-select__search-wrap:has(input[hidden]) {
+        display: none;
+    }
+
+    .ui-select__listbox {
+        max-block-size: min(24rem, 50dvh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.5rem;
+    }
+
+    .ui-select__option {
+        display: flex;
+        min-height: 3rem;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: var(--radius-button);
+        padding-inline: 0.75rem;
+        font-size: var(--text-body);
+        cursor: pointer;
+    }
+
+    .ui-select__option:hover {
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-select__option--selected {
+        background-color: var(--action-subtle);
+        font-weight: 700;
+        color: var(--brand-action);
+    }
+
+    .ui-select__option--disabled {
+        color: var(--text-disabled);
+        cursor: not-allowed;
+    }
+
+    .ui-select__option--disabled:hover {
+        background-color: transparent;
+    }
+
+    .ui-select__check {
+        flex: none;
+        color: var(--brand-action);
+    }
+
+    .ui-select__option-label {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .ui-select__option-hint {
+        flex: none;
+        font-size: var(--text-caption);
+        color: var(--text-secondary);
+    }
+
+    .ui-select__note {
+        padding: 0.75rem;
+        font-size: var(--text-caption);
+        color: var(--text-secondary);
+        text-align: center;
+    }
+
+    .ui-select__status {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .ui-select__error {
+        font-size: var(--text-small);
+        color: var(--danger-fg);
+    }
+
+    .ui-select__retry {
+        align-self: flex-start;
+        border-radius: var(--radius-button);
+        border: 1px solid var(--border-input);
+        background-color: var(--bg-surface);
+        min-height: 2.75rem;
+        padding-inline: 1rem;
+        font-size: var(--text-small);
+        font-weight: 500;
+        color: var(--brand-action);
+    }
+
+    .ui-select__retry:hover {
+        background-color: var(--bg-subtle);
+    }
+
+    /* Mobile: the same popover presented as a bottom sheet */
+    .ui-select--sheet {
+        inset: auto 0 0 0;
+        left: 0;
+        top: auto;
+    }
+
+    .ui-select--sheet .ui-select__scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: var(--overlay);
+    }
+
+    .ui-select--sheet .ui-select__card {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+        animation: ui-sheet-in var(--dur-slow) var(--ease-out);
+    }
+
+    .ui-select--sheet .ui-select__listbox {
+        max-block-size: 60dvh;
+    }
+
+    .ui-select--sheet .ui-select__search-wrap {
+        display: flex;
+        padding: 0.5rem;
+    }
+
+    .ui-select--sheet .ui-select__search-wrap:has(input[hidden]) {
+        display: flex;
+        border-block-end: 1px solid var(--border-default);
+    }
 }
+

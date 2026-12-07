@@ -45,6 +45,17 @@
                 'customer_restored' => __('ui.toast.customer_restored'),
                 'undo' => __('ui.toast.undo'),
             ],
+            'select' => [
+                'placeholder' => __('ui.select.placeholder'),
+                'search' => __('ui.select.search'),
+                'empty' => __('ui.select.empty'),
+                'loading' => __('ui.select.loading'),
+                'error' => __('ui.select.error'),
+                'retry' => __('ui.select.retry'),
+                'dependent_hint' => __('ui.select.dependent_hint'),
+                'clear' => __('ui.select.clear'),
+                'too_many' => __('ui.select.too_many'),
+            ],
         ],
     ];
 @endphp
