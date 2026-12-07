@@ -633,4 +633,69 @@
             flex: 1 1 auto;
         }
     }
+
+    /*
+     * ==================================================================
+     * S03 — Popover menu
+     * ==================================================================
+     *
+     * The popover element itself is native (top layer, light dismiss).
+     * Only the look and the sheet-mode layout are ours. Positioning in
+     * menu mode comes from ui-menu.js; sheet mode pins the popover to
+     * the bottom edge and shows the scrim.
+     */
+
+    .ui-menu {
+        border: none;
+        padding: 0;
+        background-color: transparent;
+    }
+
+    .ui-menu:popover-open {
+        position: fixed;
+        margin: 0;
+        inset: auto;
+    }
+
+    .ui-menu__card {
+        max-block-size: min(24rem, 80dvh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        min-inline-size: 12rem;
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-card);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        padding-block: 0.5rem;
+    }
+
+    .ui-menu__scrim {
+        display: none;
+    }
+
+    /* Sheet mode (mobile, crowded menus): pinned to the bottom */
+    .ui-menu--sheet:popover-open {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        inline-size: 100%;
+    }
+
+    .ui-menu--sheet .ui-menu__scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: var(--overlay);
+    }
+
+    .ui-menu--sheet .ui-menu__card {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border: none;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+        padding-block-end: max(0.5rem, env(safe-area-inset-bottom));
+    }
 }
