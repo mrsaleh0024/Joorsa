@@ -1,0 +1,173 @@
+{
+  "brand": "JOORSA / جورسا",
+  "source": "00-original-user-approved-logo.webp",
+  "principles": {
+    "symbol_consistency": "All exported symbol assets are cropped from the same user-approved source artwork.",
+    "symbol_colors": "Unchanged from the uploaded source in color variants.",
+    "true_vector": false
+  },
+  "colors": {
+    "brand_navy": "#14263D",
+    "brand_blue": "#315FDB",
+    "growth_teal_source_artwork": "Preserved as in the approved logo source"
+  },
+  "assets": [
+    {
+      "file": "01-logo-horizontal-color-transparent.png",
+      "purpose": "Primary horizontal logo on any background",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "02-logo-horizontal-color-white-bg.jpg",
+      "purpose": "Primary horizontal logo for white-only contexts",
+      "format": "JPG",
+      "transparent": false
+    },
+    {
+      "file": "03-wordmark-persian-english-transparent.png",
+      "purpose": "Persian and English wordmark without symbol",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "04-symbol-transparent.png",
+      "purpose": "Standalone symbol",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "05-symbol-square-transparent-1024.png",
+      "purpose": "Centered symbol in square transparent canvas",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "06-logo-stacked-transparent.png",
+      "purpose": "Vertical stacked lockup",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "07-logo-dark-ui-transparent-white-type.png",
+      "purpose": "Dark surfaces; original emblem and white lettering",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "08-logo-dark-ui-navy-bg.jpg",
+      "purpose": "Dark navy background version",
+      "format": "JPG",
+      "transparent": false
+    },
+    {
+      "file": "09-logo-monochrome-navy-transparent.png",
+      "purpose": "Single-color navy full logo",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "10-logo-monochrome-white-transparent.png",
+      "purpose": "Single-color white full logo",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "11-app-icon-1024.png",
+      "purpose": "Master app icon",
+      "format": "PNG",
+      "transparent": false,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "12-pwa-icon-512.png",
+      "purpose": "PWA icon",
+      "format": "PNG",
+      "transparent": false,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "13-pwa-icon-192.png",
+      "purpose": "PWA icon",
+      "format": "PNG",
+      "transparent": false,
+      "size": [
+        192,
+        192
+      ]
+    },
+    {
+      "file": "14-apple-touch-icon-180.png",
+      "purpose": "Apple touch icon",
+      "format": "PNG",
+      "transparent": false,
+      "size": [
+        180,
+        180
+      ]
+    },
+    {
+      "file": "15-favicon-48.png",
+      "purpose": "Favicon PNG",
+      "format": "PNG",
+      "transparent": false,
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "file": "16-favicon-32.png",
+      "purpose": "Favicon PNG",
+      "format": "PNG",
+      "transparent": false,
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "17-favicon.ico",
+      "purpose": "Multi-resolution browser favicon",
+      "format": "ICO",
+      "transparent": false
+    },
+    {
+      "file": "18-symbol-monochrome-navy-transparent.png",
+      "purpose": "Standalone single-color navy symbol",
+      "format": "PNG",
+      "transparent": true
+    },
+    {
+      "file": "19-symbol-monochrome-white-transparent.png",
+      "purpose": "Standalone single-color white symbol",
+      "format": "PNG",
+      "transparent": true
+    }
+  ],
+  "web_snippets": {
+    "favicon_html": [
+      "<link rel=\"icon\" type=\"image/x-icon\" href=\"/assets/17-favicon.ico\">",
+      "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/assets/16-favicon-32.png\">",
+      "<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/assets/14-apple-touch-icon-180.png\">"
+    ],
+    "pwa_manifest_icons": [
+      {
+        "src": "/assets/13-pwa-icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "/assets/12-pwa-icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  }
+}
