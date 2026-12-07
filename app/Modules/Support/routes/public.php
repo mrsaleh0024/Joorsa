@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Support\Http\Controllers\CsrfTokenController;
 use App\Modules\Support\Http\Controllers\HomeController;
+use App\Modules\Support\Http\Controllers\StyleGuideController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -14,3 +15,21 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/csrf-token', CsrfTokenController::class)
     ->name('csrf-token')
     ->middleware('throttle:30,1');
+
+/*
+ | Local-only style guide (S02 section 3.7). The whole /_ui group is
+ | registered exclusively in local environments; anywhere else these
+ | paths answer 404. Sections S03/S04 add their own pages here.
+ */
+if (app()->isLocal()) {
+    Route::prefix('_ui')->name('ui.')->group(function (): void {
+        Route::get('/', [StyleGuideController::class, 'index'])->name('index');
+        Route::get('/forms', [StyleGuideController::class, 'forms'])->name('forms');
+
+        Route::post('/forms', [StyleGuideController::class, 'forms'])->name('forms.submit');
+
+        Route::post('/simulate/{scenario}', [StyleGuideController::class, 'simulate'])
+            ->name('simulate')
+            ->whereIn('scenario', ['419', '422', '429', '500', 'slow']);
+    });
+}

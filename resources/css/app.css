@@ -207,6 +207,11 @@
         color: var(--text-primary);
     }
 
+    /* Alpine x-cloak: stay hidden until Alpine initializes */
+    [x-cloak] {
+        display: none !important;
+    }
+
     /* Controls: no native chrome anywhere (N3) */
     button,
     input,
