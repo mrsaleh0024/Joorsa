@@ -11,6 +11,9 @@
             <li>
                 <a href="{{ route('public.ui.forms') }}" class="font-medium text-action underline underline-offset-4">فرم‌ها و کامپوننت‌های ورودی (S02)</a>
             </li>
+            <li>
+                <a href="{{ route('public.ui.feedback') }}" class="font-medium text-action underline underline-offset-4">{{ __('ui.styleguide.feedback') }} (S03)</a>
+            </li>
         </ul>
     </div>
 @endsection

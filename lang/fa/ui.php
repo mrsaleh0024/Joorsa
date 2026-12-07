@@ -72,8 +72,22 @@ return [
     'copy.done' => 'کپی شد',
     'copy.failed' => 'کپی نشد؛ متن رو دستی انتخاب کنید',
 
+    // Toasts and confirmations (S03; texts from docs/02 section 4).
+    'toast.saved' => 'ذخیره شد',
+    'toast.link_copied' => 'لینک کپی شد',
+    'toast.offer_expiring' => 'مهلت این پیشنهاد ویژه رو به تمومه',
+    'toast.not_saved' => 'ذخیره نشد؛ یه بار دیگه امتحان کنید',
+    'toast.customer_deleted' => 'مشتری حذف شد',
+    'toast.customer_restored' => 'مشتری برگردونده شد',
+    'toast.undo' => 'برگرد',
+    'confirm.delete_invoice_title' => 'این فاکتور حذف بشه؟',
+    'confirm.delete_invoice_body' => 'حذف قابل برگشت نیست.',
+    'confirm.send_title' => 'برای مشتری ارسال بشه؟',
+    'confirm.send_body' => 'لینک فاکتور برای مشتری فرستاده می‌شه.',
+
     // Style guide (local only).
     'styleguide.title' => 'راهنمای استایل',
     'styleguide.forms' => 'فرم‌ها',
+    'styleguide.feedback' => 'بازخورد و لایه‌ها',
 
 ];

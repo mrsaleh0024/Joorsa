@@ -6,7 +6,7 @@ namespace App\Modules\Support\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 /**
@@ -24,6 +24,22 @@ final class StyleGuideController
     public function forms(): View
     {
         return view('modules.support.ui.forms');
+    }
+
+    public function feedback(): View
+    {
+        return view('modules.support.ui.feedback');
+    }
+
+    /**
+     * Lands the S03 flash demo: redirects back with a server toast
+     * set through the toast() helper. Local only.
+     */
+    public function feedbackSubmit(): RedirectResponse
+    {
+        toast('success', __('ui.toast.saved'));
+
+        return redirect()->route('public.ui.feedback');
     }
 
     /**

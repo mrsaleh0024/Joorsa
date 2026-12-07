@@ -25,8 +25,11 @@ if (app()->isLocal()) {
     Route::prefix('_ui')->name('ui.')->group(function (): void {
         Route::get('/', [StyleGuideController::class, 'index'])->name('index');
         Route::get('/forms', [StyleGuideController::class, 'forms'])->name('forms');
+        Route::get('/feedback', [StyleGuideController::class, 'feedback'])->name('feedback');
 
         Route::post('/forms', [StyleGuideController::class, 'forms'])->name('forms.submit');
+
+        Route::post('/feedback', [StyleGuideController::class, 'feedbackSubmit'])->name('feedback.submit');
 
         Route::post('/simulate/{scenario}', [StyleGuideController::class, 'simulate'])
             ->name('simulate')

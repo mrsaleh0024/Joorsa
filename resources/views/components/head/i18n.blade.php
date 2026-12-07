@@ -27,10 +27,23 @@
             'confirm' => [
                 'unsaved_title' => __('ui.confirm.unsaved_title'),
                 'unsaved_body' => __('ui.confirm.unsaved_body'),
+                'delete_invoice_title' => __('ui.confirm.delete_invoice_title'),
+                'delete_invoice_body' => __('ui.confirm.delete_invoice_body'),
+                'send_title' => __('ui.confirm.send_title'),
+                'send_body' => __('ui.confirm.send_body'),
             ],
             'copy' => [
                 'done' => __('ui.copy.done'),
                 'failed' => __('ui.copy.failed'),
+            ],
+            'toast' => [
+                'saved' => __('ui.toast.saved'),
+                'link_copied' => __('ui.toast.link_copied'),
+                'offer_expiring' => __('ui.toast.offer_expiring'),
+                'not_saved' => __('ui.toast.not_saved'),
+                'customer_deleted' => __('ui.toast.customer_deleted'),
+                'customer_restored' => __('ui.toast.customer_restored'),
+                'undo' => __('ui.toast.undo'),
             ],
         ],
     ];
