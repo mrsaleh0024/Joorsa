@@ -861,4 +861,31 @@
         -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
     }
+
+    /*
+     * ==================================================================
+     * S03 — Skeletons (gentle opacity pulse, static with reduced motion)
+     * ==================================================================
+     */
+
+    .ui-skeleton {
+        background-color: var(--bg-subtle);
+        animation: ui-skeleton-pulse 1.6s var(--ease-out) infinite;
+    }
+
+    @keyframes ui-skeleton-pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.6;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-skeleton {
+            animation: none;
+        }
+    }
 }

@@ -54,6 +54,20 @@ return [
     'confirm.unsaved_title' => 'تغییراتتون ذخیره نشده. خارج بشید؟',
     'confirm.unsaved_body' => 'اگه خارج بشید، چیزی که نوشتون نمونه.',
 
+    // Empty states (S03; texts from docs/02 section 4).
+    'empty.invoices.title' => 'هنوز فاکتوری نساختید',
+    'empty.invoices.body' => 'اولین فاکتورتون کمتر از یه دقیقه طول می‌کشه.',
+    'empty.customers.title' => 'مشتری‌ها اینجا جمع می‌شن',
+    'empty.customers.body' => 'با اولین فاکتور، مشتری‌ها خودشون اضافه می‌شن؛ یا همین الان مشتری‌های قبلی رو وارد کنید.',
+    'empty.today.title' => 'امروز فرصت باز ندارید',
+    'empty.today.body' => 'فاکتور تازه بفرستید تا جورسا براتون زیر نظر بگیره.',
+    'empty.search.title' => 'چیزی پیدا نشد',
+    'empty.search.body' => 'املای دیگه‌ای امتحان کنید.',
+    'empty.products.title' => 'لیست محصولات خالیه',
+    'empty.products.body' => 'لازم نیست از اول لیست بسازید؛ با هر فاکتور خودش پر می‌شه.',
+    'action.new_invoice' => 'فاکتور جدید',
+    'action.add_customer' => 'افزودن مشتری',
+
     // Style guide (local only).
     'styleguide.title' => 'راهنمای استایل',
     'styleguide.forms' => 'فرم‌ها',
