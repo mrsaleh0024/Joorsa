@@ -4,10 +4,18 @@ declare(strict_types=1);
 
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SpeculationRules;
+use App\Modules\Support\Exceptions\BusinessRuleException;
+use App\Modules\Support\Exceptions\ErrorRenderer;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Session\TokenMismatchException;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -29,7 +37,29 @@ return Application::configure(basePath: dirname(__DIR__))
         ))));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Fetch clients identify themselves through X-Requested-With;
+        // both get the JSON error contract of the central renderer.
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request) => $request->expectsJson()
+                || $request->header('X-Requested-With') !== null,
         );
+
+        // Every response shape comes from the central renderer
+        // (S05 4.5); it returns null when the framework default is
+        // the right answer (validation redirects, debug pages).
+        $exceptions->render(
+            fn (Throwable $e, Request $request) => app(ErrorRenderer::class)->render($e, $request),
+        );
+
+        // Expected, recoverable failures never hit the error log
+        // (S05 4.5.5) — they are answered, not investigated.
+        $exceptions->dontReport([
+            AuthenticationException::class,
+            AuthorizationException::class,
+            BusinessRuleException::class,
+            NotFoundHttpException::class,
+            TooManyRequestsHttpException::class,
+            TokenMismatchException::class,
+            ValidationException::class,
+        ]);
     })->create();

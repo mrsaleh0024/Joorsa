@@ -43,9 +43,26 @@ return [
     'SERVER_ERROR' => 'این مشکل از طرف ماست، نه شما. اگه تکرار شد، شناسه :error_id رو برای پشتیبانی بفرستید.',
     'CONFLICT' => 'این مورد هم‌زمان توسط کس دیگه‌ای تغییر کرد. نسخه جدید رو ببینید و دوباره بزنید.',
 
-    // Upload validation (S04 client pipeline; server re-checks).
-    'UPLOAD_TYPE' => 'این فایل عکس نیست؛ فقط JPG، PNG یا WebP انتخاب کنید.',
-    'UPLOAD_TOO_LARGE' => 'حجم عکس از سقف :max بیشتره؛ عکس کوچک‌تری انتخاب کنید.',
+    // Central renderer codes (S05 section 8; 02 section 4 wording).
+    'VALIDATION_FAILED' => 'چند مورد نیاز به اصلاح دارد.',
+    'UNAUTHENTICATED' => 'برای ادامه وارد شوید.',
+    'PERMISSION_DENIED' => 'به این بخش دسترسی ندارید. برای دسترسی با مالک فروشگاه صحبت کنید.',
+    'NOT_FOUND' => 'این مورد پیدا نشد؛ شاید حذف یا جابه‌جا شده.',
+    'SERVICE_UNAVAILABLE' => 'فعلاً در دسترس نیست؛ چند دقیقه دیگه دوباره امتحان کنید.',
+
+    // Upload validation (server re-check; 02 section 4 wording).
+    'UPLOAD_TYPE' => 'این نوع فایل پشتیبانی نمی‌شه؛ عکس JPG یا PNG بفرستید.',
+    'UPLOAD_TOO_LARGE' => 'حجم فایل زیاده. عکس کوچک‌تری بفرستید (حداکثر :max مگابایت).',
+
+    // Business codes (02 section 4).
+    'INVOICE_ALREADY_PAID' => 'این فاکتور قبلاً پرداخت شده؛ دیگه قابل ویرایش نیست.',
+    'INVOICE_EXPIRED' => 'مهلت این پیشنهاد تموم شده. از فروشنده بخواید لینک تازه بفرسته.',
+    'CUSTOMER_PHONE_EXISTS' => 'مشتری‌ای با این شماره دارید: :name. بازش کنم؟',
+    'CUSTOMER_DO_NOT_CONTACT' => 'این مشتری گفته پیام نمی‌خواد؛ پیگیری براش غیرفعاله.',
+    'CONTACT_DAILY_LIMIT' => 'سقف پیگیری امروز (:limit نفر) پر شده. فردا ادامه بدید یا سقف رو در تنظیمات عوض کنید.',
+    'CONTACT_TOO_SOON' => ':days روز پیش به این مشتری پیام دادید؛ کمی صبر کنید.',
+    'SHOP_BLOCKED' => 'این فروشگاه فعلاً در دسترس نیست.',
+    'LINK_UNAVAILABLE' => 'این لینک دیگه فعال نیست. از فروشنده یه لینک تازه بخواید.',
 
     // Full error pages (S04 section 4.6; central renderer S05 passes
     // the variables).
