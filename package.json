@@ -4,7 +4,7 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "npm run build:fonts && npm run build:brand && vite build",
+        "build": "npm run build:fonts && npm run build:brand && npm run build:icons && vite build",
         "build:fonts": "node scripts/build-fonts.mjs",
         "build:brand": "node scripts/build-brand.mjs",
         "build:icons": "node scripts/build-icons.mjs"
