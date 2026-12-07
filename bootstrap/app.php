@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SpeculationRules;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+
+        // Prefetch rules for authenticated app pages (S04 4.7);
+        // skipped automatically for Save-Data clients.
+        $middleware->web(append: [SpeculationRules::class]);
 
         // Trust proxies from TRUSTED_PROXIES (comma-separated) when
         // deployed behind nginx or a load balancer.

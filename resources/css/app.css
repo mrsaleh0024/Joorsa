@@ -1436,5 +1436,314 @@
         animation: ui-sheet-in var(--dur-slow) var(--ease-out);
     }
 
+    /*
+     * Same-document view transitions (S04 section 4.7): a short
+     * cross-fade of the root content only. The top bar and tab bar
+     * carry stable view-transition-names and never animate. Browsers
+     * without support navigate normally.
+     */
+    @view-transition {
+        navigation: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 150ms;
+        }
+
+        ::view-transition-group(topbar),
+        ::view-transition-image-pair(topbar),
+        ::view-transition-old(topbar),
+        ::view-transition-new(topbar),
+        ::view-transition-group(tabbar),
+        ::view-transition-image-pair(tabbar),
+        ::view-transition-old(tabbar),
+        ::view-transition-new(tabbar) {
+            animation: none;
+        }
+    }
+
+    /*
+     * Connectivity banner (S04 section 4.8): fixed under the top bar
+     * and safe area; role=status; never a toast.
+     */
+    .ui-network-banner {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + var(--header-h, 56px) + 0.5rem);
+        inset-inline: 0;
+        margin-inline: auto;
+        display: flex;
+        width: fit-content;
+        max-inline-size: calc(100vw - 1.5rem);
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-default);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        padding: 0.625rem 1rem;
+        font-size: var(--text-small);
+        color: var(--text-primary);
+        z-index: 40;
+    }
+
+    .ui-network-banner[data-state='offline'] .ui-network-banner__icon {
+        color: var(--danger-fg);
+    }
+
+    .ui-network-banner[data-state='online'] {
+        border-color: var(--success-border);
+        background-color: var(--success-bg);
+        color: var(--success-fg);
+    }
+
+    .ui-network-banner[data-state='online'] .ui-network-banner__icon {
+        display: none;
+    }
+
+    /*
+     * App shell pieces (S04 section 4.5). The shell is a grid that
+     * becomes two columns (sidebar + content) from lg up.
+     */
+    .app-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .app-shell__topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        block-size: var(--header-h);
+        padding-inline: 0.75rem;
+        padding-block-start: env(safe-area-inset-top, 0px);
+        background-color: var(--bg-surface);
+        border-block-end: 1px solid var(--border-default);
+        view-transition-name: topbar;
+    }
+
+    .app-shell__title {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: var(--text-title-sm);
+        font-weight: 700;
+        color: var(--brand-primary);
+    }
+
+    .app-shell__actions {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .app-shell__body {
+        flex: 1;
+        width: 100%;
+        max-inline-size: 70rem; /* 1120 */
+        margin-inline: auto;
+        padding-inline: 1rem;
+        /* tab bar + safe area + breathing room; action bar adds its own */
+        padding-block-end: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+    }
+
+    /* Tab bar (mobile only, below lg) */
+    .app-shell__tabbar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 30;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+        block-size: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+        padding-block-end: env(safe-area-inset-bottom, 0px);
+        background-color: var(--bg-surface);
+        border-block-start: 1px solid var(--border-default);
+        view-transition-name: tabbar;
+    }
+
+    .app-tab {
+        position: relative;
+        display: flex;
+        min-inline-size: 3rem;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.125rem;
+        font-size: var(--text-caption);
+        color: var(--text-secondary);
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .app-tab__label {
+        font-weight: 500;
+    }
+
+    .app-tab[aria-current='page'] {
+        color: var(--brand-action);
+    }
+
+    .app-tab[aria-current='page'] .app-tab__label {
+        font-weight: 700;
+    }
+
+    /* Active marker: a line above the tab — never color alone. */
+    .app-tab::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        inset-inline: 1.25rem;
+        block-size: 0.1875rem;
+        border-radius: var(--radius-pill);
+        background-color: transparent;
+    }
+
+    .app-tab[aria-current='page']::before {
+        background-color: var(--brand-action);
+    }
+
+    /* The raised primary ＋ action */
+    .app-tabbar__primary {
+        flex: none;
+        align-self: center;
+        display: inline-flex;
+        margin-block-end: 1.5rem;
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--brand-action);
+        color: var(--text-on-dark);
+        box-shadow: var(--shadow-md);
+        transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+
+    .app-tabbar__primary:hover {
+        background-color: var(--action-hover);
+    }
+
+    .app-tabbar__primary:active {
+        transform: scale(0.96);
+    }
+
+    /* Sticky action bar: fixed above the tab bar on mobile, sticky at
+       the bottom of the content column on desktop. */
+    .app-action-bar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        padding: 0.75rem 1rem;
+        background: linear-gradient(to top, var(--bg-main) 70%, transparent);
+    }
+
+    .app-action-bar .ui-btn,
+    .app-action-bar > a,
+    .app-action-bar > button {
+        inline-size: 100%;
+    }
+
+    /* Content clears the fixed action bar on mobile (tab bar + safe
+       area + action bar height + 16px, S04 section 4.5 rule 4). */
+    .app-shell__body.has-action-bar {
+        padding-block-end: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 4.5rem + 1rem);
+    }
+
+    /* Keyboard open (lib/viewport.js): tab bar hides, action bar pins
+       above the keyboard, content keeps breathing room. */
+    html.kb-open .app-shell__tabbar {
+        display: none;
+    }
+
+    html.kb-open .app-action-bar {
+        bottom: var(--kb-inset, 0px);
+    }
+
+    html.kb-open .app-shell__body {
+        padding-block-end: calc(var(--kb-inset, 0px) + 5rem);
+    }
+
+    @media (min-width: 64rem) {
+        .app-shell {
+            display: grid;
+            grid-template-columns: 15rem 1fr; /* 240 + content */
+        }
+
+        .app-shell__topbar {
+            grid-column: 2;
+        }
+
+        .app-shell__sidebar {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            display: flex;
+            flex-direction: column;
+            border-inline-end: 1px solid var(--border-default);
+            background-color: var(--bg-surface);
+            padding: 1rem 0.75rem;
+            min-height: 100dvh;
+        }
+
+        .app-shell__tabbar {
+            display: none;
+        }
+
+        .app-shell__body {
+            grid-column: 2;
+            padding-block-end: 3rem;
+        }
+
+        .app-action-bar {
+            position: sticky;
+            bottom: 0;
+            inset-inline: auto;
+            z-index: 20;
+            padding: 0.75rem 0;
+            background: linear-gradient(to top, var(--bg-main) 70%, transparent);
+        }
+
+        html.kb-open .app-action-bar {
+            bottom: 0;
+        }
+
+        html.kb-open .app-shell__body {
+            padding-block-end: 5rem;
+        }
+    }
+
+    .app-sidebar__item {
+        display: flex;
+        min-height: 3rem;
+        align-items: center;
+        gap: 0.75rem;
+        border-radius: var(--radius-button);
+        padding-inline: 0.875rem;
+        font-size: var(--text-body);
+        color: var(--text-on-subtle);
+        transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .app-sidebar__item:hover {
+        background-color: var(--bg-subtle);
+        color: var(--text-primary);
+    }
+
+    .app-sidebar__item[aria-current='page'] {
+        background-color: var(--action-subtle);
+        font-weight: 700;
+        color: var(--brand-action);
+    }
+
 }
 

@@ -31,6 +31,7 @@ return [
     'action.filter' => 'فیلتر',
     'action.send' => 'ارسال',
     'action.add' => 'افزودن',
+    'action.home' => 'صفحه اصلی',
     'action.cancel' => 'انصراف',
     'action.confirm' => 'تأیید',
     'action.stay' => 'ماندن',
@@ -84,11 +85,17 @@ return [
     'confirm.delete_invoice_body' => 'حذف قابل برگشت نیست.',
     'confirm.send_title' => 'برای مشتری ارسال بشه؟',
     'confirm.send_body' => 'لینک فاکتور برای مشتری فرستاده می‌شه.',
+    'confirm.logout_title' => 'از حسابتون خارج بشید؟',
+    'confirm.logout_body' => 'برای برگشتن دوباره وارد می‌شید.',
 
     // Style guide (local only).
     'styleguide.title' => 'راهنمای استایل',
     'styleguide.forms' => 'فرم‌ها',
     'styleguide.feedback' => 'بازخورد و لایه‌ها',
+    'styleguide.selects' => 'انتخابگرها و تقویم',
+    'styleguide.uploader' => 'آپلودر',
+    'styleguide.layouts' => 'پوسته‌های صفحه',
+    'styleguide.errors' => 'صفحه‌های خطا',
 
     // Select (S04).
     'select.placeholder' => 'انتخاب کنید',
@@ -123,5 +130,30 @@ return [
     'uploader.uploading' => 'در حال ارسال… :percent٪',
     'uploader.decode_failed' => 'این عکس باز نشد؛ عکس دیگه‌ای انتخاب کنید.',
     'uploader.final_size' => 'حجم نهایی: :size',
+
+    // Navigation (S04; route names are the contract of S07+).
+    'nav.today' => 'امروز',
+    'nav.invoices' => 'فاکتورها',
+    'nav.new_invoice' => 'فاکتور جدید',
+    'nav.customers' => 'مشتری‌ها',
+    'nav.catalog' => 'محصولات',
+    'nav.leads' => 'استعلام‌ها',
+    'nav.segments' => 'دسته‌ها',
+    'nav.team' => 'تیم',
+    'nav.settings' => 'تنظیمات',
+    'nav.help' => 'راهنما',
+    'nav.logout' => 'خروج',
+
+    // Layout chrome (S04).
+    'layout.skip' => 'پرش به محتوا',
+    'layout.back' => 'بازگشت',
+    'layout.menu' => 'منو',
+    'layout.more' => 'بیشتر',
+    'layout.offline' => 'اینترنت قطع است',
+    'layout.online_again' => 'دوباره وصل شدید',
+    'layout.powered_by' => 'ساخته‌شده با جورسا',
+    'layout.shop_verified' => 'تأییدشده',
+    'layout.shop_registered' => 'ثبت‌شده در جورسا',
+    'layout.admin_badge' => 'پنل مدیریت',
 
 ];

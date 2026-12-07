@@ -56,6 +56,10 @@
                 'clear' => __('ui.select.clear'),
                 'too_many' => __('ui.select.too_many'),
             ],
+            'layout' => [
+                'offline' => __('ui.layout.offline'),
+                'online_again' => __('ui.layout.online_again'),
+            ],
             'uploader' => [
                 'choose' => __('ui.uploader.choose'),
                 'replace' => __('ui.uploader.replace'),
