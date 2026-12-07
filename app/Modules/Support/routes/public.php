@@ -39,6 +39,15 @@ if (app()->isLocal()) {
 
         Route::post('/feedback', [StyleGuideController::class, 'feedbackSubmit'])->name('feedback.submit');
 
+        // Selects / calendar / uploader / layouts / errors (S04).
+        Route::get('/select', [StyleGuideController::class, 'selects'])->name('select');
+        Route::get('/uploader', [StyleGuideController::class, 'uploader'])->name('uploader');
+        Route::get('/layouts', [StyleGuideController::class, 'layouts'])->name('layouts');
+        Route::get('/layouts/auth', [StyleGuideController::class, 'layoutsAuth'])->name('layouts.auth');
+        Route::get('/layouts/public', [StyleGuideController::class, 'layoutsPublic'])->name('layouts.public');
+        Route::get('/layouts/admin', [StyleGuideController::class, 'layoutsAdmin'])->name('layouts.admin');
+        Route::get('/errors/{code}', [StyleGuideController::class, 'errors'])->name('errors');
+
         Route::post('/simulate/{scenario}', [StyleGuideController::class, 'simulate'])
             ->name('simulate')
             ->whereIn('scenario', ['419', '422', '429', '500', 'slow']);

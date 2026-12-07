@@ -42,6 +42,58 @@ final class StyleGuideController
         return redirect()->route('public.ui.feedback');
     }
 
+    /** Selects + calendar (S04). */
+    public function selects(): View
+    {
+        return view('modules.support.ui.selects');
+    }
+
+    /** Uploader (S04). */
+    public function uploader(): View
+    {
+        return view('modules.support.ui.uploader');
+    }
+
+    /** Layout shells overview (S04). */
+    public function layouts(): View
+    {
+        return view('modules.support.ui.layouts');
+    }
+
+    /** Full auth shell sample (S04). */
+    public function layoutsAuth(): View
+    {
+        return view('modules.support.ui.layout-auth');
+    }
+
+    /** Full public shell sample (S04). */
+    public function layoutsPublic(): View
+    {
+        return view('modules.support.ui.layout-public');
+    }
+
+    /** Full admin shell sample (S04). */
+    public function layoutsAdmin(): View
+    {
+        return view('modules.support.ui.layout-admin');
+    }
+
+    /**
+     * Render one error page with sample data (S04 section 4.6): the
+     * same views Laravel picks up for real HttpExceptions; the central
+     * renderer (S05) passes the real values.
+     */
+    public function errors(string $code): View
+    {
+        abort_unless(in_array($code, ['403', '404', '419', '429', '500', '503'], true), 404);
+
+        return view("errors.{$code}", [
+            'errorId' => '01JDEMOPAGE1',
+            'retryAfter' => 30,
+            'message' => null,
+        ]);
+    }
+
     /**
      * Backend error-contract simulations for http.js / ui-form
      * (acceptance criteria S02 section 8). Local only.
