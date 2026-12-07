@@ -698,4 +698,31 @@
         border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
         padding-block-end: max(0.5rem, env(safe-area-inset-bottom));
     }
+
+    /*
+     * ==================================================================
+     * S03 — Global tooltip (one shared popover=manual element created
+     * by ui-tooltip.js; pointer-fine devices only)
+     * ==================================================================
+     */
+
+    .ui-tooltip {
+        border: none;
+        padding: 0.375rem 0.625rem;
+        max-inline-size: 16rem;
+        background-color: var(--brand-primary);
+        color: var(--text-on-dark);
+        border-radius: var(--radius-button);
+        font-size: var(--text-small);
+        line-height: 1.7;
+        font-weight: 500;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+    }
+
+    .ui-tooltip:popover-open {
+        position: fixed;
+        margin: 0;
+        inset: auto;
+    }
 }
