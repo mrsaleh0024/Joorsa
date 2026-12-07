@@ -35,6 +35,10 @@ export function t(key, params = {}) {
         dictionary,
     );
 
+    if (Array.isArray(value)) {
+        return value;
+    }
+
     if (typeof value !== 'string') {
         return key;
     }

@@ -56,6 +56,20 @@
                 'clear' => __('ui.select.clear'),
                 'too_many' => __('ui.select.too_many'),
             ],
+            'calendar' => [
+                'placeholder' => __('ui.calendar.placeholder'),
+                'months' => __('ui.calendar.months'),
+                'weekdays' => __('ui.calendar.weekdays'),
+                'weekdays_short' => __('ui.calendar.weekdays_short'),
+                'today' => __('ui.calendar.today'),
+                'tomorrow' => __('ui.calendar.tomorrow'),
+                'plus7' => __('ui.calendar.plus7'),
+                'prev_month' => __('ui.calendar.prev_month'),
+                'next_month' => __('ui.calendar.next_month'),
+                'choose_month' => __('ui.calendar.choose_month'),
+                'choose_year' => __('ui.calendar.choose_year'),
+                'clear' => __('ui.calendar.clear'),
+            ],
         ],
     ];
 @endphp

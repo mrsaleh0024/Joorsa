@@ -101,4 +101,18 @@ return [
     'select.clear' => 'پاک کردن انتخاب',
     'select.too_many' => 'نتیجه‌ها زیاده؛ برای دیدن بقیه جستجو کنید.',
 
+    // Calendar (S04).
+    'calendar.placeholder' => 'انتخاب تاریخ',
+    'calendar.months' => ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+    'calendar.weekdays' => ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'],
+    'calendar.weekdays_short' => ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'],
+    'calendar.today' => 'امروز',
+    'calendar.tomorrow' => 'فردا',
+    'calendar.plus7' => '۷ روز بعد',
+    'calendar.prev_month' => 'ماه قبل',
+    'calendar.next_month' => 'ماه بعد',
+    'calendar.choose_month' => 'انتخاب ماه',
+    'calendar.choose_year' => 'انتخاب سال',
+    'calendar.clear' => 'پاک کردن تاریخ',
+
 ];
