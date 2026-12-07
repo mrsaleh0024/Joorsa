@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Modules\Support\Logging\ApplyProcessors;
+use Monolog\Formatter\JsonFormatter;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -65,6 +67,12 @@ return [
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
+
+            // Structured JSON with PII scrubbing and the request
+            // correlation context (S05 4.6); the file drivers pick
+            // processors up through the ApplyProcessors tap.
+            'tap' => [ApplyProcessors::class],
+            'formatter' => JsonFormatter::class,
         ],
 
         'daily' => [
@@ -73,6 +81,10 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
             'max_files' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
+
+            // Same guarantees as single (S05 4.6).
+            'tap' => [ApplyProcessors::class],
+            'formatter' => JsonFormatter::class,
         ],
 
         'monthly' => [
