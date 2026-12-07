@@ -7,10 +7,14 @@ namespace App\Modules\Support;
 use App\Modules\Support\Http\Controllers\HealthzController;
 use App\Modules\Support\Http\Controllers\OfflineController;
 use App\Modules\Support\Http\Controllers\SpeculationRulesController;
+use App\Modules\Support\Money\Money;
+use App\Modules\Support\Persian\Normalizer;
+use App\Modules\Support\Phone\Phone;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
 
 class SupportServiceProvider extends ModuleServiceProvider
 {
@@ -30,6 +34,8 @@ class SupportServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         $this->configureRateLimiters();
+
+        $this->registerValidationRules();
 
         // The health endpoint deliberately stays outside the module
         // route groups: it must not start sessions or require CSRF.
@@ -53,6 +59,42 @@ class SupportServiceProvider extends ModuleServiceProvider
         Route::get('/speculation-rules.json', SpeculationRulesController::class)
             ->middleware('throttle:speculation')
             ->name('public.speculation');
+    }
+
+    private function registerValidationRules(): void
+    {
+        // Iranian mobile after canonicalization (S05 4.8): accepts
+        // every shape Phone::normalize understands, Persian digits
+        // included.
+        Validator::extend(
+            'ir_mobile',
+            static fn (string $attribute, mixed $value): bool => Phone::isValid(is_string($value) ? $value : null),
+        );
+
+        // Postal code: exactly 10 digits, Persian digits normalized.
+        Validator::extend(
+            'postal_code',
+            static function (string $attribute, mixed $value): bool {
+                if (! is_string($value)) {
+                    return false;
+                }
+
+                return preg_match('/^\d{10}$/', Normalizer::digitsToLatin($value)) === 1;
+            },
+        );
+
+        // Toman amount: an integer between 0 and Money::MAX — either
+        // already normalized to int or a parsable string.
+        Validator::extend(
+            'money',
+            static function (string $attribute, mixed $value): bool {
+                if (is_int($value)) {
+                    return $value >= 0 && $value <= Money::MAX;
+                }
+
+                return is_string($value) && Money::parse($value) !== null;
+            },
+        );
     }
 
     private function configureRateLimiters(): void

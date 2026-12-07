@@ -38,6 +38,88 @@ return [
     // Days a "remember me" session stays valid.
     'remember_days' => (int) env('REMEMBER_DAYS', 30),
 
+    // HMAC key for phone hashing (64-hex Phone::hash). At least 32
+    // characters in production — boot fails otherwise. Never rotate
+    // after launch: hashes identify the same person across shops.
+    'phone_hash_key' => env('PHONE_HASH_KEY'),
+
+    // Named rate limiter defaults (S05 4.7); keys never contain raw
+    // numbers, only hashes/ids.
+    'rate_limits' => [
+
+        // login: 5/min per (phone hash + ip) and 20/min per ip.
+        'login' => [
+            'per_minute' => 5,
+            'ip_per_minute' => 20,
+        ],
+
+        // register: 3/hour per ip.
+        'register' => [
+            'per_hour' => 3,
+        ],
+
+        // password-reset: 5/15min per (phone hash + ip) and 10/hour per ip.
+        'password_reset' => [
+            'per_15min' => 5,
+            'per_hour' => 10,
+        ],
+
+        // invitation-accept: 10/15min per ip.
+        'invitation_accept' => [
+            'per_15min' => 10,
+        ],
+
+        // public-view: 120/min per ip and 60/min per (ip + code).
+        'public_view' => [
+            'per_minute' => 120,
+            'code_per_minute' => 60,
+        ],
+
+        // public-submit: 15/10min per (ip + code) and 60/hour per ip.
+        'public_submit' => [
+            'per_10min' => 15,
+            'per_hour' => 60,
+        ],
+
+        // uploads: 20/min per user, 6/10min per (ip + code) for guests.
+        'uploads' => [
+            'user_per_minute' => 20,
+            'guest_per_10min' => 6,
+        ],
+
+        // search: 60/min per user or ip.
+        'search' => [
+            'per_minute' => 60,
+        ],
+
+        // export: 5/hour per membership (S08 wires the membership id).
+        'export' => [
+            'per_hour' => 5,
+        ],
+
+        // admin-login: 5/15min per ip and 10/hour per ip.
+        'admin_login' => [
+            'per_15min' => 5,
+            'per_hour' => 10,
+        ],
+
+        // healthz: 60/min per ip.
+        'healthz' => [
+            'per_minute' => 60,
+        ],
+
+        // csrf-token: 30/min per ip.
+        'csrf_token' => [
+            'per_minute' => 30,
+        ],
+
+        // static assets (offline, speculation-rules): 120/min per ip.
+        'static' => [
+            'per_minute' => 120,
+        ],
+
+    ],
+
     // Phone verification (OTP) points; disabled until a verifier driver exists.
     'phone_verification' => [
 
