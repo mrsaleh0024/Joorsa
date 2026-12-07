@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Support\Providers\RateLimitServiceProvider;
 use App\Modules\Support\SupportServiceProvider;
 use App\Modules\Tenancy\ModuleServiceProvider;
 use App\Providers\AppServiceProvider;
@@ -10,6 +11,10 @@ use App\Providers\HorizonServiceProvider;
 return [
     AppServiceProvider::class,
     HorizonServiceProvider::class,
+
+    // Named rate limiters (S05 4.7) — before the modules so their
+    // routes can reference throttle:<name> on day one.
+    RateLimitServiceProvider::class,
 
     // Module providers (route groups and future module services).
     SupportServiceProvider::class,

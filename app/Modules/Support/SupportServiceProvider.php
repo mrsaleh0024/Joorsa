@@ -12,10 +12,7 @@ use App\Modules\Support\Persian\Normalizer;
 use App\Modules\Support\Phone\Phone;
 use App\Modules\Support\Services\DomainEventBus;
 use App\Modules\Support\Tenancy\ShopContext;
-use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 
@@ -44,8 +41,6 @@ class SupportServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
 
-        $this->configureRateLimiters();
-
         $this->registerValidationRules();
 
         // Model::query()->withoutShopScope('reason', fn ($q) => …) —
@@ -72,12 +67,14 @@ class SupportServiceProvider extends ModuleServiceProvider
 
         // Offline page (S04 4.6): outside the session groups and
         // publicly cached — S20 precaches it.
-        Route::get('/offline', OfflineController::class)->name('public.offline');
+        Route::get('/offline', OfflineController::class)
+            ->middleware('throttle:static')
+            ->name('public.offline');
 
         // Speculation Rules (S04 4.7): external, CSP-safe, prefetch
         // only; nothing for Save-Data clients.
         Route::get('/speculation-rules.json', SpeculationRulesController::class)
-            ->middleware('throttle:speculation')
+            ->middleware('throttle:static')
             ->name('public.speculation');
     }
 
@@ -115,23 +112,5 @@ class SupportServiceProvider extends ModuleServiceProvider
                 return is_string($value) && Money::parse($value) !== null;
             },
         );
-    }
-
-    private function configureRateLimiters(): void
-    {
-        RateLimiter::for('healthz', function (Request $request) {
-            return Limit::perMinute(60)->by($request->ip());
-        });
-
-        // Local fake upload endpoint (S04 section 5).
-        RateLimiter::for('uploads', function (Request $request) {
-            return Limit::perMinute(20)->by($request->ip());
-        });
-
-        // Speculation-rules file (S04 section 5): public data, mild
-        // limiting is enough.
-        RateLimiter::for('speculation', function (Request $request) {
-            return Limit::perMinute(60)->by($request->ip());
-        });
     }
 }

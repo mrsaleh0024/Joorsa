@@ -16,7 +16,7 @@ Route::get('/', HomeController::class)->name('home');
 // session refresh.
 Route::get('/csrf-token', CsrfTokenController::class)
     ->name('csrf-token')
-    ->middleware('throttle:30,1');
+    ->middleware('throttle:csrf-token');
 
 /*
  | Local-only style guide (S02 section 3.7). The whole /_ui group is
