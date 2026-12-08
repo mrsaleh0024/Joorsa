@@ -94,6 +94,7 @@ return [
     'phone.masked' => 'برای دیدن شماره کامل دسترسی ندارید.',
 
     'no_name' => 'بدون نام',
+    'show_row' => 'نمایش پروندهٔ :name',
 
     'archive.toast' => 'مشتری حذف شد',
     'archive.undo' => 'برگرد',
