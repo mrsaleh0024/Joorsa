@@ -72,16 +72,18 @@ final class RecoveryCodes
     }
 
     /**
-     * @return array<int, RecoveryCode>
+     * Persist the HMACs of a freshly generated batch.
+     *
+     * @param  array<int, string>  $codes
      */
-    public function store(User $user, array $codes): array
+    public function store(User $user, array $codes): void
     {
         $rows = array_map(
             fn (string $code): array => ['code_hash' => $this->hash($code)],
             $codes,
         );
 
-        return $user->recoveryCodes()->createMany($rows);
+        $user->recoveryCodes()->createMany($rows);
     }
 
     private function derivedKey(): string
