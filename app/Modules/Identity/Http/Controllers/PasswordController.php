@@ -53,15 +53,15 @@ final class PasswordController
             ]);
         }
 
+        // Kill the other sessions through the (still current)
+        // password hash first; keep this one alive and fresh.
+        Auth::logoutOtherDevices($current);
+
         $user->password = $fresh;
         $user->must_change_password = false;
         $user->password_changed_at = now();
         $user->setRememberToken(Str::random(60));
         $user->save();
-
-        // Kill the other sessions through the password hash; keep
-        // this one alive and fresh.
-        Auth::logoutOtherDevices($current);
 
         $request->session()->regenerate();
 

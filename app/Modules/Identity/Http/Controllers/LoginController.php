@@ -97,8 +97,16 @@ final class LoginController
             $parts = parse_url($target);
 
             if ($parts !== false) {
+                // APP_URL may be empty (local/test); the host that
+                // actually served the request is always trustworthy.
+                $knownHost = (string) parse_url((string) config('app.url'), PHP_URL_HOST);
+
+                if ($knownHost === '') {
+                    $knownHost = (string) $request->getHost();
+                }
+
                 $sameOrigin = ! isset($parts['host'])
-                    || strcasecmp((string) $parts['host'], (string) parse_url((string) config('app.url'), PHP_URL_HOST)) === 0;
+                    || strcasecmp((string) $parts['host'], $knownHost) === 0;
 
                 $path = $parts['path'] ?? '';
 
