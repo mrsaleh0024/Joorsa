@@ -39,14 +39,16 @@ trait BelongsToShop
 
             $contextId = $context->require();
 
-            if ($model->shop_id === null) {
+            $modelShopId = $model->getAttribute('shop_id');
+
+            if ($modelShopId === null) {
                 $model->shop_id = $contextId;
 
                 return;
             }
 
-            if ($model->shop_id !== $contextId) {
-                throw CrossTenantWrite::onCreate((int) $model->shop_id, $contextId);
+            if ((int) $modelShopId !== $contextId) {
+                throw CrossTenantWrite::onCreate((int) $modelShopId, $contextId);
             }
         });
 

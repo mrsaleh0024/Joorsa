@@ -188,14 +188,16 @@ return [
     // Contact policy defaults (MASTER doc section 4, enforced from S17).
     'contact_policy' => [
 
-        // Maximum follow-ups per shop per day.
+        // Maximum follow-ups per shop per day (1–200).
         'daily_cap' => 30,
 
-        // Minimum days between two contacts to the same customer.
+        // Minimum days between two contacts to the same customer (0–90).
         'min_gap_days' => 7,
 
-        // Allowed contact window in local hours [from, to].
-        'hours' => [9, 21],
+        // Allowed contact window in local hours; start < end, no
+        // overnight windows (S08 3.1).
+        'hours_start' => 9,
+        'hours_end' => 21,
 
     ],
 
