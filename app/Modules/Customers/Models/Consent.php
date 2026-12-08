@@ -21,6 +21,9 @@ final class Consent extends Model
 
     public const UPDATED_AT = null;
 
+    /** The ledger has no created_at either — recorded_at IS the moment. */
+    public const CREATED_AT = null;
+
     protected $fillable = [
         'shop_id', 'customer_id', 'kind', 'granted', 'source',
         'invoice_id', 'recorded_by_membership_id', 'recorded_at',

@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Modules\Support\Policies\ShopOwnedPolicy;
 use App\Modules\Tenancy\Http\Middleware\EnsureShopActive;
 use App\Modules\Tenancy\Http\Middleware\EnsureShopMember;
-use App\Modules\Support\Policies\ShopOwnedPolicy;
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -164,6 +165,15 @@ foreach ($nonSupportModules as $module) {
  * the shop switcher and the no-shop page.
  */
 test('every app route is shop-scoped or explicitly exempt', function (): void {
+    // Running the arch folder alone leaves no booted app — boot
+    // one through the console kernel (the Tenancy test does this
+    // at load time, but this test must not depend on it).
+    $app = require dirname(__DIR__, 2).'/bootstrap/app.php';
+    $app->make(Kernel::class)->bootstrap();
+
+    restore_error_handler();
+    restore_exception_handler();
+
     $shopMiddlewares = [
         EnsureShopMember::class,
         EnsureShopActive::class,

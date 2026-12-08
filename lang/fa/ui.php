@@ -75,6 +75,7 @@ return [
 
     // Toasts and confirmations (S03; texts from docs/02 section 4).
     'toast.saved' => 'ذخیره شد',
+    'list.load_failed' => 'بارگذاری نشد؛ دوباره امتحان کنید.',
     'toast.link_copied' => 'لینک کپی شد',
     'toast.offer_expiring' => 'مهلت این پیشنهاد ویژه رو به تمومه',
     'toast.not_saved' => 'ذخیره نشد؛ یه بار دیگه امتحان کنید',
