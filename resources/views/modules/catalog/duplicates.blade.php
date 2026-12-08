@@ -17,7 +17,10 @@
         <h1 class="text-title font-bold text-primary">{{ __('catalog.dup.title') }}</h1>
 
         @forelse($suggestions as $suggestion)
-            @php($keep = $suggestion->product; $absorb = $suggestion->duplicate)
+            @php
+                $keep = $suggestion->product;
+                $absorb = $suggestion->duplicate;
+            @endphp
             <div class="rounded-card border border-line bg-surface p-4">
                 <p class="text-small text-ink-2">{{ __('catalog.dup.body', ['a' => $keep?->name ?? '—', 'b' => $absorb?->name ?? '—']) }}</p>
 
@@ -64,7 +67,7 @@
                 </div>
             </div>
         @empty
-            <x-ui.empty-state illustration="package" :title="__('catalog.empty.filtered')" />
+            <x-ui.empty-state illustration="box" :title="__('catalog.empty.filtered')" />
         @endforelse
     </div>
 @endsection

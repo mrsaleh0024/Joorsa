@@ -557,6 +557,52 @@
         animation: ui-dialog-modal-in var(--dur-base) var(--ease-out);
     }
 
+    /* Drawer (mobile nav): full-height panel from the inline-start
+       edge — the right in RTL — with a blurred backdrop and a soft
+       shadow on its open edge (S04 section 4.5 refresh). */
+    dialog.ui-dialog--drawer[open] {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        inline-size: min(20rem, 86vw);
+        max-inline-size: min(20rem, 86vw);
+        block-size: 100dvh;
+        max-block-size: none;
+        border-radius: 0;
+        border-inline-end: 1px solid var(--border-default);
+        box-shadow: -0.5rem 0 1.75rem rgb(20 38 61 / .16);
+        animation: ui-drawer-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--drawer[open]::backdrop {
+        background-color: rgb(20 38 61 / .30);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        animation: ui-backdrop-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--drawer .ui-dialog__frame {
+        block-size: 100%;
+        max-block-size: 100dvh;
+        padding-block: 0.75rem max(1.25rem, env(safe-area-inset-bottom));
+    }
+
+    dialog.ui-dialog--drawer .ui-dialog__body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* RTL note: the drawer lives on the right, so its hidden state
+       is pushed off the right edge — positive X. */
+    @keyframes ui-drawer-in {
+        from {
+            transform: translateX(100%);
+        }
+    }
+
     dialog.ui-dialog--modal[open]::backdrop {
         animation: ui-backdrop-in var(--dur-base) var(--ease-out);
     }
@@ -1684,15 +1730,21 @@
             grid-column: 2;
         }
 
+        /* Sticky, viewport-tall, its own scroll: the sidebar stays
+           while the content column scrolls (N1, S04 4.5). */
         .app-shell__sidebar {
             grid-column: 1;
             grid-row: 1 / span 2;
+            position: sticky;
+            top: 0;
             display: flex;
             flex-direction: column;
+            block-size: 100dvh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
             border-inline-end: 1px solid var(--border-default);
             background-color: var(--bg-surface);
             padding: 1rem 0.75rem;
-            min-height: 100dvh;
         }
 
         .app-shell__tabbar {

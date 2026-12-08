@@ -7,12 +7,20 @@
      |   app_body   — the page content (max-width 1120)
      |   action_bar — one full-width primary action (optional)
      |
+     | Navigation surfaces:
+     |   desktop (lg+) — the sticky sidebar on the right; scrolls
+     |   never, its own column
+     |   mobile        — the bottom tab bar for the main tabs plus
+     |   the hamburger in the top bar opening the drawer from the
+     |   right (blurred backdrop, soft shadow)
+     |
      | Blade cannot nest a section inside a same-named section, so the
      | page body fills `app_body` instead of `content`.
      */
     $nav = \App\Modules\Support\Navigation\NavigationBuilder::for('app');
     $tabs = $nav['tab'];
     $primary = $nav['primary'][0] ?? null;
+    $hasNav = count($tabs) > 0 || $primary !== null || count($nav['more']) > 0;
 @endphp
 
 @extends('layouts.base')
@@ -20,6 +28,19 @@
 @section('content')
     <div class="app-shell">
         <header class="app-shell__topbar">
+            @if($hasNav)
+                <button
+                    type="button"
+                    class="flex h-12 w-12 items-center justify-center rounded-button text-ink-2 transition duration-120 hover:bg-subtle active:bg-action-subtle lg:hidden"
+                    command="show-modal"
+                    commandfor="app-nav-drawer"
+                    aria-haspopup="dialog"
+                    aria-label="{{ __('ui.layout.menu') }}"
+                >
+                    <x-icon name="menu" size="22" />
+                </button>
+            @endif
+
             @hasSection('back')
                 <a href="@yield('back')" class="flex h-12 w-12 items-center justify-center rounded-button text-action hover:bg-action-subtle" aria-label="{{ __('ui.layout.back') }}" data-back-link>
                     <x-icon name="arrow-right" size="20" />
@@ -39,40 +60,9 @@
             </div>
         </header>
 
-        @if(count($tabs) > 0 || $primary !== null || count($nav['more']) > 0)
+        @if($hasNav)
             <aside class="app-shell__sidebar hidden lg:flex">
-                <div class="px-2 pb-4">
-                    <x-brand.logo variant="horizontal" />
-                </div>
-
-                @include('modules.tenancy.partials.shop_switcher')
-
-                <nav class="flex flex-col gap-1" aria-label="{{ config('app.name') }}">
-                    @foreach([$tabs, $nav['more']] as $group)
-                        @foreach($group as $item)
-                            <a
-                                href="{{ $item['url'] }}"
-                                class="app-sidebar__item"
-                                @if(request()->routeIs($item['active'])) aria-current="page" @endif
-                            >
-                                <x-icon :name="$item['icon']" size="20" class="shrink-0" />
-                                <span>{{ $item['label'] }}</span>
-                            </a>
-                        @endforeach
-                    @endforeach
-                </nav>
-
-                @foreach($nav['more-footer'] as $item)
-                    @if($item['method'] === 'post')
-                        <form method="post" action="{{ $item['url'] }}" class="mt-auto px-1">
-                            @csrf
-                            <button type="submit" class="app-sidebar__item w-full text-start text-danger hover:bg-danger-soft" data-confirm-title="{{ __('ui.confirm.logout_title') }}" data-confirm-body="{{ __('ui.confirm.logout_body') }}" data-confirm-tone="danger">
-                                <x-icon :name="$item['icon']" size="20" class="shrink-0" />
-                                <span>{{ $item['label'] }}</span>
-                            </button>
-                        </form>
-                    @endif
-                @endforeach
+                @include('layouts.partials.app_nav')
             </aside>
         @endif
 
@@ -87,8 +77,9 @@
         </div>
     </div>
 
-    {{-- Mobile tab bar: [tab, tab, ＋, tab, بیشتر] --}}
-    @if(count($tabs) > 0 || $primary !== null || count($nav['more']) > 0)
+    {{-- Mobile tab bar: [tab, tab, ＋, tab] — everything else lives
+         in the hamburger drawer. --}}
+    @if($hasNav)
         <nav class="app-shell__tabbar lg:hidden" aria-label="{{ config('app.name') }}">
             @foreach(array_slice($tabs, 0, 2) as $item)
                 <a href="{{ $item['url'] }}" class="app-tab" @if(request()->routeIs($item['active'])) aria-current="page" @endif>
@@ -103,49 +94,22 @@
                 </a>
             @endif
 
-            @foreach(array_slice($tabs, 2, 1) as $item)
+            @foreach(array_slice($tabs, 2, 2) as $item)
                 <a href="{{ $item['url'] }}" class="app-tab" @if(request()->routeIs($item['active'])) aria-current="page" @endif>
                     <x-icon :name="$item['icon']" size="22" />
                     <span class="app-tab__label">{{ $item['label'] }}</span>
                 </a>
             @endforeach
-
-            @if(count($nav['more']) > 0 || count($nav['more-footer']) > 0)
-                <button type="button" class="app-tab" command="show-modal" commandfor="app-more-sheet" aria-haspopup="dialog">
-                    <x-icon name="menu" size="22" />
-                    <span class="app-tab__label">{{ __('ui.layout.more') }}</span>
-                </button>
-            @endif
         </nav>
     @endif
 @endsection
 
 @section('modals')
-    @if(count($nav['more']) > 0 || count($nav['more-footer']) > 0)
-        <x-ui.dialog id="app-more-sheet" :title="__('ui.layout.more')" variant="sheet">
-            @include('modules.tenancy.partials.shop_switcher')
-
-            <nav class="flex flex-col gap-1" aria-label="{{ __('ui.layout.more') }}">
-                @foreach($nav['more'] as $item)
-                    <a href="{{ $item['url'] }}" class="ui-menu-item" @if(request()->routeIs($item['active'])) aria-current="page" @endif>
-                        <x-icon :name="$item['icon']" size="20" class="shrink-0" />
-                        <span>{{ $item['label'] }}</span>
-                    </a>
-                @endforeach
-            </nav>
-
-            <x-slot:footer>
-                @foreach($nav['more-footer'] as $item)
-                    @if($item['method'] === 'post')
-                        <form method="post" action="{{ $item['url'] }}">
-                            @csrf
-                            <button type="submit" class="ui-btn ui-btn--danger w-full">{{ $item['label'] }}</button>
-                        </form>
-                    @else
-                        <a href="{{ $item['url'] }}" class="ui-btn ui-btn--secondary w-full">{{ $item['label'] }}</a>
-                    @endif
-                @endforeach
-            </x-slot:footer>
+    @if($hasNav)
+        {{-- The mobile navigation drawer: opens from the right
+             (hamburger), blurred backdrop, soft shadow. --}}
+        <x-ui.dialog id="app-nav-drawer" :title="config('app.name')" variant="drawer">
+            @include('layouts.partials.app_nav')
         </x-ui.dialog>
     @endif
 @endsection

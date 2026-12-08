@@ -52,7 +52,11 @@ final class CustomerSearchQuery
                     [(string) config('joorsa.customers.similarity_threshold')],
                 );
 
-                $query = Customer::query()->where('shop_id', $shopId);
+                // Rows print the city name; strict mode forbids lazy
+                // loading, so it rides along.
+                $query = Customer::query()
+                    ->with('city:id,name')
+                    ->where('shop_id', $shopId);
 
                 $this->applyArms($query, $normalized);
                 $this->applyFilters($query, $filters);

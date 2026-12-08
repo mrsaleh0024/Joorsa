@@ -57,7 +57,11 @@ final class CustomerListQuery
      */
     private function filtered(int $shopId, array $filters): Builder
     {
-        $query = Customer::query()->where('shop_id', $shopId);
+        // The rows print the city name; strict mode forbids lazy
+        // loading, so it rides along.
+        $query = Customer::query()
+            ->with('city:id,name')
+            ->where('shop_id', $shopId);
 
         $status = (string) ($filters['status'] ?? 'all');
 

@@ -150,6 +150,7 @@ return [
     'layout.back' => 'بازگشت',
     'layout.menu' => 'منو',
     'layout.more' => 'بیشتر',
+    'layout.menu' => 'منو',
     'layout.offline' => 'اینترنت قطع است',
     'layout.online_again' => 'دوباره وصل شدید',
     'layout.powered_by' => 'ساخته‌شده با جورسا',

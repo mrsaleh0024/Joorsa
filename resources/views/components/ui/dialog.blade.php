@@ -14,15 +14,17 @@
      | no manual Esc — the browser provides all of it.
      |
      | variant:
-     |   auto  — bottom sheet below md, centered modal from md up
-     |   sheet — always a bottom sheet
-     |   modal — always a centered modal
+     |   auto   — bottom sheet below md, centered modal from md up
+     |   sheet  — always a bottom sheet
+     |   modal  — always a centered modal
+     |   drawer — full-height panel from the inline-start edge
+     |            (the right in RTL) with a blurred backdrop
      |
      | dismissible=false keeps closedby="none" (no light dismiss) — for
      | flows that must resolve explicitly. Esc still works (native).
      */
 
-    if (! in_array($variant, ['auto', 'sheet', 'modal'], true)) {
+    if (! in_array($variant, ['auto', 'sheet', 'modal', 'drawer'], true)) {
         $variant = 'auto';
     }
 
@@ -36,11 +38,11 @@
     class="{{ $classes }}"
     aria-labelledby="{{ $id }}-title"
     @if($dismissible) closedby="any" @else closedby="none" @endif
-    @if($variant !== 'modal') data-sheet-max-height @endif
+    @if(! in_array($variant, ['modal', 'drawer'])) data-sheet-max-height @endif
     {{ $attributes }}
 >
     <div class="ui-dialog__frame" style="--ui-dialog-size: {{ (int) $size }}px">
-        @if($variant !== 'modal')
+        @if(! in_array($variant, ['modal', 'drawer']))
             {{-- Decorative drag handle (mobile sheet look) --}}
             <div class="ui-dialog__handle" aria-hidden="true"></div>
         @endif

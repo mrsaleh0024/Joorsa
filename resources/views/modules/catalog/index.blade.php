@@ -69,7 +69,7 @@
 
         @if(count($products) === 0)
             <x-ui.empty-state
-                illustration="package"
+                illustration="box"
                 :title="$filters['search'] !== '' || $filters['category'] !== '' ? __('catalog.empty.filtered') : __('catalog.empty.title')"
                 :body="$filters['search'] !== '' || $filters['category'] !== '' ? '' : __('catalog.empty.body')"
             >

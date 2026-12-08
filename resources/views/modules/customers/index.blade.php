@@ -67,7 +67,7 @@
             @include('modules.customers.partials.rows', ['customers' => $customers])
         </div>
 
-        @if($customers->isEmpty())
+        @if(count($customers) === 0)
             <x-ui.empty-state
                 illustration="inbox"
                 :title="$q !== '' || $filters['status'] !== 'all' || ! empty($filters['tags']) ? __('customers.empty.filtered') : __('customers.empty.title')"
@@ -108,7 +108,7 @@
             <fieldset>
                 <legend class="mb-2 text-small font-medium text-ink">{{ __('customers.filter.tags') }}</legend>
                 <x-ui.chip-group name="tags[]" :values="$filters['tags'] ?? []">
-                    @php($popular = app(App\Modules\Customers\Queries\PopularTagsQuery::class)->top(currentShop()->id))
+                    @php($popular = app(App\Modules\Customers\Queries\PopularTagsQuery::class)->top($currentShop?->id ?? 0))
                     @forelse($popular as $item)
                         <x-ui.chip name="tags[]" :value="$item['tag']" :checked="in_array($item['tag'], $filters['tags'] ?? [])">
                             {{ $item['tag'] }}
