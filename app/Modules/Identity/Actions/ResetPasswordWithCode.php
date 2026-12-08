@@ -29,7 +29,7 @@ use Illuminate\Validation\ValidationException;
  */
 final class ResetPasswordWithCode
 {
-    /** @use InTransaction<null> */
+    /** @use InTransaction<User> */
     use InTransaction;
 
     public function __construct(private readonly RecoveryCodes $recoveryCodes) {}

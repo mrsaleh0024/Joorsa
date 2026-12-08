@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Http\Requests;
 
+use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Rules\StrongEnoughPassword;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -25,11 +26,14 @@ final class PasswordChangeRequest extends FormRequest
     {
         $user = $this->user();
 
+        $phone = $user instanceof User ? $user->phone : '';
+        $name = $user instanceof User ? $user->name : '';
+
         return [
             'current_password' => ['required', 'string'],
             'password' => [
                 'required', 'string', 'min:8',
-                new StrongEnoughPassword($user?->phone ?? '', $user?->name ?? ''),
+                new StrongEnoughPassword($phone, $name),
             ],
         ];
     }

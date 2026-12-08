@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SpeculationRules;
+use App\Modules\Identity\Http\Middleware\EnsurePasswordFresh;
+use App\Modules\Identity\Http\Middleware\EnsureUserActive;
 use App\Modules\Support\Exceptions\BusinessRuleException;
 use App\Modules\Support\Exceptions\ErrorRenderer;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -29,8 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // framework's RedirectIfAuthenticated; both it and the auth
         // guard land on our own routes, never Laravel's defaults.
         $middleware->alias([
-            'user.active' => \App\Modules\Identity\Http\Middleware\EnsureUserActive::class,
-            'password.fresh' => \App\Modules\Identity\Http\Middleware\EnsurePasswordFresh::class,
+            'user.active' => EnsureUserActive::class,
+            'password.fresh' => EnsurePasswordFresh::class,
         ]);
         $middleware->redirectGuestsTo(fn () => route('auth.login'));
         $middleware->redirectUsersTo(fn () => route('app.home'));
