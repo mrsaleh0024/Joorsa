@@ -47,6 +47,7 @@ final class CustomerEventTimeline implements TimelineProvider
                     'customer.contact_allowed.v1',
                 ])
                 ->orderByDesc('occurred_at')
+                ->orderByDesc('id')
                 ->limit($limit)
                 ->get(['type', 'payload', 'occurred_at'])
                 ->all(),

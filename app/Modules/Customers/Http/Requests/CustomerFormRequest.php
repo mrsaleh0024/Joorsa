@@ -6,6 +6,7 @@ namespace App\Modules\Customers\Http\Requests;
 
 use App\Modules\Customers\DTOs\CustomerData;
 use App\Modules\Geo\Rules\ActiveProvince;
+use App\Modules\Geo\Rules\CityInProvince;
 use App\Modules\Support\Http\Requests\Concerns\NormalizesInput;
 use App\Modules\Support\Persian\Normalizer;
 use App\Modules\Support\Phone\Phone;
@@ -38,7 +39,7 @@ abstract class CustomerFormRequest extends FormRequest
             'name' => ['nullable', 'string', 'min:2', 'max:80'],
             'recipient_phone' => ['nullable', 'ir_mobile'],
             'province_id' => ['nullable', 'integer', new ActiveProvince],
-            'city_id' => ['nullable', 'integer'],
+            'city_id' => ['nullable', 'integer', new CityInProvince((int) $this->input('province_id'), $this->keepCityId())],
             'address' => ['nullable', 'string', 'max:500'],
             'postal_code' => ['nullable', 'string', 'regex:/^[0-9]{10}$/'],
             'instagram_id' => ['nullable', 'string', 'max:100'],
@@ -72,12 +73,18 @@ abstract class CustomerFormRequest extends FormRequest
     {
         $this->canSeePhone = Gate::allows('customers.view_phone');
 
-        // The recipient may not mirror the customer's own number.
+        // The recipient may not mirror the customer's own number —
+        // the stored one on edits, the input one on create.
         $validator->after(function (Validator $validator): void {
-            $phone = $this->input('phone');
             $recipient = $this->input('recipient_phone');
 
-            if ($phone !== null && $recipient !== null && $phone === $recipient) {
+            if ($recipient === null || $recipient === '') {
+                return;
+            }
+
+            $phone = $this->input('phone') ?? $this->route('customer')?->phone;
+
+            if ($phone !== null && $phone === $recipient) {
                 $validator->errors()->add('recipient_phone', __('validation.recipient_same'));
             }
         });
@@ -99,8 +106,25 @@ abstract class CustomerFormRequest extends FormRequest
             }
         });
 
-        // Tags: canonical shape, no commas, sane length, deduped.
+        // Geo: both or neither — the province and city rules
+        // themselves live in the rules() array.
         $validator->after(function (Validator $validator): void {
+            $provinceId = $this->input('province_id');
+            $cityId = $this->input('city_id');
+
+            if (($cityId !== null && $cityId !== '') && ($provinceId === null || $provinceId === '')) {
+                $validator->errors()->add('city_id', __('validation.geo_pair'));
+            }
+        });
+
+        // Tags: canonical shape, no commas, sane length, deduped.
+        // Only when the request actually carries them — an absent
+        // tags field never touches the stored ones.
+        $validator->after(function (Validator $validator): void {
+            if (! $this->has('tags')) {
+                return;
+            }
+
             $tags = (array) $this->input('tags', []);
 
             if (count($tags) > (int) config('joorsa.customers.tags_max')) {
@@ -180,7 +204,7 @@ abstract class CustomerFormRequest extends FormRequest
             }
         }
 
-        if (array_key_exists('tags', $data) || $this->normalizedTags !== null) {
+        if ($this->has('tags')) {
             $fields['tags'] = $this->normalizedTags ?? [];
         }
 
@@ -196,4 +220,13 @@ abstract class CustomerFormRequest extends FormRequest
 
     /** @var array<int, string>|null */
     protected ?array $normalizedTags = null;
+
+    /**
+     * The edit form keeps its saved city even if the reference data
+     * deactivated it since (S06 4.5).
+     */
+    protected function keepCityId(): ?int
+    {
+        return null;
+    }
 }

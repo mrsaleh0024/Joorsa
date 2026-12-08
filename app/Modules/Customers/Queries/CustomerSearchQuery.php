@@ -57,8 +57,10 @@ final class CustomerSearchQuery
                 $this->applyArms($query, $normalized);
                 $this->applyFilters($query, $filters);
 
+                [$orderSql, $orderBindings] = $this->ordering($normalized);
+
                 return $query
-                    ->orderByRaw($this->ordering($normalized))
+                    ->orderByRaw($orderSql, $orderBindings)
                     ->limit($limit + 1)
                     ->get();
             }),
@@ -78,12 +80,17 @@ final class CustomerSearchQuery
     private function applyArms(Builder $query, string $normalized): void
     {
         if (! preg_match('/^[0-9]+$/', $normalized) === true || strlen($normalized) < 3) {
-            // Text search: substring plus trigram similarity.
+            // Text search: substring plus word similarity — the
+            // query is short and search_text is long, so plain
+            // similarity() would drown; word_similarity measures
+            // the best matching stretch.
             $query->where(function ($text) use ($normalized): void {
                 $like = $this->escapeLike($normalized);
 
+                $threshold = (string) config('joorsa.customers.similarity_threshold');
+
                 $text->where('search_text', 'ILIKE', '%'.$like.'%')
-                    ->orWhereRaw('search_text % ?', [$normalized]);
+                    ->orWhereRaw('word_similarity(?, search_text) >= '.$threshold, [$normalized]);
             });
 
             return;
@@ -163,13 +170,19 @@ final class CustomerSearchQuery
         }
     }
 
-    private function ordering(string $normalized): string
+    /**
+     * @return array{0: string, 1: array<int, string>}
+     */
+    private function ordering(string $normalized): array
     {
         if (preg_match('/^[0-9]+$/', $normalized) === 1 && strlen($normalized) === 11) {
             // An exact phone match wins over everything.
-            return 'phone = ? desc, created_at desc, id desc';
+            return ['phone = ? desc, created_at desc, id desc', [$normalized]];
         }
 
-        return 'search_text ILIKE ? desc, similarity(search_text, ?) desc, created_at desc, id desc';
+        return [
+            'search_text ILIKE ? desc, word_similarity(?, search_text) desc, created_at desc, id desc',
+            [$normalized, $normalized],
+        ];
     }
 }

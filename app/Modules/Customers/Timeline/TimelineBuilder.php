@@ -34,8 +34,10 @@ final class TimelineBuilder
             );
         }
 
+        // Microsecond precision — several events can share a
+        // second.
         return $items
-            ->sortByDesc(fn (TimelineItem $item) => $item->at->getTimestamp())
+            ->sortByDesc(fn (TimelineItem $item): float => (float) $item->at->format('U.u'))
             ->values()
             ->take($limit);
     }

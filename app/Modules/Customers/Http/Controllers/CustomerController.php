@@ -73,7 +73,7 @@ final class CustomerController
                 ->header('Cache-Control', 'no-store');
         }
 
-        ['customers' => $page, 'total' => $total] = $this->listQuery->list($shop->id, $filters, $request->query('cursor'));
+        ['customers' => $page, 'total' => $total, 'nextCursor' => $nextCursor] = $this->listQuery->list($shop->id, $filters, $request->query('cursor'));
 
         $view = $request->has('fragment')
             ? 'modules.customers.partials.rows'
@@ -87,7 +87,7 @@ final class CustomerController
                 'q' => '',
                 'truncated' => false,
                 'searchMode' => false,
-                'nextCursor' => $page->nextCursor()?->encode(),
+                'nextCursor' => $nextCursor,
             ])
             ->header('Cache-Control', 'no-store');
     }

@@ -23,27 +23,32 @@ final class CustomerListQuery
 
     /**
      * @param  array<string, mixed>  $filters
-     * @return array{customers: CursorPaginator<int|string, Customer>, total: int}
+     * @return array{customers: CursorPaginator<int|string, Customer>, total: int, nextCursor: ?string}
      */
     public function list(int $shopId, array $filters = [], ?string $cursor = null): array
     {
-        [$customers, $total] = $this->context->bypass(
+        [$customers, $total, $nextCursor] = $this->context->bypass(
             'lookup: customer list',
-            fn () => DB::transaction(function () use ($shopId, $filters) {
+            fn () => DB::transaction(function () use ($shopId, $filters, $cursor) {
                 $base = $this->filtered($shopId, $filters);
 
                 $page = $base
                     ->orderByDesc('created_at')
                     ->orderByDesc('id')
-                    ->cursorPaginate((int) config('joorsa.customers.page_size'));
+                    ->cursorPaginate(
+                        (int) config('joorsa.customers.page_size'),
+                        ['*'],
+                        'cursor',
+                        $cursor,
+                    );
 
                 $total = (clone $this->filtered($shopId, $filters))->toBase()->count();
 
-                return [$page, $total];
+                return [$page, $total, $page->nextCursor()?->encode()];
             }),
         );
 
-        return ['customers' => $customers, 'total' => $total];
+        return ['customers' => $customers, 'total' => $total, 'nextCursor' => $nextCursor];
     }
 
     /**

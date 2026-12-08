@@ -25,4 +25,9 @@ final class CustomerUpdateRequest extends CustomerFormRequest
     {
         return ['nullable', 'ir_mobile'];
     }
+
+    protected function keepCityId(): ?int
+    {
+        return $this->route('customer')?->city_id;
+    }
 }

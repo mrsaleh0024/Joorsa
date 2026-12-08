@@ -26,10 +26,10 @@
 
 @section('actions')
     @if($canEdit)
-        <x-ui.icon-button :href="route('app.customers.edit', $customer->uid)" icon="pencil-line" aria-label="{{ __('customers.edit.title') }}" />
+        <x-ui.icon-button :href="route('app.customers.edit', $customer->uid)" icon="pencil-line" :label="__('customers.edit.title')" />
     @endif
 
-    <x-ui.menu icon="ellipsis" aria-label="{{ __('ui.layout.more') }}">
+    <x-ui.menu id="customer-menu" icon="ellipsis" aria-label="{{ __('ui.layout.more') }}">
         @if($canEdit)
             @if($customer->isDoNotContact())
                 <form method="POST" action="{{ route('app.customers.contact.allow', $customer->uid) }}" data-confirm-title="{{ __('customers.dnc.allow_title') }}" data-confirm-body="{{ __('customers.dnc.allow_body') }}" data-confirm-tone="warning">

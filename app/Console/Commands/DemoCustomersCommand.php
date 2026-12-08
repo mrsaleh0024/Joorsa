@@ -57,11 +57,14 @@ final class DemoCustomersCommand extends Command
         $progress = $this->output->createProgressBar($count);
         $progress->start();
 
-        DB::transaction(function () use ($shop, $count, $firstNames, $lastNames, $tags, $progress): void {
+        // No wrapping transaction: a random-phone collision aborts
+        // a Postgres transaction wholesale, while a per-chunk
+        // insert simply skips the colliding chunk.
+        (static function () use ($shop, $count, $firstNames, $lastNames, $tags, $progress): void {
             $chunk = [];
 
             for ($index = 0; $index < $count; $index++) {
-                $phone = '0912'.str_pad((string) random_int(10000000, 99999999), 8, '0', STR_PAD_LEFT);
+                $phone = '0912'.str_pad((string) random_int(1000000, 9999999), 7, '0', STR_PAD_LEFT);
 
                 $name = random_int(0, 9) < 8
                     ? $firstNames[array_rand($firstNames)].' '.$lastNames[array_rand($lastNames)]
@@ -107,7 +110,7 @@ final class DemoCustomersCommand extends Command
             }
 
             $progress->finish();
-        });
+        })();
 
         $this->newLine();
         $this->info(sprintf('Done in %.1fs.', microtime(true) - $started));
