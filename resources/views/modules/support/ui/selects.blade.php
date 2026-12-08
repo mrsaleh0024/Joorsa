@@ -63,6 +63,26 @@
                 </x-ui.field>
             </div>
 
+        {{-- Real geo picker (S06): live /geo endpoints, server-rendered provinces --}}
+        <h2 class="mt-12 text-title font-bold text-primary">استان ← شهر (واقعی، جئو)</h2>
+        <div class="mt-4 rounded-card border border-line bg-surface p-4">
+            <div class="space-y-6">
+                <x-geo.province-city province-name="geo_province" city-name="geo_city" />
+
+                <x-geo.province-city
+                    province-name="geo_province_edit"
+                    city-name="geo_city_edit"
+                    province-value="3"
+                    city-value="5"
+                />
+
+                <p class="text-caption text-ink-2">
+                    نمونهٔ اول با endpoint واقعی <code>/geo/cities</code> کار می‌کند؛ نمونهٔ دوم حالت ویرایش است و
+                    برچسب شهر بلافاصله از دیتابیس روی دکمه می‌نشیند.
+                </p>
+            </div>
+        </div>
+
             <p class="mt-4 text-caption text-ink-2">با slow=1 اسکلت و با fail=1 پیام خطا + «تلاش دوباره» می‌بینید و مقدار قبلی از بین نمی‌رود:</p>
             <div class="mt-2">
                 <x-ui.field label="شهر (کند)">
