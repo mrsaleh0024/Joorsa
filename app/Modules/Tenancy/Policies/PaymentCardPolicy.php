@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Tenancy\Policies;
 
 use App\Modules\Identity\Models\User;
+use App\Modules\Support\Policies\ShopOwnedPolicy;
 use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Models\ShopPaymentCard;
 use Illuminate\Auth\Access\Response;

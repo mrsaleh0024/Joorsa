@@ -18,18 +18,36 @@ declare(strict_types=1);
 use App\Modules\Support\Tenancy\Concerns\BelongsToShop;
 use App\Modules\Support\Tenancy\Concerns\HasUid;
 use Illuminate\Contracts\Console\Kernel;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Finder\Finder;
 
-$app = require __DIR__.'/../../bootstrap/app.php';
-$kernel = $app->make(Kernel::class);
-$kernel->bootstrap();
+/*
+ | The app boots LAZILY, on the first test — booting at file scope
+ | prints nothing but flips PHPUnit's output bookkeeping for every
+ | following test in the same process, marking all of them risky
+ | ("test code removed output"). Resolved through the booted app,
+ | never through the facades (the Feature tests flush the container
+ | between tests).
+ */
+$tenancyArchApp = static function () {
+    static $db = null;
 
-// Migrate through the same app instance (the Feature tests flush the
-// container between tests, which would strand the DB facade).
-$kernel->call('migrate', ['--force' => true]);
+    if ($db === null) {
+        $app = require __DIR__.'/../../bootstrap/app.php';
+        $kernel = $app->make(Kernel::class);
+        $kernel->bootstrap();
+        $kernel->call('migrate', ['--force' => true], new BufferedOutput);
+        $db = $app->make('db');
 
-// Resolve through the booted app, never through the facades.
-$db = $app->make('db');
+        // PHPUnit flags a test that leaves swapped error handlers
+        // behind (risky: "did not restore error handlers") — the
+        // console bootstrap installs its own.
+        restore_error_handler();
+        restore_exception_handler();
+    }
+
+    return $db;
+};
 
 /** Ledger tables are exempt: written through their recorders, never scoped or FK-bound (S05 14.1). */
 $ledgerTables = ['domain_events', 'audit_logs'];
@@ -60,11 +78,13 @@ $tableOf = static function () use ($modelClasses): array {
     return $tables;
 };
 
-test('the test database is migrated', function () use ($db): void {
+test('the test database is migrated', function () use ($tenancyArchApp): void {
+    $db = $tenancyArchApp();
     expect($db->select('select 1'))->toBeArray();
 });
 
-test('every table with a shop_id has a BelongsToShop model', function () use ($db, $ledgerTables, $tableOf): void {
+test('every table with a shop_id has a BelongsToShop model', function () use ($tenancyArchApp, $ledgerTables, $tableOf): void {
+    $db = $tenancyArchApp();
     $tablesWithShopId = collect($db->select(
         "select table_name from information_schema.columns
          where table_schema = 'public' and column_name = 'shop_id'",
@@ -105,7 +125,8 @@ test('the ledgers stay exempt from the shop scope', function () use ($ledgerTabl
 
 });
 
-test('every model with a uid column uses HasUid', function () use ($db, $tableOf): void {
+test('every model with a uid column uses HasUid', function () use ($tenancyArchApp, $tableOf): void {
+    $db = $tenancyArchApp();
     $tablesWithUid = collect($db->select(
         "select table_name from information_schema.columns
          where table_schema = 'public' and column_name = 'uid'",

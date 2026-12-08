@@ -197,6 +197,16 @@ return [
         'invitation_ttl_hours' => 72,
     ],
 
+    // Customers (S09): list page size (keyset), the fuzzy search
+    // ceiling, the tag limits and the trigram similarity threshold.
+    'customers' => [
+        'page_size' => 30,
+        'search_limit' => 50,
+        'tags_max' => 10,
+        'tag_length' => 24,
+        'similarity_threshold' => 0.3,
+    ],
+
     'contact_policy' => [
 
         // Maximum follow-ups per shop per day (1–200).

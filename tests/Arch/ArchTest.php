@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Tenancy\Http\Middleware\EnsureShopActive;
 use App\Modules\Tenancy\Http\Middleware\EnsureShopMember;
-use App\Modules\Tenancy\Policies\ShopOwnedPolicy;
+use App\Modules\Support\Policies\ShopOwnedPolicy;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
