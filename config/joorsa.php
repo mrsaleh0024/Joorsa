@@ -178,6 +178,11 @@ return [
         // Remember-me cookie lifetime in days (REMEMBER_DAYS).
         'remember_days' => (int) env('REMEMBER_DAYS', 30),
 
+        // SMS phone verification toggle (S07 4.8): false with the
+        // Null driver in v1; true demands a real driver in
+        // production or boot fails.
+        'phone_verification' => (bool) env('PHONE_VERIFICATION_ENABLED', false),
+
     ],
 
     // Contact policy defaults (MASTER doc section 4, enforced from S17).

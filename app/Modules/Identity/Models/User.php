@@ -7,6 +7,7 @@ namespace App\Modules\Identity\Models;
 use App\Modules\Identity\Enums\UserStatus;
 use App\Modules\Support\Tenancy\Concerns\HasUid;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -57,6 +58,14 @@ final class User extends Authenticatable
             'blocked_at' => 'datetime',
             'last_login_at' => 'datetime',
         ];
+    }
+
+    /**
+     * @return HasMany<RecoveryCode, $this>
+     */
+    public function recoveryCodes(): HasMany
+    {
+        return $this->hasMany(RecoveryCode::class);
     }
 
     public function isBlocked(): bool
