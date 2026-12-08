@@ -44,6 +44,29 @@ final class Normalizer
     }
 
     /**
+     * Display-name cleanup (S06 4.1.2): NFC, Arabic yeh/kaf to
+     * Persian, extra whitespace collapsed and trimmed — but unlike
+     * normalizeText the ZWNJ, digits and letter case stay untouched,
+     * because the result is shown to users, not searched.
+     */
+    public static function clean(?string $value): string
+    {
+        if ($value === null || $value === '') {
+            return '';
+        }
+
+        $normalized = IntlNormalizer::normalize($value, IntlNormalizer::FORM_C) ?? $value;
+
+        $normalized = str_replace(
+            ['ي', 'ى', 'ك'],
+            ['ی', 'ی', 'ک'],
+            $normalized,
+        );
+
+        return trim((string) preg_replace('/[ \t\x{00A0}]+/u', ' ', $normalized));
+    }
+
+    /**
      * The full search canonicalization: NFC, Arabic yeh/kaf to Persian,
      * diacritics/tatweel and invisible direction marks stripped, ZWNJ
      * to space, digits to Latin, whitespace collapsed, trimmed and
