@@ -50,6 +50,9 @@ final class Province extends Model
      * Only active provinces are selectable (S06 4.3); ordering is
      * always the stored Persian sort_order, never the database
      * collation.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeActive(Builder $query): Builder
     {

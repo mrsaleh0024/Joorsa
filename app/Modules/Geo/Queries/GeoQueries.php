@@ -42,7 +42,6 @@ final class GeoQueries
     }
 
     /**
-     * @param  array{id: int, name: string}  $province
      * @return array<int, array{id: int, name: string, hint: ?string}>
      */
     public function cities(int $provinceId, ?string $q = null): array
@@ -111,6 +110,7 @@ final class GeoQueries
 
     /**
      * @template T
+     *
      * @param  callable(): T  $loader
      * @return T
      */

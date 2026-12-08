@@ -20,8 +20,7 @@ final class GeoController
 {
     private const CACHE_CONTROL = 'public, max-age=86400, stale-while-revalidate=604800';
 
-    public function __construct(private readonly GeoQueries $geo)
-    {}
+    public function __construct(private readonly GeoQueries $geo) {}
 
     /**
      * GET /geo/provinces — every active province.
