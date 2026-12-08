@@ -44,6 +44,7 @@ it('saves the profile with normalized social handles', function (): void {
     $audit = AuditLog::query()
         ->where('action', AuditAction::ShopSettingsChanged->value)
         ->where('subject_type', 'shop')
+        ->where('subject_id', $shop->id)
         ->first();
 
     expect($audit)->not->toBeNull()
@@ -115,6 +116,7 @@ it('saves the contact policy with before/after audit meta', function (): void {
     $audit = AuditLog::query()
         ->where('action', AuditAction::ShopContactPolicyChanged->value)
         ->where('subject_type', 'shop')
+        ->where('subject_id', $shop->id)
         ->first();
 
     // jsonb does not preserve key order — compare order-insensitively.
