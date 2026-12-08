@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Modules\Tenancy\Http\Middleware\EnsureShopActive;
+use App\Modules\Tenancy\Http\Middleware\EnsureShopMember;
+use App\Modules\Tenancy\Policies\ShopOwnedPolicy;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\Finder\Finder;
 
 /*
@@ -124,3 +128,70 @@ foreach ($modules as $module) {
 arch('no livewire or inertia')
     ->expect('App')
     ->not->toUse(['Livewire', 'Inertia']);
+
+/*
+ * Rule 7 — Shop-scoped policies (S08 4.12): the policy of every
+ * model with a shop_id column extends ShopOwnedPolicy, so the
+ * ownership half is never hand-rolled per module.
+ */
+foreach ($nonSupportModules as $module) {
+    if (! $hasPhpFiles("{$modulePath}/{$module}/Policies")) {
+        continue;
+    }
+
+    foreach (glob("{$modulePath}/{$module}/Models/*.php") ?: [] as $modelFile) {
+        $model = basename($modelFile, '.php');
+
+        if (! str_contains((string) file_get_contents($modelFile), 'BelongsToShop')) {
+            continue; // not a shop-owned model
+        }
+
+        $policyFile = "{$modulePath}/{$module}/Policies/{$model}Policy.php";
+
+        if (! is_file($policyFile)) {
+            continue; // the model has no policy of this name
+        }
+
+        arch("{$module}\\{$model}Policy extends ShopOwnedPolicy")
+            ->expect("App\\Modules\\{$module}\\Policies\\{$model}Policy")
+            ->toExtend(ShopOwnedPolicy::class);
+    }
+}
+
+/*
+ * Rule 8 — Every /app route sits behind the shop middlewares
+ * (S08 4.1) unless it is deliberately shopless: the account pages,
+ * the shop switcher and the no-shop page.
+ */
+test('every app route is shop-scoped or explicitly exempt', function (): void {
+    $shopMiddlewares = [
+        EnsureShopMember::class,
+        EnsureShopActive::class,
+    ];
+
+    // A route either keeps both shop middlewares (shop-scoped) or
+    // explicitly excludes BOTH — a half exemption is a bug.
+    $halfExempt = [];
+
+    foreach (Route::getRoutes() as $route) {
+        $path = (string) $route->uri();
+
+        if (! str_starts_with($path, 'app/') && $path !== 'app') {
+            continue; // not an app route
+        }
+
+        $excluded = array_map(
+            static fn ($m): string => is_string($m) ? $m : $m::class,
+            $route->excludedMiddleware(),
+        );
+
+        $excludedCount = count(array_intersect($shopMiddlewares, $excluded));
+
+        if ($excludedCount !== 0 && $excludedCount !== count($shopMiddlewares)) {
+            $name = $route->getName() ?? $path;
+            $halfExempt[] = $name;
+        }
+    }
+
+    expect($halfExempt)->toBe([]);
+});

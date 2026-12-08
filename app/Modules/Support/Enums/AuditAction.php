@@ -18,6 +18,7 @@ enum AuditAction: string
     case AuthRecoveryCodesRegenerated = 'auth.recovery_codes_regenerated';
     case TeamMemberRoleChanged = 'team.member_role_changed';
     case TeamMemberSuspended = 'team.member_suspended';
+    case TeamMemberReactivated = 'team.member_reactivated';
     case TeamMemberRemoved = 'team.member_removed';
     case ShopSettingsChanged = 'shop.settings_changed';
     case ShopContactPolicyChanged = 'shop.contact_policy_changed';

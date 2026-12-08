@@ -31,17 +31,23 @@ enum ErrorCode: string
     case ContactTooSoon = 'CONTACT_TOO_SOON';
     case ShopBlocked = 'SHOP_BLOCKED';
     case LinkUnavailable = 'LINK_UNAVAILABLE';
+    case TeamAlreadyMember = 'TEAM_ALREADY_MEMBER';
+    case InvitationExpired = 'INVITATION_EXPIRED';
+    case OwnerProtected = 'OWNER_PROTECTED';
+    case PaymentCardLimit = 'PAYMENT_CARD_LIMIT';
 
     public function status(): int
     {
         return match ($this) {
             self::ValidationFailed, self::UploadTooLarge, self::UploadType,
             self::CustomerPhoneExists, self::CustomerDoNotContact,
-            self::ContactDailyLimit, self::ContactTooSoon => 422,
+            self::ContactDailyLimit, self::ContactTooSoon,
+            self::TeamAlreadyMember, self::OwnerProtected, self::PaymentCardLimit => 422,
             self::Unauthenticated => 401,
             self::PermissionDenied, self::ShopBlocked => 403,
             self::NotFound, self::LinkUnavailable => 404,
-            self::Conflict, self::InvoiceAlreadyPaid, self::InvoiceExpired => 409,
+            self::Conflict, self::InvoiceAlreadyPaid, self::InvoiceExpired,
+            self::InvitationExpired => 409,
             self::SessionExpired => 419,
             self::RateLimited => 429,
             self::ServiceUnavailable => 503,

@@ -46,16 +46,18 @@ abstract class ModuleServiceProvider extends ServiceProvider
             'app' => [
                 'prefix' => 'app',
                 'name' => 'app.',
-                // The authenticated app shell (S07 4.7): session
-                // auth, the blocked check, the must-change-password
-                // gate and cross-device session invalidation. S08
-                // appends shop.member/shop.active after these.
+                // The authenticated app shell (S07 4.7 / S08 4.1):
+                // session auth, the blocked check, the must-change-
+                // password gate, cross-device session invalidation,
+                // then the current shop and its usability gate.
                 'middleware' => [
                     'web',
                     'auth',
                     'user.active',
                     'password.fresh',
                     AuthenticateSession::class,
+                    'shop.member',
+                    'shop.active',
                 ],
             ],
             'admin' => [

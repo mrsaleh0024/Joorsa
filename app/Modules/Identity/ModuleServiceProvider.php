@@ -61,16 +61,9 @@ class ModuleServiceProvider extends BaseServiceProvider
             );
         }
 
-        // S07 without S08 is not deployable: production refuses to
-        // boot with the Null shop provisioner bound (S07 4.1).
-        if (
-            $this->app->isProduction()
-            // @phpstan-ignore instanceof.alwaysTrue (S08 replaces the binding at runtime)
-            && $this->app->make(ShopProvisioner::class) instanceof NullShopProvisioner
-        ) {
-            throw new RuntimeException(
-                'S07 is not deployable without S08: bind a real ShopProvisioner implementation.',
-            );
-        }
+        // The Null shop provisioner guard of S07 retired with S08:
+        // Tenancy registers right after this provider and always
+        // binds the real ProvisionShop, so production can no longer
+        // boot with the null driver.
     }
 }

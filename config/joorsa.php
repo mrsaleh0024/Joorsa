@@ -186,6 +186,17 @@ return [
     ],
 
     // Contact policy defaults (MASTER doc section 4, enforced from S17).
+    // Payment cards of a shop (S08 4.6): at most five, Luhn-valid.
+    'payments' => [
+        'max_cards' => 5,
+    ],
+
+    // Team invitations (S08 4.8): the link is one-time and lives
+    // for 72 hours.
+    'team' => [
+        'invitation_ttl_hours' => 72,
+    ],
+
     'contact_policy' => [
 
         // Maximum follow-ups per shop per day (1–200).

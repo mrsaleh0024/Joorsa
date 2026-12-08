@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
 
         if (app()->isLocal() || app()->environment('testing')) {
             $this->call(IdentityDemoSeeder::class);
+            $this->call(TenancyDemoSeeder::class);
         }
     }
 }

@@ -45,6 +45,8 @@
                     <x-brand.logo variant="horizontal" />
                 </div>
 
+                @include('modules.tenancy.partials.shop_switcher')
+
                 <nav class="flex flex-col gap-1" aria-label="{{ config('app.name') }}">
                     @foreach([$tabs, $nav['more']] as $group)
                         @foreach($group as $item)
@@ -121,6 +123,8 @@
 @section('modals')
     @if(count($nav['more']) > 0 || count($nav['more-footer']) > 0)
         <x-ui.dialog id="app-more-sheet" :title="__('ui.layout.more')" variant="sheet">
+            @include('modules.tenancy.partials.shop_switcher')
+
             <nav class="flex flex-col gap-1" aria-label="{{ __('ui.layout.more') }}">
                 @foreach($nav['more'] as $item)
                     <a href="{{ $item['url'] }}" class="ui-menu-item" @if(request()->routeIs($item['active'])) aria-current="page" @endif>

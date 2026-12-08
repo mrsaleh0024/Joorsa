@@ -8,14 +8,24 @@ use App\Modules\Identity\Http\Middleware\EnsurePasswordFresh;
 use App\Modules\Identity\Http\Middleware\EnsureUserActive;
 use App\Modules\Support\Exceptions\BusinessRuleException;
 use App\Modules\Support\Exceptions\ErrorRenderer;
+use App\Modules\Tenancy\Http\Middleware\EnsureShopActive;
+use App\Modules\Tenancy\Http\Middleware\EnsureShopMember;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Auth\Middleware\Authenticate;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Session\Middleware\AuthenticateSession;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Session\TokenMismatchException;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
@@ -33,6 +43,27 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'user.active' => EnsureUserActive::class,
             'password.fresh' => EnsurePasswordFresh::class,
+            'shop.member' => EnsureShopMember::class,
+            'shop.active' => EnsureShopActive::class,
+        ]);
+
+        // Middleware order for the /app shell (S08 4.1): the shop
+        // middlewares run after the auth/user gates and before
+        // route model binding, so bound models already live inside
+        // the resolved current shop.
+        $middleware->priority([
+            HandlePrecognitiveRequests::class,
+            StartSession::class,
+            AddQueuedCookiesToResponse::class,
+            AuthenticateSession::class,
+            ShareErrorsFromSession::class,
+            Authenticate::class,
+            EnsureUserActive::class,
+            EnsurePasswordFresh::class,
+            EnsureShopMember::class,
+            EnsureShopActive::class,
+            ThrottleRequests::class,
+            SubstituteBindings::class,
         ]);
         $middleware->redirectGuestsTo(fn () => route('auth.login'));
         $middleware->redirectUsersTo(fn () => route('app.home'));

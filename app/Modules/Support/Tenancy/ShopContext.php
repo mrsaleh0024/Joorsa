@@ -80,10 +80,16 @@ final class ShopContext
      */
     public function bypass(string $reason, Closure $callback): mixed
     {
-        Log::warning('tenant.scope_bypassed', [
-            'reason' => $reason,
-            'caller' => $this->caller(),
-        ]);
+        // Read-only shop lookups (S08 4.1) are routine, not
+        // suspicious: they log at debug, everything else at warning.
+        Log::log(
+            str_starts_with($reason, 'lookup:') ? 'debug' : 'warning',
+            'tenant.scope_bypassed',
+            [
+                'reason' => $reason,
+                'caller' => $this->caller(),
+            ],
+        );
 
         $previous = $this->bypassReason;
 

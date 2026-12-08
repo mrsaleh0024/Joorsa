@@ -17,9 +17,11 @@ return [
     RateLimitServiceProvider::class,
 
     // Module providers (route groups and future module services).
+    // Tenancy loads after Identity: S08 replaces the Null
+    // ShopProvisioner binding of S07.
     SupportServiceProvider::class,
-    ModuleServiceProvider::class,
     App\Modules\Identity\ModuleServiceProvider::class,
+    ModuleServiceProvider::class,
     App\Modules\Geo\ModuleServiceProvider::class,
     App\Modules\Customers\ModuleServiceProvider::class,
     App\Modules\Catalog\ModuleServiceProvider::class,

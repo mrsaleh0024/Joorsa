@@ -14,7 +14,7 @@ use InvalidArgumentException;
  * column is read into the immutable DTO and written back from it.
  */
 /**
- * @implements CastsAttributes<?ContactPolicySettings, mixed>
+ * @implements CastsAttributes<?ContactPolicySettings, ?string>
  */
 final class ContactPolicyCast implements CastsAttributes
 {
@@ -35,10 +35,12 @@ final class ContactPolicyCast implements CastsAttributes
     }
 
     /**
+     * Returns the JSON string for the column — an array here would
+     * be merged into the model's attributes as raw columns.
+     *
      * @param  ContactPolicySettings|array<string, mixed>|null  $value
-     * @return array<string, int>|null
      */
-    public function set(Model $model, string $key, mixed $value, array $attributes): ?array
+    public function set(Model $model, string $key, mixed $value, array $attributes): ?string
     {
         if ($value === null) {
             return null;
@@ -58,6 +60,6 @@ final class ContactPolicyCast implements CastsAttributes
             throw new InvalidArgumentException('The contact policy ranges or hours are invalid.');
         }
 
-        return $settings->toArray();
+        return json_encode($settings->toArray(), JSON_THROW_ON_ERROR) ?: null;
     }
 }
