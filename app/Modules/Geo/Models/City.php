@@ -52,6 +52,9 @@ final class City extends Model
 
     /**
      * Active cities of a province in stored Persian order (S06 4.3).
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeActive(Builder $query): Builder
     {
