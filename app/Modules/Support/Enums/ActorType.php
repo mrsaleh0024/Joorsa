@@ -13,4 +13,5 @@ enum ActorType: string
     case Customer = 'customer';
     case Admin = 'admin';
     case System = 'system';
+    case User = 'user';
 }

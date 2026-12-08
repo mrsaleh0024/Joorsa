@@ -156,6 +156,30 @@ return [
 
     ],
 
+    // Authentication tuning (S07 3.3).
+    'auth' => [
+
+        // Password length policy: minimum characters and the bcrypt
+        // ceiling in bytes — longer input is rejected, never
+        // truncated.
+        'password_min' => 8,
+        'password_max_bytes' => 72,
+
+        // Recovery codes generated per user per regeneration.
+        'recovery_codes' => 8,
+
+        // Temporary passwords issued by support (IssueTemporaryPassword).
+        'temp_password_length' => 12,
+
+        // Registration honeypot: forms submitted faster than this
+        // (in seconds) are bots. The ceiling is two hours.
+        'honeypot_min_seconds' => 3,
+
+        // Remember-me cookie lifetime in days (REMEMBER_DAYS).
+        'remember_days' => (int) env('REMEMBER_DAYS', 30),
+
+    ],
+
     // Contact policy defaults (MASTER doc section 4, enforced from S17).
     'contact_policy' => [
 

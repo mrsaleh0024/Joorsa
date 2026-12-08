@@ -38,4 +38,12 @@ final class Actor
     {
         return new self(ActorType::System, null, $job);
     }
+
+    /**
+     * A logged-in seller acting on their own account (S07 section 9).
+     */
+    public static function user(int $id, string $label = ''): self
+    {
+        return new self(ActorType::User, $id, $label);
+    }
 }
