@@ -6,7 +6,8 @@ namespace App\Modules\Tenancy\Http\Requests;
 
 use App\Modules\Support\Enums\SalesProfile;
 use App\Modules\Support\Http\Requests\Concerns\NormalizesInput;
-use App\Modules\Tenancy\Support\SocialHandles;
+use App\Modules\Support\Social\SocialHandle;
+use App\Modules\Support\Social\SocialNetwork;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -44,17 +45,17 @@ final class ShopProfileRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
-            $handles = new SocialHandles;
+            $handles = new SocialHandle;
 
-            foreach (['instagram', 'telegram', 'bale', 'eitaa'] as $network) {
-                $value = trim((string) $this->input($network.'_id'));
+            foreach (SocialNetwork::cases() as $networkEnum) {
+                $value = trim((string) $this->input($networkEnum->value.'_id'));
 
                 if ($value === '') {
                     continue;
                 }
 
-                if ($handles->normalize($network, $value) === null) {
-                    $validator->errors()->add($network.'_id', __('validation.social_id'));
+                if ($handles->normalize($networkEnum, $value) === null) {
+                    $validator->errors()->add($networkEnum->value.'_id', __('validation.social_id'));
                 }
             }
         });
@@ -65,18 +66,21 @@ final class ShopProfileRequest extends FormRequest
      */
     public function profileInput(): array
     {
-        $handles = new SocialHandles;
+        $handles = new SocialHandle;
 
         $data = $this->validated();
+
+        $socials = [];
+
+        foreach (SocialNetwork::cases() as $networkEnum) {
+            $socials[$networkEnum->value.'_id'] = $handles->normalize($networkEnum, $data[$networkEnum->value.'_id'] ?? null);
+        }
 
         return [
             'name' => (string) $data['name'],
             'sales_profile' => $data['sales_profile'],
             'default_margin_percent' => isset($data['default_margin_percent']) ? (int) $data['default_margin_percent'] : null,
-            'instagram_id' => $handles->normalize('instagram', $data['instagram_id'] ?? null),
-            'telegram_id' => $handles->normalize('telegram', $data['telegram_id'] ?? null),
-            'bale_id' => $handles->normalize('bale', $data['bale_id'] ?? null),
-            'eitaa_id' => $handles->normalize('eitaa', $data['eitaa_id'] ?? null),
+            ...$socials,
         ];
     }
 

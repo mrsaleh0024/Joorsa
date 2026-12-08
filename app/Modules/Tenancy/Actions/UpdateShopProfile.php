@@ -11,9 +11,10 @@ use App\Modules\Support\Enums\SalesProfile;
 use App\Modules\Support\Persian\Normalizer;
 use App\Modules\Support\Services\AuditLogger;
 use App\Modules\Support\Services\OptimisticLock;
+use App\Modules\Support\Social\SocialHandle;
+use App\Modules\Support\Social\SocialNetwork;
 use App\Modules\Tenancy\CurrentShopContext;
 use App\Modules\Tenancy\Models\Shop;
-use App\Modules\Tenancy\Support\SocialHandles;
 
 /**
  * Save the shop profile (S08 4.5): name, sales profile, margin and
@@ -55,16 +56,16 @@ final class UpdateShopProfile
                 }
             }
 
-            $handles = new SocialHandles;
+            $handles = new SocialHandle;
 
-            foreach (['instagram', 'telegram', 'bale', 'eitaa'] as $network) {
-                $key = $network.'_id';
+            foreach (SocialNetwork::cases() as $networkEnum) {
+                $key = $networkEnum->value.'_id';
 
                 if (! array_key_exists($key, $input)) {
                     continue;
                 }
 
-                $normalized = $handles->normalize($network, $input[$key]);
+                $normalized = $handles->normalize($networkEnum, $input[$key]);
 
                 if ($shop->getAttribute($key) !== $normalized) {
                     $shop->setAttribute($key, $normalized);
