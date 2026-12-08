@@ -17,5 +17,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(GeoSeeder::class);
+
+        if (app()->isLocal() || app()->environment('testing')) {
+            $this->call(IdentityDemoSeeder::class);
+        }
     }
 }
