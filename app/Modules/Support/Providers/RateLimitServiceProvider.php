@@ -108,6 +108,12 @@ final class RateLimitServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('search', function (Request $request): array {
+            // S09 5: the search budget applies to the q requests —
+            // plain list browsing never spends it.
+            if ($request->query('q') === null) {
+                return [];
+            }
+
             return [
                 Limit::perMinute((int) config('joorsa.rate_limits.search.per_minute'))
                     ->by('user:'.($request->user()?->getAuthIdentifier() ?? $request->ip())),

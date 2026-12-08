@@ -14,7 +14,7 @@ use App\Modules\Customers\Http\Controllers\CustomerController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/customers', [CustomerController::class, 'index'])
-    ->middleware('can:customers.view')
+    ->middleware('can:customers.view', 'throttle:search')
     ->name('customers.index');
 
 Route::get('/customers/create', [CustomerController::class, 'create'])
