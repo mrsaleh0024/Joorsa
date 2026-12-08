@@ -375,15 +375,21 @@ final class DivisionImporter
             $bySource = Province::query()->whereNotNull('source_code')->get()
                 ->mapWithKeys(static fn (Province $province): array => [(string) $province->source_code => $province]);
 
-            $byNormalized = Province::query()->whereNull('source_code')->get()
+            // The name fallback sees EVERY row — a province saved
+            // with a different source_code scheme (the sample, or
+            // a future source switch) still matches by name; the
+            // source-code match above simply wins when both exist.
+            $byNormalized = Province::query()->get()
                 ->mapWithKeys(static fn (Province $province): array => [$province->normalized_name => $province]);
 
             $seenProvinceIds = [];
 
             foreach ($provinces as $import) {
-                $model = $import->sourceCode !== null
-                    ? ($bySource[$import->sourceCode] ?? null)
-                    : ($byNormalized[$import->normalized] ?? null);
+                // Source code first; a miss falls back to the name —
+                // switching schemes (sample -> real file) must
+                // update rows, never duplicate them.
+                $model = ($import->sourceCode !== null ? ($bySource[$import->sourceCode] ?? null) : null)
+                    ?? ($byNormalized[$import->normalized] ?? null);
 
                 $wasActive = $model !== null && $model->is_active;
 
@@ -463,20 +469,33 @@ final class DivisionImporter
             ->get()
             ->mapWithKeys(static fn (City $city): array => [(string) $city->source_code => $city]);
 
+        // Same rule as provinces: the name+county fallback covers
+        // every row of this province; a source-code match wins.
         $byName = City::query()
             ->where('province_id', $province->id)
-            ->whereNull('source_code')
             ->get()
             ->mapWithKeys(
                 static fn (City $city): array => [$city->normalized_name.'|'.($city->county ?? '') => $city],
             );
 
+        // Last resort for the slug: a stored row with the SAME
+        // slug (same normalized name) but a corrected county — the
+        // sample's «ری» carried the wrong county, the real file
+        // fixes it, and this match keeps the row instead of
+        // colliding on (province_id, slug).
+        $bySlug = City::query()
+            ->where('province_id', $province->id)
+            ->get()
+            ->mapWithKeys(static fn (City $city): array => [$city->slug => $city]);
+
         $seenIds = [];
 
         foreach ($cities as $city) {
-            $model = $city->sourceCode !== null
-                ? ($bySource[$city->sourceCode] ?? null)
-                : ($byName[$city->normalized.'|'.($city->county ?? '')] ?? null);
+            // Same fallback order as provinces: source code, then
+            // name + county, then the slug.
+            $model = ($city->sourceCode !== null ? ($bySource[$city->sourceCode] ?? null) : null)
+                ?? ($byName[$city->normalized.'|'.($city->county ?? '')] ?? null)
+                ?? ($bySlug[$city->slug] ?? null);
 
             $wasActive = $model !== null && $model->is_active;
 
