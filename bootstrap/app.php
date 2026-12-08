@@ -25,6 +25,16 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
 
+        // Identity middleware aliases (S07 4.7). 'guest' is the
+        // framework's RedirectIfAuthenticated; both it and the auth
+        // guard land on our own routes, never Laravel's defaults.
+        $middleware->alias([
+            'user.active' => \App\Modules\Identity\Http\Middleware\EnsureUserActive::class,
+            'password.fresh' => \App\Modules\Identity\Http\Middleware\EnsurePasswordFresh::class,
+        ]);
+        $middleware->redirectGuestsTo(fn () => route('auth.login'));
+        $middleware->redirectUsersTo(fn () => route('app.home'));
+
         // Prefetch rules for authenticated app pages (S04 4.7);
         // skipped automatically for Save-Data clients.
         $middleware->web(append: [SpeculationRules::class]);

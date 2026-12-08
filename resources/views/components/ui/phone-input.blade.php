@@ -2,6 +2,7 @@
     'name' => null,
     'value' => null,
     'id' => null,
+    'autocomplete' => 'tel',
 ])
 
 @php
@@ -29,7 +30,7 @@
         data-phone-input
         dir="ltr"
         inputmode="tel"
-        autocomplete="tel"
+        autocomplete="{{ $autocomplete }}"
         aria-describedby="{{ $id }}-hint {{ $id }}-error"
         class="{{ $classes }}"
         x-on:input="sync"

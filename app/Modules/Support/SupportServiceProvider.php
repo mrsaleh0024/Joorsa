@@ -58,13 +58,6 @@ class SupportServiceProvider extends ModuleServiceProvider
             ->middleware('throttle:healthz')
             ->name('public.healthz');
 
-        if (app()->isLocal()) {
-            // Local-only placeholder for the auth.logout navigation
-            // contract (S04); S07 replaces it with the real logout.
-            Route::post('/_ui/fake/logout', fn () => redirect()->route('app.today'))
-                ->name('auth.logout');
-        }
-
         // Offline page (S04 4.6): outside the session groups and
         // publicly cached — S20 precaches it.
         Route::get('/offline', OfflineController::class)

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Support;
 
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -45,7 +46,17 @@ abstract class ModuleServiceProvider extends ServiceProvider
             'app' => [
                 'prefix' => 'app',
                 'name' => 'app.',
-                'middleware' => ['web'],
+                // The authenticated app shell (S07 4.7): session
+                // auth, the blocked check, the must-change-password
+                // gate and cross-device session invalidation. S08
+                // appends shop.member/shop.active after these.
+                'middleware' => [
+                    'web',
+                    'auth',
+                    'user.active',
+                    'password.fresh',
+                    AuthenticateSession::class,
+                ],
             ],
             'admin' => [
                 'prefix' => (string) config('joorsa.admin.path'),

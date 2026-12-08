@@ -11,14 +11,14 @@ use App\Modules\Support\Phone\Phone;
 /**
  * Normalize request input before validation runs (S05 section 4.8).
  *
- * Usage inside a FormRequest:
+ * Usage inside a FormRequest (a method, not a property — a
+ * redeclared property would collide with the trait's own empty
+ * default):
  *
- *     protected array $normalizes = [
- *         'phone' => 'phone',
- *         'postal_code' => 'digits',
- *         'price' => 'money',
- *         'name' => 'text',
- *     ];
+ *     protected function normalizes(): array
+ *     {
+ *         return ['phone' => 'phone', 'name' => 'text'];
+ *     }
  *
  * Each rule runs the matching server pipeline so validation sees the
  * canonical value: 'phone' ⇒ Phone::normalize, 'digits' ⇒ Persian
@@ -29,15 +29,19 @@ use App\Modules\Support\Phone\Phone;
 trait NormalizesInput
 {
     /**
-     * Field name ⇒ normalization kind. Declared per request.
+     * Field name => normalization kind. Declared per request as a
+     * method (a redeclared property would collide with the trait).
      *
-     * @var array<string, string>
+     * @return array<string, string>
      */
-    protected array $normalizes = [];
+    protected function normalizes(): array
+    {
+        return [];
+    }
 
     protected function prepareForValidation(): void
     {
-        foreach ($this->normalizes as $key => $kind) {
+        foreach ($this->normalizes() as $key => $kind) {
             if (! $this->has($key)) {
                 continue;
             }
@@ -49,6 +53,7 @@ trait NormalizesInput
                 'digits' => is_string($value) ? Normalizer::digitsToLatin($value) : $value,
                 'money' => is_string($value) ? Money::parse($value) : $value,
                 'text' => is_string($value) ? Normalizer::normalizeText($value) : $value,
+                'clean' => is_string($value) ? Normalizer::clean($value) : $value,
                 default => $value,
             };
 
