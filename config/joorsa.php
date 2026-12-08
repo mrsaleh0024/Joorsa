@@ -197,6 +197,17 @@ return [
         'invitation_ttl_hours' => 72,
     ],
 
+    // Catalog (S10): list page size (offset-based, with a "more"
+    // button), the suggest ceiling, the trigram thresholds and the
+    // weekly duplicate-detection caps.
+    'catalog' => [
+        'page_size' => 40,
+        'suggest_limit' => 8,
+        'similarity_threshold' => 0.3,
+        'duplicate_threshold' => 0.6,
+        'duplicate_max_per_shop' => 20,
+    ],
+
     // Customers (S09): list page size (keyset), the fuzzy search
     // ceiling, the tag limits and the trigram similarity threshold.
     'customers' => [

@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             $this->call(IdentityDemoSeeder::class);
             $this->call(TenancyDemoSeeder::class);
             $this->call(CustomersDemoSeeder::class);
+            $this->call(CatalogDemoSeeder::class);
         }
     }
 }

@@ -26,6 +26,7 @@ enum ErrorCode: string
     case InvoiceAlreadyPaid = 'INVOICE_ALREADY_PAID';
     case InvoiceExpired = 'INVOICE_EXPIRED';
     case CustomerPhoneExists = 'CUSTOMER_PHONE_EXISTS';
+    case ProductExists = 'PRODUCT_EXISTS';
     case CustomerDoNotContact = 'CUSTOMER_DO_NOT_CONTACT';
     case ContactDailyLimit = 'CONTACT_DAILY_LIMIT';
     case ContactTooSoon = 'CONTACT_TOO_SOON';
@@ -40,7 +41,7 @@ enum ErrorCode: string
     {
         return match ($this) {
             self::ValidationFailed, self::UploadTooLarge, self::UploadType,
-            self::CustomerPhoneExists, self::CustomerDoNotContact,
+            self::CustomerPhoneExists, self::CustomerDoNotContact, self::ProductExists,
             self::ContactDailyLimit, self::ContactTooSoon,
             self::TeamAlreadyMember, self::OwnerProtected, self::PaymentCardLimit => 422,
             self::Unauthenticated => 401,

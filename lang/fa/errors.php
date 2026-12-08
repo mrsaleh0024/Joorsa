@@ -27,6 +27,7 @@ return [
     |   'INVOICE_ALREADY_PAID' => '...',
     |   'INVOICE_EXPIRED' => '...',
     |   'CUSTOMER_PHONE_EXISTS' => '... :name ...',
+        'PRODUCT_EXISTS' => 'محصولی با این نام دارید: :name. بازش کنم؟',
     |   'CUSTOMER_DO_NOT_CONTACT' => '...',
     |   'CONTACT_DAILY_LIMIT' => '... :limit ...',
     |   'CONTACT_TOO_SOON' => '... :days ...',
