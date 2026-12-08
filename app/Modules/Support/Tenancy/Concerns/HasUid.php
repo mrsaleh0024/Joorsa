@@ -24,7 +24,7 @@ trait HasUid
     {
         static::creating(function (Model $model): void {
             /** @var self $model */
-            if ($model->uid === null || $model->uid === '') {
+            if (blank($model->getAttribute('uid'))) {
                 $model->uid = strtolower((string) Str::ulid());
             }
         });

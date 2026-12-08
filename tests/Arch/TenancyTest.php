@@ -36,7 +36,7 @@ $ledgerTables = ['domain_events', 'audit_logs'];
 
 $modelClasses = collect(iterator_to_array(Finder::create()
     ->in(__DIR__.'/../../app/Modules')
-    ->path('/Models$/')
+    ->path('/Models/')
     ->files()
     ->name('*.php')
     ->sortByName()))

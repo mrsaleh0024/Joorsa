@@ -92,7 +92,6 @@ final class RateLimitServiceProvider extends ServiceProvider
 
         RateLimiter::for('uploads', function (Request $request): array {
             // The User model arrives with S07 (Identity owns it).
-            // @phpstan-ignore-next-line class.notFound
             $userId = $request->user()?->getAuthIdentifier();
 
             if ($userId !== null) {
@@ -111,7 +110,6 @@ final class RateLimitServiceProvider extends ServiceProvider
         RateLimiter::for('search', function (Request $request): array {
             return [
                 Limit::perMinute((int) config('joorsa.rate_limits.search.per_minute'))
-                    // @phpstan-ignore-next-line class.notFound
                     ->by('user:'.($request->user()?->getAuthIdentifier() ?? $request->ip())),
             ];
         });
@@ -122,7 +120,6 @@ final class RateLimitServiceProvider extends ServiceProvider
             // closest stable identity.
             return [
                 Limit::perHour((int) config('joorsa.rate_limits.export.per_hour'))
-                    // @phpstan-ignore-next-line class.notFound
                     ->by('membership:'.($request->user()?->getAuthIdentifier() ?? $request->ip())),
             ];
         });
