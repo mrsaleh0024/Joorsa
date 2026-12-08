@@ -9,13 +9,13 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Intentionally empty: the default Laravel seeder seeded a User
-     * that no longer exists (S01 dropped the skeleton users table and
-     * model; Identity owns users from S07). Demo data lives in
+     * The geo reference data always seeds, even in production — the
+     * province/city tables are a prerequisite for customer addresses
+     * (S09) and invoice snapshots (S13). Demo data lives in
      * DemoSeeder instead.
      */
     public function run(): void
     {
-        //
+        $this->call(GeoSeeder::class);
     }
 }

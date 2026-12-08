@@ -144,6 +144,18 @@ return [
 
     ],
 
+    // Geo import expectations (S06 4.1.1); the sample dataset used
+    // in local/CI skips both checks.
+    'geo' => [
+
+        // Iran has 31 provinces; a mismatched file is refused.
+        'expect_provinces' => 31,
+
+        // Lower bound for the total city count of the real dataset.
+        'min_cities' => 1300,
+
+    ],
+
     // Contact policy defaults (MASTER doc section 4, enforced from S17).
     'contact_policy' => [
 
