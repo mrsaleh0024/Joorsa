@@ -41,13 +41,15 @@ final class MergeProducts
             }
 
             // Lock in a stable order — two opposite merges can
-            // never deadlock.
+            // never deadlock — then reload BOTH rows: the caller's
+            // models may be stale (a sale recorded between the
+            // lookup and the merge would otherwise be lost).
             [$first, $second] = $keep->id < $absorb->id ? [$keep, $absorb] : [$absorb, $keep];
 
             Product::query()->whereKey([$first->id, $second->id])->lockForUpdate()->get();
 
-            // The keep side is what everything moves onto.
             $keep = Product::query()->findOrFail($keep->id);
+            $absorb = Product::query()->findOrFail($absorb->id);
 
             // Cross-module references first — a failing mover
             // aborts before anything of ours changes.

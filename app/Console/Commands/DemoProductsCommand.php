@@ -8,6 +8,7 @@ use App\Modules\Catalog\Actions\CreateProduct;
 use App\Modules\Catalog\Enums\ProductSource;
 use App\Modules\Support\DTOs\Actor;
 use App\Modules\Support\Tenancy\ShopContext;
+use App\Modules\Tenancy\Models\Membership;
 use App\Modules\Tenancy\Models\Shop;
 use Illuminate\Console\Command;
 
@@ -46,7 +47,15 @@ final class DemoProductsCommand extends Command
 
         $count = max(1, (int) $this->option('count'));
 
-        $owner = $shop->memberships()->where('role', 'owner')->firstOrFail();
+        // The console has no ambient shop — the owner lookup runs
+        // in a bypass.
+        $owner = app(ShopContext::class)->bypass(
+            'demo products: owner lookup',
+            static fn () => Membership::query()
+                ->where('shop_id', $shop->id)
+                ->where('role', 'owner')
+                ->firstOrFail(),
+        );
         $actor = Actor::membership($owner->id, '');
 
         $create = app(CreateProduct::class);

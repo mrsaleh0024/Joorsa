@@ -22,6 +22,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**
  * The catalog pages (S10 sections 5–6): the chip-filtered list
@@ -78,7 +79,7 @@ final class CatalogController
         // invoices.create OR catalog.manage — the "can:" middleware
         // is AND-only, so the OR lives here (S10 4.3).
         if (! Gate::allows('invoices.create') && ! Gate::allows('catalog.manage')) {
-            abort(403);
+            throw new AccessDeniedHttpException;
         }
 
         $shop = app(CurrentShopContext::class)->requireShop();

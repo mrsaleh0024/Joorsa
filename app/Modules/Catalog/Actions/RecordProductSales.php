@@ -53,15 +53,6 @@ final class RecordProductSales
                     continue;
                 }
 
-                // Atomic: two invoices landing together never lose
-                // a count.
-                Product::query()
-                    ->whereKey($productId)
-                    ->update([
-                        'use_count' => DB::raw('use_count + 1'),
-                        'last_used_at' => now(),
-                    ]);
-
                 if ($unitPrice > 0 && $unitPrice !== $product->price) {
                     $oldPrice = $product->price;
 
@@ -93,6 +84,15 @@ final class RecordProductSales
                         $product->shop_id,
                     );
                 }
+
+                // Atomic: two invoices landing together never lose
+                // a count, and no later save overwrites it.
+                Product::query()
+                    ->whereKey($productId)
+                    ->update([
+                        'use_count' => DB::raw('use_count + 1'),
+                        'last_used_at' => now(),
+                    ]);
             }
 
             // The popular suggestions cache died with this sale —

@@ -72,6 +72,9 @@ return new class extends Migration
         // Fuzzy search over name + aliases + category.
         DB::statement('CREATE INDEX products_search_trgm ON products USING gin (search_text gin_trgm_ops)');
 
+        // The name identity under ILIKE/word-similarity (S10 3.1).
+        DB::statement('CREATE INDEX products_name_trgm ON products USING gin (normalized_name gin_trgm_ops)');
+
         Schema::table('products', function (Blueprint $table): void {
             $table->foreign('shop_id')->references('id')->on('shops')->cascadeOnDelete();
             $table->foreign('created_by_membership_id')->references('id')->on('memberships')->nullOnDelete();

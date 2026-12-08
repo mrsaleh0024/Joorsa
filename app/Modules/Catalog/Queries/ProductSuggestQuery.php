@@ -54,13 +54,15 @@ final class ProductSuggestQuery
                     ->where('normalized_name', 'ILIKE', '%'.$like.'%')
                     ->pluck('product_id');
 
+                // word_similarity as the <% operator: the GIN
+                // index answers it, the plain function call cannot.
                 return Product::query()
                     ->where('shop_id', $shopId)
                     ->where('is_active', true)
-                    ->where(function ($q) use ($like, $normalized, $threshold, $aliasProductIds): void {
+                    ->where(function ($q) use ($like, $normalized, $aliasProductIds): void {
                         $q->where('normalized_name', 'ILIKE', $like.'%')
                             ->orWhere('normalized_name', 'ILIKE', '%'.$like.'%')
-                            ->orWhereRaw('word_similarity(?, search_text) >= '.$threshold, [$normalized])
+                            ->orWhereRaw('search_text <% ?', [$normalized])
                             ->orWhereIn('id', $aliasProductIds);
                     })
                     ->orderByRaw(

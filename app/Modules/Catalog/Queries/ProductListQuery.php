@@ -113,9 +113,9 @@ final class ProductListQuery
             ->where('normalized_name', 'ILIKE', '%'.$like.'%')
             ->pluck('product_id');
 
-        $query->where(function ($q) use ($like, $search, $threshold, $aliasProductIds): void {
+        $query->where(function ($q) use ($like, $search, $aliasProductIds): void {
             $q->where('normalized_name', 'ILIKE', '%'.$like.'%')
-                ->orWhereRaw('word_similarity(?, search_text) >= '.$threshold, [$search])
+                ->orWhereRaw('search_text <% ?', [$search])
                 ->orWhereIn('id', $aliasProductIds);
         });
     }

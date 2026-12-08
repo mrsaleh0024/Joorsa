@@ -43,17 +43,12 @@ final class ProductRequest extends FormRequest
         return [
             'name' => 'clean',
             'category' => 'clean',
+            'price' => 'money', // Persian digits and ٬ → the plain integer
         ];
     }
 
     public function withValidator(Validator $validator): void
     {
-        // The price rides the money pipeline: Persian digits and
-        // thousands separators become the plain integer.
-        $this->merge([
-            'price' => Money::parse($this->input('price')),
-        ]);
-
         $validator->after(function (Validator $validator): void {
             $category = (string) $this->input('category', '');
 

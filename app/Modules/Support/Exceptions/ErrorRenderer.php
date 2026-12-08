@@ -119,6 +119,12 @@ final class ErrorRenderer
             return $this->json(409, ErrorCode::Conflict);
         }
 
+        // A plain abort() keeps its HTTP status in JSON too — an
+        // unknown code must not become a 500.
+        if ($e instanceof HttpException) {
+            return $this->json($e->getStatusCode(), ErrorCode::ServerError, $e->getMessage());
+        }
+
         if ($e instanceof HttpException && $e->getStatusCode() === 503) {
             return $this->json(503, ErrorCode::ServiceUnavailable);
         }
