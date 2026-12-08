@@ -169,6 +169,17 @@ export default (Alpine) => Alpine.data('uiSelect', () => ({
     // -----------------------------------------------------------------
 
     configureRemote() {
+        // Edit pages pass the known label so the trigger shows the
+        // value immediately (S06 4.6) — the fetch below replaces it
+        // with the authoritative one and keeps it on failure.
+        const preset = this.elements.root.dataset.selectedLabel;
+
+        if (this.value !== '' && preset !== undefined && preset !== '') {
+            this.label = preset;
+            this.elements.label.textContent = preset;
+            this.elements.label.classList.remove('text-ink-2');
+        }
+
         if (this.parent === null) {
             // Plain remote list: load lazily on first open.
             return;
@@ -292,7 +303,9 @@ export default (Alpine) => Alpine.data('uiSelect', () => ({
     syncLabelFromOptions() {
         const match = this.options.find((option) => option.value === this.value);
 
-        this.label = match ? match.label : (this.value !== '' ? this.value : '');
+        const preset = this.elements.root.dataset.selectedLabel ?? this.value;
+
+        this.label = match ? match.label : (this.value !== '' ? preset : '');
         this.elements.label.textContent = this.label !== ''
             ? this.label
             : (this.elements.root.dataset.placeholder || t('ui.select.placeholder'));

@@ -9,6 +9,7 @@
     'placeholder' => null,
     'searchable' => 'auto', // auto | true | false
     'clearable' => false,
+    'selectedLabel' => null, // known label of the current value (edit pages, remote lists)
 ])
 
 @php
@@ -47,6 +48,7 @@
         'depends-on' => $dependsOn,
         'searchable' => $searchable,
         'placeholder' => $placeholder,
+        'selected-label' => $selectedLabel,
     ];
 
     $triggerClasses = 'flex h-12 w-full items-center gap-2 rounded-field border border-field bg-surface px-3.5 text-control text-ink'
