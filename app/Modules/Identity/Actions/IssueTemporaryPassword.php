@@ -22,13 +22,13 @@ use LogicException;
  */
 final class IssueTemporaryPassword
 {
+    /** @use InTransaction<string> */
     use InTransaction;
 
     /** Letters and digits without 0/O/1/I/l look-alikes. */
     private const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
 
-    public function __construct(private readonly AuditLogger $audit)
-    {}
+    public function __construct(private readonly AuditLogger $audit) {}
 
     public function __invoke(User $user, Actor $admin, string $reason): string
     {

@@ -14,6 +14,4 @@ parameters:
         -
             identifier: trait.unused
             paths:
-                - app/Modules/Support/Http/Requests/Concerns/NormalizesInput.php
                 - app/Modules/Support/Tenancy/Concerns/BelongsToShop.php
-                - app/Modules/Support/Actions/InTransaction.php

@@ -101,11 +101,6 @@ final class StrongEnoughPassword implements ValidationRule
 
         for ($period = 1; $period <= 4; $period++) {
             $block = mb_substr($value, 0, $period);
-
-            if ($block === '') {
-                continue;
-            }
-
             $tiled = mb_substr(str_repeat($block, (int) ceil($length / $period)), 0, $length);
 
             if ($tiled === $value) {
@@ -149,7 +144,7 @@ final class StrongEnoughPassword implements ValidationRule
         $normalized = Normalizer::digitsToLatin($value);
 
         foreach ($variants as $variant) {
-            if ($variant !== '' && str_contains($normalized, $variant)) {
+            if (str_contains($normalized, $variant)) {
                 return true;
             }
         }

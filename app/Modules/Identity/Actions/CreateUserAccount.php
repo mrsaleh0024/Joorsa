@@ -24,6 +24,7 @@ use App\Modules\Support\Persian\Normalizer;
  */
 final class CreateUserAccount
 {
+    /** @use InTransaction<CreatedAccount> */
     use InTransaction;
 
     public function __construct(

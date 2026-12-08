@@ -19,10 +19,10 @@ use LogicException;
  */
 final class UnblockUser
 {
+    /** @use InTransaction<null> */
     use InTransaction;
 
-    public function __construct(private readonly AuditLogger $audit)
-    {}
+    public function __construct(private readonly AuditLogger $audit) {}
 
     public function __invoke(User $user, string $reason, Actor $actor): void
     {
@@ -30,7 +30,7 @@ final class UnblockUser
             throw new LogicException('Unblocking a user requires a reason.');
         }
 
-        $this->inTransaction(function () use ($user, $reason, $actor): void {
+        $this->inTransaction(function () use ($user, $reason, $actor): null {
             $user->status = UserStatus::Active;
             $user->blocked_reason = null;
             $user->blocked_at = null;
@@ -43,6 +43,8 @@ final class UnblockUser
                 $user,
                 $reason,
             );
+
+            return null;
         });
     }
 }

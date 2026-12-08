@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Support;
 
-use App\Modules\Identity\Models\RecoveryCode;
 use App\Modules\Identity\Models\User;
 use App\Modules\Support\Persian\Normalizer;
 
@@ -24,6 +23,9 @@ final class RecoveryCodes
     /** Crockford base32 minus the ambiguous letters. */
     private const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
+    /**
+     * @return array<int, string>
+     */
     public function generate(int $count = 8): array
     {
         $codes = [];
