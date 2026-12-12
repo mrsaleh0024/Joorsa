@@ -1,0 +1,1801 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Design tokens (docs/01-DESIGN-SYSTEM section 2)
+|--------------------------------------------------------------------------
+|
+| Every color on screen comes from these CSS variables. Components and
+| views must never carry a raw hex value — they use the Tailwind
+| utilities mapped to these tokens in the @theme blocks below.
+|
+*/
+
+:root {
+    color-scheme: light;
+
+    /* ── هویت برند (مصوب) ── */
+    --brand-primary: #14263D; /* سرمه‌ای: عنوان‌ها، سطح‌های تیره، لوگو */
+    --brand-action: #315FDB; /* آبی: دکمه اصلی، لینک، انتخاب — سفید روی آن 5.54 */
+    --brand-growth: #0F766E; /* فیروزه‌ای: فقط «ارزش/رشد/پول مثبت» — روی سفید 5.47 */
+
+    /* ── پس‌زمینه‌ها ── */
+    --bg-main: #F5F7FB;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EEF2F8; /* ردیف انتخاب‌شده، چیپ، اسکلت */
+
+    /* ── متن ── */
+    --text-primary: #1F2937; /* روی سفید 14.68 */
+    --text-secondary: #667085; /* روی سفید 4.97، روی bg-main 4.64 — روی bg-subtle نیاید */
+    --text-on-subtle: #475467; /* روی bg-subtle و neutral-bg ≥ 6.8 */
+    --text-disabled: #98A2B3; /* فقط عناصر غیرفعال */
+    --text-on-dark: #FFFFFF;
+
+    /* ── خط‌ها ── */
+    --border-default: #E4EAF2; /* جداکننده‌ها و کادر کارت */
+    --border-input: #8391A5; /* کادر فیلدها — روی سفید 3.20 (حداقل 3:1) */
+
+    /* ── حالت‌های تعامل (مشتق از brand-action) ── */
+    --action-hover: #2A52C0; /* سفید روی آن 6.85 */
+    --action-pressed: #2447A8;
+    --action-subtle: #EEF3FF; /* پس‌زمینه انتخاب/هاور؛ متن action روی آن 4.99 */
+    --growth-subtle: #E6F4F1; /* متن growth روی آن 4.84 */
+    --focus-ring: #315FDB;
+    --overlay: rgb(20 38 61 / .48);
+
+    /* ── رنگ‌های سیستمی (جدا از هویت برند) ── */
+    --success-bg: #ECFDF3;
+    --success-border: #ABEFC6;
+    --success-fg: #067647; /* روی سفید 5.69 */
+    --warning-bg: #FFFAEB;
+    --warning-border: #FEDF89;
+    --warning-fg: #B54708; /* 5.43 */
+    --danger-bg: #FEF3F2;
+    --danger-border: #FECDCA;
+    --danger-fg: #B42318; /* 6.57؛ سفید روی آن 6.57 */
+    --info-bg: #EFF4FF;
+    --info-border: #B2CCFF;
+    --info-fg: #175CD3; /* 5.99 */
+    --neutral-bg: #F2F4F7;
+    --neutral-border: #E4EAF2;
+    --neutral-fg: #475467;
+
+    /* ── شکل و فاصله ── */
+    --radius-card: 12px;
+    --radius-button: 10px;
+    --radius-input: 10px;
+    --radius-sheet: 20px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgb(20 38 61 / .06);
+    --shadow-md: 0 8px 24px rgb(20 38 61 / .10); /* فقط sheet/popover */
+
+    /* ── حرکت ── */
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --dur-fast: 120ms;
+    --dur-base: 180ms;
+    --dur-slow: 260ms;
+
+    /* ── ابعاد ── */
+    --tap-min: 48px; /* حداقل هدف لمسی */
+    --header-h: 56px;
+    --tabbar-h: 64px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Tailwind theme mapping (fixed names — every section uses only these)
+|--------------------------------------------------------------------------
+|
+| `inline` keeps the utilities pointing at the :root variables above so
+| a token change never requires a rebuild of unrelated components.
+|
+*/
+
+@theme inline {
+    /* Brand */
+    --color-primary: var(--brand-primary);
+    --color-action: var(--brand-action);
+    --color-action-hover: var(--action-hover);
+    --color-action-pressed: var(--action-pressed);
+    --color-action-subtle: var(--action-subtle);
+    --color-growth: var(--brand-growth);
+    --color-growth-subtle: var(--growth-subtle);
+
+    /* Backgrounds */
+    --color-main: var(--bg-main);
+    --color-surface: var(--bg-surface);
+    --color-subtle: var(--bg-subtle);
+
+    /* Text */
+    --color-ink: var(--text-primary);
+    --color-ink-2: var(--text-secondary);
+    --color-ink-subtle: var(--text-on-subtle);
+    --color-ink-disabled: var(--text-disabled);
+    --color-on-dark: var(--text-on-dark);
+
+    /* Borders */
+    --color-line: var(--border-default);
+    --color-field: var(--border-input);
+
+    /* System colors */
+    --color-success: var(--success-fg);
+    --color-success-soft: var(--success-bg);
+    --color-success-line: var(--success-border);
+    --color-warning: var(--warning-fg);
+    --color-warning-soft: var(--warning-bg);
+    --color-warning-line: var(--warning-border);
+    --color-danger: var(--danger-fg);
+    --color-danger-soft: var(--danger-bg);
+    --color-danger-line: var(--danger-border);
+    --color-info: var(--info-fg);
+    --color-info-soft: var(--info-bg);
+    --color-info-line: var(--info-border);
+    --color-neutral: var(--neutral-fg);
+    --color-neutral-soft: var(--neutral-bg);
+    --color-neutral-line: var(--neutral-border);
+    --color-overlay: var(--overlay);
+
+    /* Shadows (cards/lists have none; these are for sheet/popover only) */
+    --shadow-soft: var(--shadow-sm);
+    --shadow-float: var(--shadow-md);
+
+    /* Radii — literal values so `rounded-field` maps to --radius-input */
+    --radius-card: 12px;
+    --radius-button: 10px;
+    --radius-field: 10px;
+    --radius-sheet: 20px;
+    --radius-pill: 999px;
+}
+
+@theme {
+    /* Font stack — Vazirmatn FD (Persian digits) is self-hosted (S02) */
+    --font-sans: 'Vazirmatn', system-ui, 'Segoe UI', Tahoma, sans-serif;
+
+    /* Motion — the brand curve replaces the default ease-out */
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+
+    /* Breakpoints (mobile-first; the 2xl step is removed) */
+    --breakpoint-*: initial;
+    --breakpoint-sm: 30rem; /* 480 */
+    --breakpoint-md: 48rem; /* 768 */
+    --breakpoint-lg: 64rem; /* 1024 */
+    --breakpoint-xl: 80rem; /* 1280 */
+
+    /* Type scale with line heights (docs/01 section 3) */
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1.6;
+    --text-small: 0.8125rem;
+    --text-small--line-height: 1.7;
+    --text-body: 0.9375rem;
+    --text-body--line-height: 1.8;
+    --text-control: 1rem;
+    --text-control--line-height: 1.5;
+    --text-title-sm: 1rem;
+    --text-title-sm--line-height: 1.6;
+    --text-title: 1.125rem;
+    --text-title--line-height: 1.5;
+    --text-heading: 1.375rem;
+    --text-heading--line-height: 1.4;
+    --text-display: 1.75rem;
+    --text-display--line-height: 1.35;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Base layer — removing every default browser look (docs/01 section 11)
+|--------------------------------------------------------------------------
+|
+| Preflight already covers box-sizing, font inheritance for controls,
+| text-size-adjust and img max-width. Everything else the checklist
+| demands lives here so no page can accidentally ship a native look.
+|
+*/
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-default) transparent;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+    }
+
+    /* Alpine x-cloak: stay hidden until Alpine initializes */
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Controls: no native chrome anywhere (N3) */
+    button,
+    input,
+    select,
+    textarea {
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled),
+    summary,
+    label {
+        cursor: pointer;
+    }
+
+    /* Comfortable touch: no 300ms tap delay, no double-tap zoom on controls */
+    button:not(:disabled),
+    [role='button']:not(:disabled),
+    a,
+    label,
+    summary,
+    input,
+    select,
+    textarea {
+        touch-action: manipulation;
+    }
+
+    ::selection {
+        background-color: var(--action-subtle);
+        color: var(--brand-primary);
+    }
+
+    ::placeholder {
+        color: var(--text-secondary);
+        opacity: 1;
+    }
+
+    /* One focus ring everywhere — never the browser default */
+    :focus {
+        outline: none;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+
+    /* Autofill must keep the field colors (checklist: autofill override) */
+    input:-webkit-autofill,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px var(--bg-surface) inset;
+        -webkit-text-fill-color: var(--text-primary);
+        caret-color: var(--text-primary);
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: var(--border-default);
+    }
+
+    /* details/summary with a custom chevron marker (checklist) */
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary::after {
+        content: '';
+        display: inline-block;
+        inline-size: 1em;
+        block-size: 1em;
+        flex: none;
+        margin-inline-start: auto;
+        background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: rotate var(--dur-base) var(--ease-out);
+    }
+
+    details[open] > summary::after {
+        rotate: 180deg;
+    }
+
+    /* Respect users who prefer no motion — everything becomes instant */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Components (design-system specific rules that utilities can't express)
+|--------------------------------------------------------------------------
+*/
+
+@layer components {
+    /*
+     * Submit buttons show their spinner when the button itself is marked
+     * data-loading (static prop) or when ui-form flags the whole form as
+     * submitting after a valid submit (prevents double submits).
+     */
+    [data-loading] [data-spinner],
+    form[data-submitting] button[type='submit'] [data-spinner] {
+        display: inline-flex;
+    }
+
+    /*
+     * Invalid field state: the wrapper carries data-invalid (set by
+     * ui.field for server errors and by ui-form.js at runtime); the
+     * control border switches to the danger token.
+     */
+    [data-field][data-invalid] :where(input, textarea, select):not([type='checkbox']):not([type='radio']) {
+        border-color: var(--danger-fg);
+    }
+
+    [data-field][data-invalid] :where(input, textarea):not([type='checkbox']):not([type='radio']):hover {
+        border-color: var(--danger-fg);
+    }
+
+    /* 1.5s soft highlight on the field ui-form scrolls to (section 7) */
+    @keyframes ui-field-flash {
+        0%, 100% {
+            border-color: var(--border-input);
+        }
+
+        25%, 75% {
+            border-color: var(--danger-fg);
+        }
+    }
+
+    .ui-flash :where(input, textarea, select):not([type='checkbox']):not([type='radio']) {
+        animation: ui-field-flash 1.5s var(--ease-out);
+    }
+
+    /*
+     * Custom checkbox (appearance:none — N3). The white checkmark is a
+     * data-URI (CSS variables cannot enter url()); the colors around it
+     * come from tokens.
+     */
+    .ui-check {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border: 1.5px solid var(--border-input);
+        border-radius: 6px;
+        background-color: var(--bg-surface);
+        transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-check:hover {
+        border-color: var(--brand-action);
+    }
+
+    .ui-check:checked,
+    .ui-check:indeterminate {
+        border-color: var(--brand-action);
+        background-color: var(--brand-action);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+        background-size: 0.75rem;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .ui-check:indeterminate {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+    }
+
+    .ui-check:disabled {
+        border-color: var(--border-default);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-check:disabled:checked {
+        border-color: var(--border-default);
+        background-color: var(--text-disabled);
+    }
+
+    [data-field][data-invalid] .ui-check {
+        border-color: var(--danger-fg);
+    }
+
+    /* Custom radio */
+    .ui-radio {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-surface);
+        transition: border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-radio:hover {
+        border-color: var(--brand-action);
+    }
+
+    .ui-radio:checked {
+        border-color: var(--brand-action);
+        background-color: var(--brand-action);
+        background-image: radial-gradient(circle at center, var(--bg-surface) 0 0.1875rem, transparent 0.25rem);
+        background-size: 100% 100%;
+    }
+
+    .ui-radio:disabled {
+        border-color: var(--border-default);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-radio:disabled:checked {
+        border-color: var(--text-disabled);
+        background-color: var(--text-disabled);
+    }
+
+    [data-field][data-invalid] .ui-radio {
+        border-color: var(--danger-fg);
+    }
+
+    /* Switch (role=switch on a real checkbox) */
+    .ui-switch {
+        position: relative;
+        inline-size: 2.75rem;
+        block-size: 1.5rem;
+        border: none;
+        border-radius: var(--radius-pill);
+        background-color: var(--border-input);
+        transition: background-color var(--dur-base) var(--ease-out);
+    }
+
+    .ui-switch::after {
+        content: '';
+        position: absolute;
+        top: 0.125rem;
+        inset-inline-start: 0.125rem;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-sm);
+        transition: inset-inline-start var(--dur-base) var(--ease-out);
+    }
+
+    .ui-switch:hover {
+        background-color: var(--text-secondary);
+    }
+
+    .ui-switch:checked {
+        background-color: var(--brand-action);
+    }
+
+    .ui-switch:checked::after {
+        inset-inline-start: calc(100% - 1.375rem);
+    }
+
+    .ui-switch:disabled {
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-switch:disabled::after {
+        background-color: var(--text-disabled);
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Feedback layer: dialog / sheet (native <dialog>)
+     * ==================================================================
+     *
+     * Platform rules (docs S03 3.1): display is only ever set on
+     * dialog[open]; the scroll lock stays native (no overflow/fixed on
+     * html/body); ::backdrop carries the overlay token with
+     * overscroll-behavior: contain.
+     */
+
+    dialog.ui-dialog {
+        border: none;
+        padding: 0;
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    dialog.ui-dialog:modal {
+        overscroll-behavior: contain;
+    }
+
+    dialog.ui-dialog::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background-color: var(--overlay);
+    }
+
+    /* Sheet (mobile): glued to the bottom, top corners rounded */
+    dialog.ui-dialog--sheet[open],
+    dialog.ui-dialog--auto[open] {
+        display: block;
+        margin: auto auto 0;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    }
+
+    dialog.ui-dialog--sheet[open],
+    dialog.ui-dialog--auto[open] {
+        animation: ui-dialog-sheet-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--sheet[open]::backdrop,
+    dialog.ui-dialog--auto[open]::backdrop {
+        animation: ui-backdrop-in var(--dur-base) var(--ease-out);
+    }
+
+    /* Centered modal from md up for the auto variant */
+    @media (min-width: 48rem) {
+        dialog.ui-dialog--auto[open] {
+            margin: auto;
+            inline-size: calc(100vw - 2rem);
+            max-inline-size: var(--ui-dialog-size, 30rem);
+            border-radius: var(--radius-card);
+            animation: ui-dialog-modal-in var(--dur-base) var(--ease-out);
+        }
+    }
+
+    /* Always-modal variant (any viewport) */
+    dialog.ui-dialog--modal[open] {
+        display: block;
+        margin: auto;
+        inline-size: calc(100vw - 2rem);
+        max-inline-size: var(--ui-dialog-size, 30rem);
+        border-radius: var(--radius-card);
+        animation: ui-dialog-modal-in var(--dur-base) var(--ease-out);
+    }
+
+    /* Drawer (mobile nav): full-height panel from the inline-start
+       edge — the right in RTL — with a blurred backdrop and a soft
+       shadow on its open edge (S04 section 4.5 refresh). */
+    dialog.ui-dialog--drawer[open] {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        inline-size: min(20rem, 86vw);
+        max-inline-size: min(20rem, 86vw);
+        block-size: 100dvh;
+        max-block-size: none;
+        border-radius: 0;
+        border-inline-end: 1px solid var(--border-default);
+        box-shadow: -0.5rem 0 1.75rem rgb(20 38 61 / .16);
+        animation: ui-drawer-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--drawer[open]::backdrop {
+        background-color: rgb(20 38 61 / .30);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        animation: ui-backdrop-in var(--dur-base) var(--ease-out);
+    }
+
+    dialog.ui-dialog--drawer .ui-dialog__frame {
+        block-size: 100%;
+        max-block-size: 100dvh;
+        padding-block: 0.75rem max(1.25rem, env(safe-area-inset-bottom));
+    }
+
+    dialog.ui-dialog--drawer .ui-dialog__body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* RTL note: the drawer lives on the right, so its hidden state
+       is pushed off the right edge — positive X. */
+    @keyframes ui-drawer-in {
+        from {
+            transform: translateX(100%);
+        }
+    }
+
+    dialog.ui-dialog--modal[open]::backdrop {
+        animation: ui-backdrop-in var(--dur-base) var(--ease-out);
+    }
+
+    @keyframes ui-dialog-sheet-in {
+        from {
+            translate: 0 100%;
+        }
+    }
+
+    @keyframes ui-dialog-modal-in {
+        from {
+            opacity: 0;
+            scale: 0.97;
+        }
+    }
+
+    @keyframes ui-backdrop-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    /* Internal column: header stays, body scrolls, footer stays */
+    .ui-dialog__frame {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 85dvh;
+        padding-inline: 1.25rem;
+        padding-block-end: max(1.25rem, env(safe-area-inset-bottom));
+    }
+
+    dialog.ui-dialog--modal .ui-dialog__frame,
+    dialog.ui-dialog--auto .ui-dialog__frame {
+        padding-block-start: 1.25rem;
+    }
+
+    .ui-dialog__handle {
+        margin: 0.5rem auto 0.25rem;
+        inline-size: 2.5rem;
+        block-size: 0.25rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--border-input);
+    }
+
+    .ui-dialog__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block: 0.75rem;
+    }
+
+    .ui-dialog__body {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-block: 0.25rem;
+    }
+
+    .ui-dialog__footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--border-default);
+    }
+
+    .ui-dialog__footer > * {
+        flex: 1 1 100%;
+    }
+
+    @media (min-width: 30rem) {
+        .ui-dialog__footer > * {
+            flex: 1 1 auto;
+        }
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Popover menu
+     * ==================================================================
+     *
+     * The popover element itself is native (top layer, light dismiss).
+     * Only the look and the sheet-mode layout are ours. Positioning in
+     * menu mode comes from ui-menu.js; sheet mode pins the popover to
+     * the bottom edge and shows the scrim.
+     */
+
+    .ui-menu {
+        border: none;
+        padding: 0;
+        background-color: transparent;
+    }
+
+    .ui-menu:popover-open {
+        position: fixed;
+        margin: 0;
+        inset: auto;
+    }
+
+    .ui-menu__card {
+        max-block-size: min(24rem, 80dvh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        min-inline-size: 12rem;
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-card);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        padding-block: 0.5rem;
+    }
+
+    .ui-menu__scrim {
+        display: none;
+    }
+
+    /* Sheet mode (mobile, crowded menus): pinned to the bottom */
+    .ui-menu--sheet:popover-open {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        inline-size: 100%;
+    }
+
+    .ui-menu--sheet .ui-menu__scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: var(--overlay);
+    }
+
+    .ui-menu--sheet .ui-menu__card {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border: none;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+        padding-block-end: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Global tooltip (one shared popover=manual element created
+     * by ui-tooltip.js; pointer-fine devices only)
+     * ==================================================================
+     */
+
+    .ui-tooltip {
+        border: none;
+        padding: 0.375rem 0.625rem;
+        max-inline-size: 16rem;
+        background-color: var(--brand-primary);
+        color: var(--text-on-dark);
+        border-radius: var(--radius-button);
+        font-size: var(--text-small);
+        line-height: 1.7;
+        font-weight: 500;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+    }
+
+    .ui-tooltip:popover-open {
+        position: fixed;
+        margin: 0;
+        inset: auto;
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Toasts (host popover rendered by x-ui.toast-host)
+     * ==================================================================
+     *
+     * Icons and the close glyph are alpha masks (currentColor shapes);
+     * CSS variables cannot enter url(), hence the data-URIs.
+     */
+
+    .ui-toasts {
+        border: none;
+        padding: 0;
+        background-color: transparent;
+    }
+
+    .ui-toasts:popover-open {
+        position: fixed;
+        margin: 0;
+        inset: auto;
+        top: max(0.75rem, env(safe-area-inset-top));
+        inset-inline: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        pointer-events: none;
+    }
+
+    .ui-toast {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        inline-size: min(100% - 2rem, 26rem);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-card);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        padding-block: 0.75rem;
+        padding-inline: 1rem;
+        pointer-events: auto;
+        animation: ui-toast-in var(--dur-base) var(--ease-out);
+    }
+
+    .ui-toast--leaving {
+        opacity: 0;
+        transition: opacity var(--dur-base) var(--ease-out);
+    }
+
+    @keyframes ui-toast-in {
+        from {
+            opacity: 0;
+            translate: 0 -0.5rem;
+        }
+    }
+
+    .ui-toast__icon {
+        flex: none;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        background-color: currentColor;
+        -webkit-mask: var(--toast-mask) center / contain no-repeat;
+        mask: var(--toast-mask) center / contain no-repeat;
+    }
+
+    .ui-toast--success .ui-toast__icon {
+        --toast-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E");
+        color: var(--success-fg);
+    }
+
+    .ui-toast--info .ui-toast__icon {
+        --toast-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+        color: var(--info-fg);
+    }
+
+    .ui-toast--warning .ui-toast__icon {
+        --toast-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+        color: var(--warning-fg);
+    }
+
+    .ui-toast--danger .ui-toast__icon {
+        --toast-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+        color: var(--danger-fg);
+    }
+
+    .ui-toast--danger {
+        border-color: var(--danger-border);
+    }
+
+    .ui-toast__message {
+        min-inline-size: 0;
+        flex: 1 1 auto;
+        font-size: var(--text-small);
+        line-height: 1.7;
+        color: var(--text-primary);
+    }
+
+    .ui-toast__action {
+        flex: none;
+        min-block-size: var(--tap-min);
+        padding-inline: 0.5rem;
+        font-size: var(--text-small);
+        font-weight: 700;
+        color: var(--brand-action);
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-toast__action:hover {
+        color: var(--action-hover);
+    }
+
+    .ui-toast__close {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--tap-min);
+        block-size: var(--tap-min);
+        margin-inline-end: -0.75rem;
+        color: var(--text-secondary);
+        transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+        border-radius: var(--radius-button);
+    }
+
+    .ui-toast__close:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-toast__x {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Skeletons (gentle opacity pulse, static with reduced motion)
+     * ==================================================================
+     */
+
+    .ui-skeleton {
+        background-color: var(--bg-subtle);
+        animation: ui-skeleton-pulse 1.6s var(--ease-out) infinite;
+    }
+
+    @keyframes ui-skeleton-pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.6;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-skeleton {
+            animation: none;
+        }
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Chips and chip groups
+     * ==================================================================
+     *
+     * Selected state = action-subtle background + check icon + weight
+     * (never color alone, N8). The group scrolls horizontally on small
+     * screens with masked edges and no visible scrollbar.
+     */
+
+    .ui-chip-group {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding-block: 0.25rem;
+        margin-block: -0.25rem;
+        -webkit-mask: linear-gradient(to right, transparent 0, black 1rem, black calc(100% - 1rem), transparent 100%);
+        mask: linear-gradient(to right, transparent 0, black 1rem, black calc(100% - 1rem), transparent 100%);
+    }
+
+    .ui-chip-group::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ui-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-block-size: var(--tap-min);
+        padding-inline: 1rem;
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-size: var(--text-small);
+        font-weight: 500;
+        line-height: 1.7;
+        white-space: nowrap;
+        transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    a.ui-chip:hover,
+    button.ui-chip:hover {
+        background-color: var(--bg-subtle);
+        border-color: var(--border-input);
+    }
+
+    .ui-chip--on,
+    .ui-chip[data-selected],
+    .ui-chip-input:checked ~ .ui-chip {
+        background-color: var(--action-subtle);
+        border-color: transparent;
+        color: var(--brand-action);
+        font-weight: 700;
+    }
+
+    .ui-chip__check,
+    .ui-chip__x {
+        flex: none;
+        inline-size: 1rem;
+        block-size: 1rem;
+        background-color: currentColor;
+    }
+
+    .ui-chip__check {
+        display: none;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .ui-chip__x {
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .ui-chip--on .ui-chip__check,
+    .ui-chip[data-selected] .ui-chip__check,
+    .ui-chip-input:checked ~ .ui-chip .ui-chip__check {
+        display: block;
+    }
+
+    .ui-chip__x {
+        display: block;
+    }
+
+    /* The visually-hidden input forwards its focus ring to the pill */
+    .ui-chip-input {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .ui-chip-input:focus-visible ~ .ui-chip {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Tabs and segmented control
+     * ==================================================================
+     *
+     * Sections use display:contents so every button flows into one row
+     * (order 0) while panels (order 1) wrap below. Selection = the
+     * underline/background AND font weight, never color alone.
+     */
+
+    .ui-tabs {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .ui-tab {
+        display: contents;
+    }
+
+    .ui-tab__btn {
+        order: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: var(--tap-min);
+        padding-inline: 0.875rem;
+        color: var(--text-secondary);
+        font-size: var(--text-body);
+        font-weight: 500;
+        border-block-end: 2px solid transparent;
+        transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-tab__btn:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-tab__btn--on {
+        color: var(--brand-action);
+        font-weight: 700;
+        border-block-end-color: var(--brand-action);
+    }
+
+    .ui-tab__panel {
+        order: 1;
+        flex-basis: 100%;
+        padding-block-start: 1rem;
+    }
+
+    /* Segmented: compact pill for ≤ 4 options */
+    .ui-segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-segmented .ui-tab__btn {
+        border-block-end: none;
+        border-radius: var(--radius-pill);
+        min-block-size: 2.75rem;
+        padding-inline: 1.25rem;
+        font-size: var(--text-small);
+    }
+
+    .ui-segmented .ui-tab__btn:hover {
+        background-color: transparent;
+        color: var(--text-primary);
+    }
+
+    .ui-segmented .ui-tab__btn--on {
+        background-color: var(--bg-surface);
+        color: var(--brand-action);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .ui-segmented .ui-tab__panel {
+        flex-basis: 100%;
+        padding-block-start: 0.75rem;
+    }
+
+    /*
+     * ==================================================================
+     * S03 — Copy button (idle / done icons swap via [data-copied])
+     * ==================================================================
+     */
+
+    .ui-copy__done {
+        display: none;
+        color: var(--success-fg);
+    }
+
+    .ui-copy[data-copied] .ui-copy__idle {
+        display: none;
+    }
+
+    .ui-copy[data-copied] .ui-copy__done {
+        display: block;
+    }
+    /*
+     * ui-select (S04) - one native popover: anchored on desktop,
+     * full-width bottom sheet on mobile (.ui-select--sheet).
+     */
+    .ui-select {
+        display: none;
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: var(--text-primary);
+    }
+
+    .ui-select:popover-open {
+        display: block;
+    }
+
+    .ui-select__scrim {
+        display: none;
+    }
+
+    .ui-select__card {
+        inline-size: min(20rem, calc(100vw - 1rem));
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-card);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+    }
+
+    .ui-select__search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-block-end: 1px solid var(--border-default);
+        padding: 0.25rem 0.5rem 0.25rem 1rem;
+    }
+
+    .ui-select__search-wrap:has(input[hidden]) {
+        display: none;
+    }
+
+    .ui-select__listbox {
+        max-block-size: min(24rem, 50dvh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.5rem;
+    }
+
+    .ui-select__option {
+        display: flex;
+        min-height: 3rem;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: var(--radius-button);
+        padding-inline: 0.75rem;
+        font-size: var(--text-body);
+        cursor: pointer;
+    }
+
+    .ui-select__option:hover {
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-select__option--selected {
+        background-color: var(--action-subtle);
+        font-weight: 700;
+        color: var(--brand-action);
+    }
+
+    .ui-select__option--disabled {
+        color: var(--text-disabled);
+        cursor: not-allowed;
+    }
+
+    .ui-select__option--disabled:hover {
+        background-color: transparent;
+    }
+
+    .ui-select__check {
+        flex: none;
+        color: var(--brand-action);
+    }
+
+    .ui-select__option-label {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .ui-select__option-hint {
+        flex: none;
+        font-size: var(--text-caption);
+        color: var(--text-secondary);
+    }
+
+    .ui-select__note {
+        padding: 0.75rem;
+        font-size: var(--text-caption);
+        color: var(--text-secondary);
+        text-align: center;
+    }
+
+    .ui-select__status {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .ui-select__error {
+        font-size: var(--text-small);
+        color: var(--danger-fg);
+    }
+
+    .ui-select__retry {
+        align-self: flex-start;
+        border-radius: var(--radius-button);
+        border: 1px solid var(--border-input);
+        background-color: var(--bg-surface);
+        min-height: 2.75rem;
+        padding-inline: 1rem;
+        font-size: var(--text-small);
+        font-weight: 500;
+        color: var(--brand-action);
+    }
+
+    .ui-select__retry:hover {
+        background-color: var(--bg-subtle);
+    }
+
+    /* Mobile: the same popover presented as a bottom sheet */
+    .ui-select--sheet {
+        inset: auto 0 0 0;
+        left: 0;
+        top: auto;
+    }
+
+    .ui-select--sheet .ui-select__scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: var(--overlay);
+    }
+
+    .ui-select--sheet .ui-select__card {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+        animation: ui-sheet-in var(--dur-slow) var(--ease-out);
+    }
+
+    .ui-select--sheet .ui-select__listbox {
+        max-block-size: 60dvh;
+    }
+
+    .ui-select--sheet .ui-select__search-wrap {
+        display: flex;
+        padding: 0.5rem;
+    }
+
+    .ui-select--sheet .ui-select__search-wrap:has(input[hidden]) {
+        display: flex;
+        border-block-end: 1px solid var(--border-default);
+    }
+    /*
+     * ui-calendar (S04) - one native popover: anchored on desktop,
+     * bottom sheet on mobile (.ui-calendar--sheet).
+     */
+    .ui-calendar {
+        display: none;
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: var(--text-primary);
+    }
+
+    .ui-calendar:popover-open {
+        display: block;
+    }
+
+    .ui-calendar__scrim {
+        display: none;
+    }
+
+    .ui-calendar__card {
+        inline-size: min(21rem, calc(100vw - 1rem));
+        border-radius: var(--radius-card);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+    }
+
+    .ui-calendar__weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        padding-block: 0.25rem;
+    }
+
+    .ui-calendar__weekday {
+        text-align: center;
+        font-size: var(--text-caption);
+        font-weight: 700;
+        color: var(--text-secondary);
+    }
+
+    .ui-calendar__grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+    }
+
+    .ui-calendar__row {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.125rem;
+    }
+
+    .ui-calendar__day {
+        position: relative;
+        display: flex;
+        min-height: 2.75rem;
+        min-inline-size: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-button);
+        font-size: var(--text-body);
+        color: var(--text-primary);
+        transition: background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-calendar__day:hover {
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-calendar__day--today {
+        box-shadow: inset 0 0 0 2px var(--brand-action);
+    }
+
+    .ui-calendar__day--selected {
+        background-color: var(--brand-action);
+        font-weight: 700;
+        color: var(--text-on-dark);
+    }
+
+    .ui-calendar__day--friday {
+        font-weight: 700;
+    }
+
+    .ui-calendar__day--friday::after {
+        content: '';
+        position: absolute;
+        bottom: 0.3rem;
+        inset-inline: 50%;
+        margin-inline-start: -0.125rem;
+        inline-size: 0.25rem;
+        block-size: 0.25rem;
+        border-radius: var(--radius-pill);
+        background-color: currentColor;
+        opacity: 0.6;
+    }
+
+    .ui-calendar__day--friday.ui-calendar__day--selected::after {
+        background-color: var(--text-on-dark);
+        opacity: 0.9;
+    }
+
+    .ui-calendar__day--disabled {
+        color: var(--text-disabled);
+        cursor: not-allowed;
+    }
+
+    .ui-calendar__day--disabled:hover {
+        background-color: transparent;
+    }
+
+    .ui-calendar__months {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.375rem;
+    }
+
+    .ui-calendar__month {
+        min-height: 2.75rem;
+        border-radius: var(--radius-button);
+        font-size: var(--text-small);
+        color: var(--text-primary);
+        transition: background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .ui-calendar__month:hover {
+        background-color: var(--bg-subtle);
+    }
+
+    .ui-calendar__month--selected {
+        background-color: var(--action-subtle);
+        font-weight: 700;
+        color: var(--brand-action);
+    }
+
+    .ui-calendar__shortcut {
+        min-height: 2.5rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-input);
+        background-color: var(--bg-surface);
+        padding-inline: 0.875rem;
+        font-size: var(--text-small);
+        font-weight: 500;
+        color: var(--brand-action);
+    }
+
+    .ui-calendar__shortcut:hover {
+        background-color: var(--action-subtle);
+    }
+
+    /* Mobile: bottom sheet */
+    .ui-calendar--sheet {
+        inset: auto 0 0 0;
+        left: 0;
+        top: auto;
+    }
+
+    .ui-calendar--sheet .ui-calendar__scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: var(--overlay);
+    }
+
+    .ui-calendar--sheet .ui-calendar__card {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+        animation: ui-sheet-in var(--dur-slow) var(--ease-out);
+    }
+
+    /*
+     * Same-document view transitions (S04 section 4.7): a short
+     * cross-fade of the root content only. The top bar and tab bar
+     * carry stable view-transition-names and never animate. Browsers
+     * without support navigate normally.
+     */
+    @view-transition {
+        navigation: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 150ms;
+        }
+
+        ::view-transition-group(topbar),
+        ::view-transition-image-pair(topbar),
+        ::view-transition-old(topbar),
+        ::view-transition-new(topbar),
+        ::view-transition-group(tabbar),
+        ::view-transition-image-pair(tabbar),
+        ::view-transition-old(tabbar),
+        ::view-transition-new(tabbar) {
+            animation: none;
+        }
+    }
+
+    /*
+     * Connectivity banner (S04 section 4.8): fixed under the top bar
+     * and safe area; role=status; never a toast.
+     */
+    .ui-network-banner {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + var(--header-h, 56px) + 0.5rem);
+        inset-inline: 0;
+        margin-inline: auto;
+        display: flex;
+        width: fit-content;
+        max-inline-size: calc(100vw - 1.5rem);
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-default);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-md);
+        padding: 0.625rem 1rem;
+        font-size: var(--text-small);
+        color: var(--text-primary);
+        z-index: 40;
+    }
+
+    .ui-network-banner[data-state='offline'] .ui-network-banner__icon {
+        color: var(--danger-fg);
+    }
+
+    .ui-network-banner[data-state='online'] {
+        border-color: var(--success-border);
+        background-color: var(--success-bg);
+        color: var(--success-fg);
+    }
+
+    .ui-network-banner[data-state='online'] .ui-network-banner__icon {
+        display: none;
+    }
+
+    /*
+     * App shell pieces (S04 section 4.5). The shell is a grid that
+     * becomes two columns (sidebar + content) from lg up.
+     */
+    .app-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .app-shell__topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        block-size: var(--header-h);
+        padding-inline: 0.75rem;
+        padding-block-start: env(safe-area-inset-top, 0px);
+        background-color: var(--bg-surface);
+        border-block-end: 1px solid var(--border-default);
+        view-transition-name: topbar;
+    }
+
+    .app-shell__title {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: var(--text-title-sm);
+        font-weight: 700;
+        color: var(--brand-primary);
+    }
+
+    .app-shell__actions {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .app-shell__body {
+        flex: 1;
+        width: 100%;
+        max-inline-size: 70rem; /* 1120 */
+        margin-inline: auto;
+        padding-inline: 1rem;
+        /* tab bar + safe area + breathing room; action bar adds its own */
+        padding-block-end: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+    }
+
+    /* Tab bar (mobile only, below lg) */
+    .app-shell__tabbar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 30;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+        block-size: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+        padding-block-end: env(safe-area-inset-bottom, 0px);
+        background-color: var(--bg-surface);
+        border-block-start: 1px solid var(--border-default);
+        view-transition-name: tabbar;
+    }
+
+    .app-tab {
+        position: relative;
+        display: flex;
+        min-inline-size: 3rem;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.125rem;
+        font-size: var(--text-caption);
+        color: var(--text-secondary);
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .app-tab__label {
+        font-weight: 500;
+    }
+
+    .app-tab[aria-current='page'] {
+        color: var(--brand-action);
+    }
+
+    .app-tab[aria-current='page'] .app-tab__label {
+        font-weight: 700;
+    }
+
+    /* Active marker: a line above the tab — never color alone. */
+    .app-tab::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        inset-inline: 1.25rem;
+        block-size: 0.1875rem;
+        border-radius: var(--radius-pill);
+        background-color: transparent;
+    }
+
+    .app-tab[aria-current='page']::before {
+        background-color: var(--brand-action);
+    }
+
+    /* The raised primary ＋ action */
+    .app-tabbar__primary {
+        flex: none;
+        align-self: center;
+        display: inline-flex;
+        margin-block-end: 1.5rem;
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--brand-action);
+        color: var(--text-on-dark);
+        box-shadow: var(--shadow-md);
+        transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+
+    .app-tabbar__primary:hover {
+        background-color: var(--action-hover);
+    }
+
+    .app-tabbar__primary:active {
+        transform: scale(0.96);
+    }
+
+    /* Sticky action bar: fixed above the tab bar on mobile, sticky at
+       the bottom of the content column on desktop. */
+    .app-action-bar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        padding: 0.75rem 1rem;
+        background: linear-gradient(to top, var(--bg-main) 70%, transparent);
+    }
+
+    .app-action-bar .ui-btn,
+    .app-action-bar > a,
+    .app-action-bar > button {
+        inline-size: 100%;
+    }
+
+    /* Content clears the fixed action bar on mobile (tab bar + safe
+       area + action bar height + 16px, S04 section 4.5 rule 4). */
+    .app-shell__body.has-action-bar {
+        padding-block-end: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 4.5rem + 1rem);
+    }
+
+    /* Keyboard open (lib/viewport.js): tab bar hides, action bar pins
+       above the keyboard, content keeps breathing room. */
+    html.kb-open .app-shell__tabbar {
+        display: none;
+    }
+
+    html.kb-open .app-action-bar {
+        bottom: var(--kb-inset, 0px);
+    }
+
+    html.kb-open .app-shell__body {
+        padding-block-end: calc(var(--kb-inset, 0px) + 5rem);
+    }
+
+    @media (min-width: 64rem) {
+        .app-shell {
+            display: grid;
+            grid-template-columns: 15rem 1fr; /* 240 + content */
+        }
+
+        .app-shell__topbar {
+            grid-column: 2;
+        }
+
+        /* Sticky, viewport-tall, its own scroll: the sidebar stays
+           while the content column scrolls (N1, S04 4.5). */
+        .app-shell__sidebar {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            block-size: 100dvh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border-inline-end: 1px solid var(--border-default);
+            background-color: var(--bg-surface);
+            padding: 1rem 0.75rem;
+        }
+
+        .app-shell__tabbar {
+            display: none;
+        }
+
+        .app-shell__body {
+            grid-column: 2;
+            padding-block-end: 3rem;
+        }
+
+        .app-action-bar {
+            position: sticky;
+            bottom: 0;
+            inset-inline: auto;
+            z-index: 20;
+            padding: 0.75rem 0;
+            background: linear-gradient(to top, var(--bg-main) 70%, transparent);
+        }
+
+        html.kb-open .app-action-bar {
+            bottom: 0;
+        }
+
+        html.kb-open .app-shell__body {
+            padding-block-end: 5rem;
+        }
+    }
+
+    .app-sidebar__item {
+        display: flex;
+        min-height: 3rem;
+        align-items: center;
+        gap: 0.75rem;
+        border-radius: var(--radius-button);
+        padding-inline: 0.875rem;
+        font-size: var(--text-body);
+        color: var(--text-on-subtle);
+        transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .app-sidebar__item:hover {
+        background-color: var(--bg-subtle);
+        color: var(--text-primary);
+    }
+
+    .app-sidebar__item[aria-current='page'] {
+        background-color: var(--action-subtle);
+        font-weight: 700;
+        color: var(--brand-action);
+    }
+
+}
+

@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - app/
+
+    # The QA sections raise this to level 8.
+
+    # S05 ships the NormalizesInput and tenancy traits; the models
+    # and FormRequests that use them arrive with S07/S08.
+    ignoreErrors:
