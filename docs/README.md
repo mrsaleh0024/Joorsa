@@ -9,6 +9,7 @@ docs/
   02-COPY-GUIDE.md        لحن و بانک متن
   03-PRODUCT-SCOPE.md     تعریف محصول، فرصت‌ها، انتساب، دروازه‌ها
   04-ROADMAP.md           بخش‌ها، ترتیب، QA، دستور شروع
+  05-DECISIONS.md         دفتر تصمیم‌ها (D-001: فریز سیستم طراحی و تسهیل N3)
   templates/SECTION-TEMPLATE.md
   sections/               مشخصات هر بخش (S01-*.md …) — دسته‌ای تحویل می‌شود
 resources/brand/          فایل‌های لوگو (از بسته JOORSA_App_Logo_Assets)
